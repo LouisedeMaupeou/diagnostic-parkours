@@ -42,8 +42,8 @@ export default function PageMentionsLegales() {
       <p>
         Les données applicatives (comptes, diagnostics, réponses et résultats)
         sont conservées chez <strong>Supabase</strong>, sur une infrastructure
-        située dans l&apos;Union européenne (région{" "}
-        <ACompleter>région Supabase retenue</ACompleter>).
+        située dans l&apos;Union européenne — région{" "}
+        <strong>eu-central-1 (Francfort, Allemagne)</strong>.
       </p>
       <p>
         Les emails transactionnels sont acheminés par <strong>Resend</strong>{" "}

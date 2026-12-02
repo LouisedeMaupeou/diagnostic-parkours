@@ -1,0 +1,241 @@
+/**
+ * Contrôle de la base distante (specs §4.2, §12).
+ *
+ * Le SQL de ce dépôt n'est couvert par aucun test : il n'y a pas de PostgreSQL
+ * local, et une migration ne se découvre fausse qu'une fois poussée. Ce script
+ * est le filet — il relit la base *telle qu'elle est* et vérifie les
+ * invariants qui coûteraient le plus cher à casser :
+ *
+ *   1. les tables attendues existent ;
+ *   2. la RLS est active sur chacune ;
+ *   3. aucun privilège sur le contenu et le corrigé pour `anon` et
+ *      `authenticated` — ni lignes, ni structure ;
+ *   4. `profils.role` n'est pas modifiable par son titulaire ;
+ *   5. les privilèges par défaut du schéma sont inversés, pour qu'une table
+ *      future naisse fermée ;
+ *   6. les référentiels sont peuplés et concordent avec le TypeScript.
+ *
+ * Usage :
+ *   node --env-file=.env.local scripts/verifier-base.mjs
+ *   node scripts/verifier-base.mjs "postgresql://..."
+ */
+
+import pg from "pg";
+
+const TABLES_ATTENDUES = [
+  "matieres", "niveaux", "diagnostics", "parties", "questions", "options",
+  "champs", "elements_ordre", "competences", "questions_competences",
+  "profils", "eleves", "administrateurs_autorises", "campagnes",
+  "invitations", "passations", "reponses", "resultats_competences",
+  "objectifs", "journal_consultations",
+];
+
+/** Le contenu et le corrigé : aucun rôle public ne doit y toucher (§4.2). */
+const TABLES_FERMEES = [
+  "matieres", "niveaux", "diagnostics", "competences", "parties", "questions",
+  "options", "champs", "elements_ordre", "questions_competences",
+  "administrateurs_autorises", "campagnes", "invitations", "reponses",
+  "journal_consultations",
+];
+
+/** Les seules colonnes de `profils` qu'un utilisateur peut modifier (§12). */
+const COLONNES_PROFIL_MODIFIABLES = ["parent_prenom", "parent_nom", "telephone"];
+
+const MATIERES = ["mathematiques", "francais"];
+const NIVEAUX = ["cm2", "6e", "5e", "4e", "3e", "2nde", "1ere", "terminale"];
+
+function urlBase() {
+  const argument = process.argv[2];
+  if (argument) return argument;
+
+  const motDePasse = process.env.SUPABASE_DB_PASSWORD;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const region = process.env.SUPABASE_DB_REGION ?? "eu-central-1";
+  const ref = url?.match(/https:\/\/([a-z0-9]+)\.supabase\.co/)?.[1];
+
+  if (!motDePasse || !ref) {
+    throw new Error(
+      "Impossible de construire l'URL : passer la chaîne de connexion en " +
+        "argument, ou renseigner NEXT_PUBLIC_SUPABASE_URL et " +
+        "SUPABASE_DB_PASSWORD (node --env-file=.env.local …).",
+    );
+  }
+
+  return `postgresql://postgres.${ref}:${encodeURIComponent(motDePasse)}@aws-1-${region}.pooler.supabase.com:5432/postgres`;
+}
+
+const resultats = [];
+const noter = (ok, titre, detail) => resultats.push({ ok, titre, detail });
+
+async function main() {
+  const client = new pg.Client({
+    connectionString: urlBase(),
+    ssl: { rejectUnauthorized: false },
+  });
+  await client.connect();
+
+  // 1 & 2 — tables présentes, RLS active
+  {
+    const { rows } = await client.query(
+      `select c.relname as table, c.relrowsecurity as rls
+         from pg_class c
+         join pg_namespace n on n.oid = c.relnamespace
+        where n.nspname = 'public' and c.relkind = 'r'`,
+    );
+    const presentes = new Map(rows.map((r) => [r.table, r.rls]));
+    const manquantes = TABLES_ATTENDUES.filter((t) => !presentes.has(t));
+    noter(
+      manquantes.length === 0,
+      "Tables du schéma",
+      manquantes.length === 0
+        ? `${TABLES_ATTENDUES.length} tables présentes.`
+        : `absentes : ${manquantes.join(", ")}`,
+    );
+
+    const sansRls = TABLES_ATTENDUES.filter(
+      (t) => presentes.has(t) && !presentes.get(t),
+    );
+    noter(
+      sansRls.length === 0,
+      "RLS active",
+      sansRls.length === 0
+        ? "Toutes les tables ont la RLS activée."
+        : `sans RLS : ${sansRls.join(", ")}`,
+    );
+  }
+
+  // 3 — aucun privilège public sur le contenu et le corrigé
+  {
+    const { rows } = await client.query(
+      `select table_name, grantee, privilege_type
+         from information_schema.role_table_grants
+        where table_schema = 'public'
+          and grantee in ('anon', 'authenticated')
+          and table_name = any($1)`,
+      [TABLES_FERMEES],
+    );
+    noter(
+      rows.length === 0,
+      "Contenu et corrigé fermés",
+      rows.length === 0
+        ? `Aucun privilège pour anon/authenticated sur les ${TABLES_FERMEES.length} tables de contenu.`
+        : rows
+            .map((r) => `${r.grantee} a ${r.privilege_type} sur ${r.table_name}`)
+            .join(" ; "),
+    );
+
+    const { rows: vue } = await client.query(
+      `select grantee, privilege_type
+         from information_schema.role_table_grants
+        where table_schema = 'public'
+          and table_name = 'diagnostics_jouables'
+          and grantee in ('anon', 'authenticated')`,
+    );
+    noter(
+      vue.length === 0,
+      "Vue diagnostics_jouables fermée",
+      vue.length === 0
+        ? "Aucun privilège public sur la vue."
+        : vue.map((r) => `${r.grantee} a ${r.privilege_type}`).join(" ; "),
+    );
+  }
+
+  // 4 — `profils.role` non modifiable par son titulaire
+  {
+    const { rows } = await client.query(
+      `select column_name
+         from information_schema.column_privileges
+        where table_schema = 'public'
+          and table_name = 'profils'
+          and grantee = 'authenticated'
+          and privilege_type = 'UPDATE'
+        order by column_name`,
+    );
+    const colonnes = rows.map((r) => r.column_name);
+    const inattendues = colonnes.filter(
+      (c) => !COLONNES_PROFIL_MODIFIABLES.includes(c),
+    );
+    noter(
+      inattendues.length === 0 && colonnes.length > 0,
+      "profils : le rôle ne s'auto-attribue pas",
+      inattendues.length > 0
+        ? `colonnes modifiables de trop : ${inattendues.join(", ")}`
+        : `Modifiables : ${colonnes.join(", ")}.`,
+    );
+  }
+
+  // 5 — privilèges par défaut inversés
+  //
+  // On ne regarde que les défauts du rôle qui crée réellement nos objets :
+  // `postgres`, celui sous lequel tournent les migrations et l'éditeur SQL du
+  // tableau de bord. Le projet porte aussi des défauts au nom de
+  // `supabase_admin`, rôle interne de la plateforme qui ne crée aucune de nos
+  // tables : les compter ferait échouer le contrôle sans raison. Vérifié à la
+  // main le 02/12/2026 sur une table témoin — créée par `postgres`, elle
+  // n'accorde rien à anon ni authenticated.
+  {
+    const { rows } = await client.query(
+      `select unnest(d.defaclacl)::text as acl
+         from pg_default_acl d
+         join pg_namespace n on n.oid = d.defaclnamespace
+         join pg_roles r on r.oid = d.defaclrole
+        where n.nspname = 'public'
+          and d.defaclobjtype = 'r'
+          and r.rolname = 'postgres'`,
+    );
+    const fuites = rows
+      .map((r) => r.acl)
+      .filter((acl) => /^(anon|authenticated)=/.test(acl));
+    noter(
+      fuites.length === 0,
+      "Privilèges par défaut",
+      fuites.length === 0
+        ? "Une table créée plus tard par les migrations naîtra fermée à anon et authenticated."
+        : `privilèges par défaut encore accordés : ${fuites.join(", ")}`,
+    );
+  }
+
+  // 6 — référentiels peuplés et concordants avec le TypeScript
+  {
+    const { rows: m } = await client.query("select code from public.matieres");
+    const { rows: n } = await client.query("select code from public.niveaux");
+    const ecarts = [];
+    for (const [quoi, attendus, enBase] of [
+      ["matières", MATIERES, m.map((r) => r.code)],
+      ["niveaux", NIVEAUX, n.map((r) => r.code)],
+    ]) {
+      const absents = attendus.filter((c) => !enBase.includes(c));
+      const enTrop = enBase.filter((c) => !attendus.includes(c));
+      if (absents.length) ecarts.push(`${quoi} absentes : ${absents.join(", ")}`);
+      if (enTrop.length) ecarts.push(`${quoi} en trop : ${enTrop.join(", ")}`);
+    }
+    noter(
+      ecarts.length === 0,
+      "Référentiels",
+      ecarts.length === 0
+        ? `${m.length} matières et ${n.length} niveaux, conformes au TypeScript.`
+        : ecarts.join(" ; "),
+    );
+  }
+
+  await client.end();
+
+  const echecs = resultats.filter((r) => !r.ok);
+  console.log("");
+  for (const r of resultats) {
+    console.log(`${r.ok ? "  OK  " : " ECHEC"} ${r.titre}`);
+    console.log(`       ${r.detail}`);
+  }
+  console.log("");
+  console.log(
+    echecs.length === 0
+      ? `${resultats.length} contrôles au vert.`
+      : `${echecs.length} contrôle(s) en échec sur ${resultats.length}.`,
+  );
+  process.exit(echecs.length === 0 ? 0 : 1);
+}
+
+main().catch((e) => {
+  console.error(`Contrôle impossible : ${e.message}`);
+  process.exit(2);
+});

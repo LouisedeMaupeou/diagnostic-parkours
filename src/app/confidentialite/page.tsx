@@ -94,8 +94,9 @@ export default function PageConfidentialite() {
       <ul>
         <li>
           <strong>Supabase</strong> — base de données et authentification,
-          infrastructure dans l&apos;Union européenne (région{" "}
-          <ACompleter>région retenue</ACompleter>).
+          infrastructure dans l&apos;Union européenne, région{" "}
+          <strong>eu-central-1 (Francfort)</strong>. Aucune donnée
+          d&apos;élève ne quitte l&apos;Union européenne.
         </li>
         <li>
           <strong>Vercel</strong> — hébergement du site. Transferts hors UE

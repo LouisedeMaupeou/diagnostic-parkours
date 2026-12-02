@@ -51,6 +51,7 @@ npm run dev                          # http://localhost:3000
 | `npm run build` | `next build` : le seul contrôle de typage complet |
 | `npm test` | tests `node:test` sur `src/**/*.test.ts` |
 | `npm run lint` | ESLint |
+| `npm run verifier-base` | relit la base distante et vérifie les invariants de sécurité (§4.2, §12) |
 
 ### Base de données
 
@@ -64,7 +65,17 @@ npx supabase db push
 
 Il n'y a **pas de PostgreSQL local** sur ce poste (Docker absent) : une
 migration ne se découvre fausse qu'au `db push`, sur la base distante. Les
-relire à la main avant de les pousser.
+relire à la main avant de les pousser, puis lancer le contrôle :
+
+```powershell
+npm run verifier-base
+```
+
+Il relit la base telle qu'elle est et vérifie sept invariants — tables
+présentes, RLS active, aucun privilège public sur le contenu et le corrigé,
+`profils.role` non modifiable par son titulaire, privilèges par défaut
+inversés, référentiels conformes au TypeScript. C'est le seul filet dont
+dispose le SQL de ce dépôt.
 
 ## Variables d'environnement
 

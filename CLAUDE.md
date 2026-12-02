@@ -59,7 +59,13 @@ lancement du projet.
 **3. Le SQL n'est couvert par aucun contrôle local.** Pas de PostgreSQL local
 (Docker absent) : le build et les tests ne voient que le TypeScript. Une
 migration ne se découvre fausse qu'au `npx supabase db push`, sur la base
-distante. Donc relire les migrations à la main, et **ne jamais réécrire un
+distante. Donc relire les migrations à la main, puis lancer
+`npm run verifier-base` après chaque poussée — il relit la base et vérifie les
+invariants de sécurité. Attention à ce qu'il regarde : au premier passage il a
+crié sur les privilèges par défaut du rôle interne `supabase_admin`, qui ne
+crée aucune de nos tables ; le contrôle a été resserré sur `postgres`, le rôle
+des migrations, après vérification sur une table témoin. Et **ne jamais
+réécrire un
 fichier SQL avec `String.replace()` en JavaScript** — un `$$` dans la chaîne
 de remplacement devient un seul `$` et casse la délimitation des corps de
 fonction PL/pgSQL. (Les corps de fonction de ce dépôt sont délimités par

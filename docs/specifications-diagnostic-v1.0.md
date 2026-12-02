@@ -419,7 +419,9 @@ en local) et le **build de production échoue** (§15).
   stack qu'admissible, charte graphique reprise.
 - **Supabase** : projet **dédié**, distinct de celui d'admissible. Décision du
   02/12/2026 : les migrations du diagnostic ne doivent jamais s'exécuter sur la
-  base où travaillent les élèves d'admissible.
+  base où travaillent les élèves d'admissible. Projet créé le 02/12/2026,
+  référence `undhlqqpnzqinvpbengy`, région **eu-central-1 (Francfort)** — c'est
+  cette région qui est annoncée dans les pages légales (§13).
 - **Vercel** : projet dédié, déploiement automatique sur `main`, domaine
   `diagnostic.parkours.fr` (CNAME à poser chez le registrar de `parkours.fr`).
 - **GitHub** : dépôt `diagnostic-parkours`.
@@ -453,9 +455,11 @@ puis **arrêt et accord explicite** avant la suivante.
 1. **Expéditeur des emails** : `diagnostic.parkours.fr` ou `parkours.fr` à
    vérifier dans Resend, et l'adresse exacte d'expédition (§14). Qui pose les
    enregistrements DNS ?
-2. **Accès à créer** : projet Supabase dédié, dépôt GitHub, projet Vercel,
-   CNAME du sous-domaine. `gh` n'est pas authentifié sur ce poste et la CLI
-   Vercel n'est pas installée (§15).
+2. **Accès à créer** : dépôt GitHub, projet Vercel, CNAME du sous-domaine.
+   `gh` n'est pas authentifié sur ce poste et la CLI Vercel n'est pas
+   installée (§15). Le projet Supabase, lui, existe depuis le 02/12/2026 et le
+   schéma y est appliqué ; il reste à renseigner ses deux clés API dans
+   `.env.local` pour que l'application puisse le joindre.
 3. **Les 14 autres diagnostics** : format d'arrivée des sujets (docx comme
    ceux du 6ème, ou saisie dans un modèle xlsx), et qui rédige.
 4. **Seuil de maîtrise à 75 %** (§7.1) : à confirmer sur les deux sujets du
