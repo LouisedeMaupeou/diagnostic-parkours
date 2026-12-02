@@ -3,6 +3,7 @@ import "server-only";
 import { createHash } from "node:crypto";
 
 import { createAdminClient } from "@/lib/supabase/admin.ts";
+import { utilisateurCourant } from "@/lib/comptes.ts";
 import type { TypeSaisie } from "@/lib/normalisation.ts";
 
 /**
@@ -107,22 +108,42 @@ type LigneReponse = {
 const texteSaisi = (ligne: LigneReponse | undefined) =>
   String(ligne?.valeur?.texte ?? "").trim();
 
+/**
+ * Deux façons légitimes d'ouvrir un bilan (§8.5, §9.5) :
+ *
+ *  - le **jeton du navigateur** où le diagnostic a été passé, déposé en
+ *    cookie — c'est ce qui permet à une famille de lire son bilan sans compte,
+ *    juste après la passation ;
+ *  - le **compte parent** auquel la passation est rattachée, qui retrouve le
+ *    bilan depuis n'importe quel appareil.
+ *
+ * L'accès professeur viendra à l'étape 7, par un troisième chemin.
+ */
+async function accesAutorise(
+  passation: { jeton_navigateur: string | null; compte_id: string | null },
+  jeton: string | undefined,
+): Promise<boolean> {
+  if (jeton && passation.jeton_navigateur === hacher(jeton)) return true;
+  if (!passation.compte_id) return false;
+  const user = await utilisateurCourant();
+  return Boolean(user && user.id === passation.compte_id);
+}
+
 export async function chargerBilanComplet(
   passationId: string,
   jeton: string | undefined,
 ): Promise<BilanComplet | null> {
-  if (!jeton) return null;
   const db = createAdminClient();
 
   const { data: p } = await db
     .from("passations")
     .select(
-      "id, statut, jeton_navigateur, diagnostic_id, eleve_prenom, eleve_nom, score, score_max, score_defi, score_defi_max, secondes_passees, soumise_le, diagnostics(titre, matiere, niveau)",
+      "id, statut, jeton_navigateur, compte_id, diagnostic_id, eleve_prenom, eleve_nom, score, score_max, score_defi, score_defi_max, secondes_passees, soumise_le, diagnostics(titre, matiere, niveau)",
     )
     .eq("id", passationId)
     .maybeSingle();
 
-  if (!p || p.jeton_navigateur !== hacher(jeton)) return null;
+  if (!p || !(await accesAutorise(p, jeton))) return null;
   if (p.statut !== "soumise") return null;
 
   const diagnostic = p.diagnostics as unknown as {

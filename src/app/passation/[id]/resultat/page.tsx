@@ -1,12 +1,12 @@
 import { cookies } from "next/headers";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next";
 
 import { Bilan } from "@/components/bilan";
 import { Entete } from "@/components/marque";
 import { PiedDePage } from "@/components/pied-de-page";
 import { chargerBilanComplet } from "@/lib/correction.ts";
-import { nomCookie } from "@/lib/passation.ts";
+import { nomCookie, resumePassation } from "@/lib/passation.ts";
 
 /**
  * Le bilan d'une passation soumise (§7.2).
@@ -28,7 +28,16 @@ export default async function PageResultat({
 }) {
   const { id } = await params;
   const magasin = await cookies();
-  const bilan = await chargerBilanComplet(id, magasin.get(nomCookie(id))?.value);
+  const jeton = magasin.get(nomCookie(id))?.value;
+
+  // Parcours libre sans compte : le bilan passe par la création de compte
+  // (§9.3). On le vérifie avant de charger quoi que ce soit.
+  const resume = await resumePassation(id, jeton);
+  if (resume?.origine === "libre" && resume.compteId === null) {
+    redirect(`/passation/${id}/compte`);
+  }
+
+  const bilan = await chargerBilanComplet(id, jeton);
   if (!bilan) notFound();
 
   return (

@@ -97,7 +97,7 @@ Le projet est découpé en neuf étapes (§16), livrées une par une.
 | 2 | Modèle de contenu et import des deux diagnostics 6ème | **livrée** |
 | 3 | Moteur de passation et notation serveur | **livrée** |
 | 4 | Résultats : grille par compétence, cinq objectifs, correction, PDF | **livrée** |
-| 5 | Parcours libre : création de compte, espace famille | à faire |
+| 5 | Parcours libre : création de compte, espace famille | **livrée** |
 | 6 | Parcours lien : jetons, campagnes, emails | à faire |
 | 7 | Accès professeur : recherche et fiche élève | à faire |
 | 8 | Admin : import/export xlsx, envois, comptes professeurs | à faire |
@@ -168,6 +168,23 @@ celle que l'élève a commise.
 présentations (`src/components/bilan.tsx` pour l'écran,
 `src/components/bilan-pdf.tsx` pour le PDF). Un bilan imprimé qui ne dirait
 pas la même chose que l'écran serait pire que pas de PDF.
+
+### Ce que l'étape 5 contient
+
+Le parcours libre complet : le diagnostic se passe sans compte, puis la
+soumission mène à la création du compte parent, qui ouvre le bilan et
+l'espace famille `/mes-diagnostics`. Connexion, déconnexion, et accès au bilan
+par deux chemins — le jeton du navigateur, ou le compte propriétaire depuis
+n'importe quel appareil.
+
+`src/proxy.ts` rafraîchit la session à chaque requête (convention Next 16, qui
+remplace `middleware.ts`). Il ne garde aucune route : les pages vérifient, la
+RLS tranche.
+
+**En attente de l'étape 6** : aucun email de confirmation ne part encore, et
+la connexion ne l'exige donc pas. Le service d'email intégré à Supabase est
+plafonné à deux envois par heure et n'est pas utilisé ; tout passera par
+Resend (§9.4, §14).
 
 ### Ce qu'il reste à faire avant une vraie mise en production
 

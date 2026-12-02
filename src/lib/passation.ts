@@ -377,6 +377,58 @@ export async function chargerPassation(
   };
 }
 
+export type ResumePassation = {
+  id: string;
+  statut: "en_cours" | "soumise" | "abandonnee";
+  origine: "lien" | "libre";
+  compteId: string | null;
+  elevePrenom: string;
+  eleveNom: string;
+  matiere: string;
+  niveau: string;
+  diagnosticTitre: string;
+};
+
+/**
+ * Le strict nécessaire pour décider quoi montrer après une soumission, sans
+ * charger tout le contenu du diagnostic (§9.3).
+ */
+export async function resumePassation(
+  passationId: string,
+  jeton: string | undefined,
+): Promise<ResumePassation | null> {
+  if (!jeton) return null;
+  const db = createAdminClient();
+
+  const { data } = await db
+    .from("passations")
+    .select(
+      "id, statut, origine, compte_id, jeton_navigateur, eleve_prenom, eleve_nom, diagnostics(titre, matiere, niveau)",
+    )
+    .eq("id", passationId)
+    .maybeSingle();
+
+  if (!data || data.jeton_navigateur !== hacher(jeton)) return null;
+
+  const diagnostic = data.diagnostics as unknown as {
+    titre: string;
+    matiere: string;
+    niveau: string;
+  };
+
+  return {
+    id: data.id,
+    statut: data.statut,
+    origine: data.origine,
+    compteId: data.compte_id,
+    elevePrenom: data.eleve_prenom,
+    eleveNom: data.eleve_nom,
+    matiere: diagnostic.matiere,
+    niveau: diagnostic.niveau,
+    diagnosticTitre: diagnostic.titre,
+  };
+}
+
 /**
  * Enregistre une réponse au fil de la saisie (§6.3).
  *

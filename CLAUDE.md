@@ -93,6 +93,13 @@ fonction PL/pgSQL. (Les corps de fonction de ce dépôt sont délimités par
   ajoute la condition « aucune question en relecture » (§4.4). Une requête de
   contenu public qui lit `diagnostics` directement peut servir un diagnostic
   incomplet.
+- **Ne jamais embarquer une table de contenu dans une requête faite avec la
+  session d'un utilisateur.** `select("…, diagnostics(titre)")` sur
+  `passations` échoue *entièrement* côté PostgREST, puisque `diagnostics`
+  n'accorde aucun droit à `authenticated` : l'espace famille s'affichait vide
+  alors que les passations étaient bien rattachées. Le catalogue se relit
+  séparément avec la clé de service. Et **toujours regarder l'`error` d'une
+  requête Supabase** : c'est de l'avoir ignorée que venait le symptôme muet.
 - **Le rôle vit dans `profils`, pas dans les métadonnées du jeton (§12).** Le
   privilège d'`update` sur `profils` est accordé colonne par colonne et exclut
   `role` : on ne devient pas professeur en modifiant son profil.

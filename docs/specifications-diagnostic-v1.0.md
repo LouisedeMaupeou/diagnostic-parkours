@@ -334,6 +334,17 @@ invitations(id, campagne_id, email, nom_destinataire, eleve_prenom, eleve_nom,
    confirmation d'email ferait perdre la famille. Un email de confirmation
    part en parallèle ; **la confirmation est exigée pour toute reconnexion
    ultérieure** et pour recevoir le bilan par email.
+
+   Le compte est créé par l'API d'administration de Supabase, et non par son
+   inscription publique : **le service d'email intégré à Supabase est plafonné
+   à deux envois par heure** sur un projet gratuit, et l'inscription échouait
+   sur ce quota. Tous les emails du service passent donc par Resend (§14), y
+   compris la confirmation d'adresse. Le double opt-in est tenu par
+   `profils.confirme_le`, pas par l'état de confirmation Supabase — c'est notre
+   règle, elle doit vivre chez nous. **Tant que l'étape 6 n'est pas livrée,
+   aucun email de confirmation ne part et la connexion ne l'exige pas** :
+   exiger une confirmation qu'aucun email ne permet d'obtenir fermerait la
+   porte à tout le monde.
 5. Espace famille `/mes-diagnostics` : les diagnostics passés par ses enfants,
    leurs bilans, et la possibilité d'en lancer un autre (autre matière, autre
    niveau).

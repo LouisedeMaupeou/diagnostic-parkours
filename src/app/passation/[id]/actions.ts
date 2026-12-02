@@ -7,6 +7,7 @@ import {
   chargerPassation,
   enregistrerReponse,
   nomCookie,
+  resumePassation,
   soumettre,
 } from "@/lib/passation.ts";
 
@@ -65,5 +66,20 @@ export async function terminer(passationId: string) {
   if (etat.statut === "en_cours") {
     await soumettre(passationId);
   }
-  redirect(`/passation/${passationId}/resultat`);
+
+  // Parcours libre : le bilan n'est lisible qu'une fois le compte créé (§9.3).
+  // C'est la page de création qui mène ensuite au bilan.
+  const magasin = await cookies();
+  const resume = await resumePassation(
+    passationId,
+    magasin.get(nomCookie(passationId))?.value,
+  );
+  const compteRequis =
+    resume?.origine === "libre" && resume.compteId === null;
+
+  redirect(
+    compteRequis
+      ? `/passation/${passationId}/compte`
+      : `/passation/${passationId}/resultat`,
+  );
 }
