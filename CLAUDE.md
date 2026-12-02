@@ -96,6 +96,16 @@ fonction PL/pgSQL. (Les corps de fonction de ce dépôt sont délimités par
 - **Le rôle vit dans `profils`, pas dans les métadonnées du jeton (§12).** Le
   privilège d'`update` sur `profils` est accordé colonne par colonne et exclut
   `role` : on ne devient pas professeur en modifiant son profil.
+- **L'écran du bilan et le PDF évoluent ensemble.** `src/lib/correction.ts`
+  est leur unique source de données ; `bilan.tsx` et `bilan-pdf.tsx` ne font
+  que présenter. Jamais un calcul dans l'un des deux.
+- **Dans le PDF, pas de `View` imbriquée dans le corps d'une question, ni de
+  `wrap={false}` sur sa boîte.** Les deux font échouer *tout* le document sur
+  « unsupported number: -1.8e+21 », sans que react-pdf dise laquelle. Une
+  ligne de `Text` par champ rend, et se lit aussi bien à l'impression. Les
+  caractères hors WinAnsi (signe moins U+2212 en tête) sont remplacés avant le
+  rendu, pour la même raison : Helvetica n'a pas leur glyphe, et la largeur
+  introuvable fait partir le calcul à l'infini.
 - **Les jetons de lien sont stockés hachés (§8.2).** Un dump de la base ne
   doit pas donner accès aux bilans. Même chose pour le jeton de navigateur
   d'une passation, déposé en cookie `httpOnly` : l'identifiant d'une passation

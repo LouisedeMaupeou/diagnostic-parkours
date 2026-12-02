@@ -96,7 +96,7 @@ Le projet est découpé en neuf étapes (§16), livrées une par une.
 | 1 | Socle : dépôt, Next 16, charte, pages légales, `/health`, schéma + RLS | **livrée** |
 | 2 | Modèle de contenu et import des deux diagnostics 6ème | **livrée** |
 | 3 | Moteur de passation et notation serveur | **livrée** |
-| 4 | Résultats : grille par compétence, cinq objectifs, correction, PDF | à faire |
+| 4 | Résultats : grille par compétence, cinq objectifs, correction, PDF | **livrée** |
 | 5 | Parcours libre : création de compte, espace famille | à faire |
 | 6 | Parcours lien : jetons, campagnes, emails | à faire |
 | 7 | Accès professeur : recherche et fiche élève | à faire |
@@ -156,6 +156,18 @@ Le cœur testable vit dans `src/lib` et porte **37 tests** (`npm test`) :
   multiple, les défis comptés à part ;
 - `bilan.ts` — les niveaux de maîtrise (§7.1) et le choix des cinq objectifs
   (§7.3).
+
+### Ce que l'étape 4 contient
+
+Le bilan complet, à l'écran et en PDF : score, grille de maîtrise par domaine,
+cinq objectifs, et la correction question par question — ce qui a été répondu,
+ce qui était attendu, l'explication, et l'erreur révélatrice quand c'est bien
+celle que l'élève a commise.
+
+`src/lib/correction.ts` est la **seule** source de données des deux
+présentations (`src/components/bilan.tsx` pour l'écran,
+`src/components/bilan-pdf.tsx` pour le PDF). Un bilan imprimé qui ne dirait
+pas la même chose que l'écran serait pire que pas de PDF.
 
 ### Ce qu'il reste à faire avant une vraie mise en production
 
