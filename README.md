@@ -129,10 +129,17 @@ Le projet est découpé en neuf étapes (§16), livrées une par une.
   tout ce qui a été importé — réponses comprises. **Ne pas le transmettre à un
   élève.**
 
-Les 75 questions sont en base **en statut `a_verifier`** : leurs explications
+Les questions entrent en base **en statut `a_verifier`** : leurs explications
 ont été rédigées hors du corrigé d'origine (celui de français n'en comportait
 pas), et elles doivent être relues avant qu'un élève les voie. Relancer
-l'import avec `--publier` une fois la relecture faite.
+l'import avec `--publier` une fois la relecture faite — le drapeau vaut pour
+le diagnostic entier, questions et publication, et un import sans `--publier`
+le repasse en relecture.
+
+État au 02/12/2026 : **mathématiques 6ème publié à titre provisoire** pour que
+l'étape 3 puisse être développée et testée de bout en bout, **français 6ème en
+relecture**. Le diagnostic de maths est donc à relire avant toute mise en
+ligne réelle.
 
 ### Ce qu'il reste à faire avant une vraie mise en production
 

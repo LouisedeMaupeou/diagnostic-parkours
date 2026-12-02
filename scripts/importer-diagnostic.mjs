@@ -228,6 +228,14 @@ async function ecrire(db, doc, { publier, force }) {
         duree_indicative_min: doc.dureeIndicativeMin,
         consigne_generale: doc.consigneGenerale,
         materiel: doc.materiel ?? null,
+        // `--publier` vaut pour le diagnostic entier : ses questions *et* son
+        // drapeau. L'inverse est tout aussi voulu — réimporter sans
+        // `--publier` repasse les questions en relecture, donc le diagnostic
+        // doit cesser d'être publié. Un diagnostic marqué publié dont les
+        // questions sont en relecture ne serait de toute façon pas jouable
+        // (vue `diagnostics_jouables`), mais il mentirait à l'écran
+        // d'administration.
+        publie: Boolean(publier),
       },
       { onConflict: "matiere,niveau,version" },
     )
