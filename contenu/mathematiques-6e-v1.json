@@ -1,0 +1,549 @@
+{
+  "matiere": "mathematiques",
+  "niveau": "6e",
+  "version": 1,
+  "titre": "Diagnostic de mathématiques — Entrée en 6ème",
+  "dureeIndicativeMin": 35,
+  "consigneGenerale": "Réponds seul aux questions, sans calculatrice, sans ton cahier et sans demander d'aide. Tu peux faire tes calculs au brouillon. Lis attentivement chaque consigne. Pour les questions à choix multiples, une seule réponse est attendue, sauf indication contraire.",
+  "materiel": "Une feuille de brouillon et un crayon. Pose tes opérations au brouillon, puis reporte seulement le résultat.",
+
+  "competences": [
+    { "code": "nb-lire-ecrire", "domaine": "Nombres", "libelle": "Lire et écrire les grands nombres entiers", "objectif": "Revoir l'écriture des grands nombres : les classes de trois chiffres et les zéros intercalaires", "chapitre": "Les grands nombres entiers" },
+    { "code": "nb-valeur-chiffres", "domaine": "Nombres", "libelle": "Connaître la valeur des chiffres (entiers et décimaux)", "objectif": "Revoir la valeur de chaque chiffre selon son rang, des milliers aux millièmes", "chapitre": "Numération décimale" },
+    { "code": "nb-comparer-ranger", "domaine": "Nombres", "libelle": "Comparer, ranger, intercaler des décimaux", "objectif": "Revoir la comparaison des nombres décimaux : ce n'est pas le nombre de chiffres qui décide", "chapitre": "Comparer et ranger les décimaux" },
+    { "code": "nb-fraction-decimale", "domaine": "Nombres", "libelle": "Passer d'une fraction décimale à l'écriture décimale", "objectif": "Revoir le passage entre fractions décimales et écriture à virgule", "chapitre": "Fractions décimales et nombres décimaux" },
+
+    { "code": "fr-partage", "domaine": "Fractions", "libelle": "Exprimer un partage par une fraction", "objectif": "Revoir ce que comptent le numérateur et le dénominateur dans un partage", "chapitre": "Le sens des fractions" },
+    { "code": "fr-egales", "domaine": "Fractions", "libelle": "Reconnaître des fractions égales", "objectif": "Revoir les fractions égales et les écritures simplifiées", "chapitre": "Fractions égales" },
+    { "code": "fr-comparer", "domaine": "Fractions", "libelle": "Comparer des fractions (à 1, à un entier, entre elles)", "objectif": "Revoir la comparaison d'une fraction à 1 et à un entier", "chapitre": "Comparer des fractions" },
+    { "code": "fr-droite-graduee", "domaine": "Fractions", "libelle": "Repérer une fraction sur une droite graduée", "objectif": "Revoir le repérage des fractions sur une droite graduée : on compte les intervalles, pas les traits", "chapitre": "Fractions sur une droite graduée" },
+
+    { "code": "ca-tables", "domaine": "Calcul", "libelle": "Connaître les tables de multiplication", "objectif": "Reprendre les tables de multiplication jusqu'à 9, dans les deux sens", "chapitre": "Tables de multiplication" },
+    { "code": "ca-mult-div-10", "domaine": "Calcul", "libelle": "Multiplier et diviser par 10, 100", "objectif": "Revoir la multiplication et la division par 10 et 100, y compris sur les décimaux", "chapitre": "Multiplier et diviser par 10, 100, 1000" },
+    { "code": "ca-mental-decimaux", "domaine": "Calcul", "libelle": "Calculer mentalement avec des décimaux simples", "objectif": "S'entraîner au calcul mental sur les décimaux simples et les compléments à 1", "chapitre": "Calcul mental avec les décimaux" },
+    { "code": "ca-poser-add-sous", "domaine": "Calcul", "libelle": "Poser addition et soustraction (entiers et décimaux)", "objectif": "Reprendre la soustraction avec retenues et l'addition de décimaux, virgules alignées", "chapitre": "Additionner et soustraire en colonnes" },
+    { "code": "ca-poser-mult", "domaine": "Calcul", "libelle": "Poser une multiplication", "objectif": "Reprendre la multiplication posée : le décalage des lignes et la place de la virgule", "chapitre": "La multiplication posée" },
+    { "code": "ca-poser-division", "domaine": "Calcul", "libelle": "Poser une division euclidienne", "objectif": "Reprendre la division euclidienne et la condition sur le reste", "chapitre": "La division euclidienne" },
+    { "code": "ca-ordre-grandeur", "domaine": "Calcul", "libelle": "Estimer un ordre de grandeur", "objectif": "S'entraîner à estimer un résultat avant de calculer", "chapitre": "Ordres de grandeur" },
+    { "code": "ca-proprietes", "domaine": "Calcul", "libelle": "Utiliser les propriétés des opérations", "objectif": "Revoir la distributivité pour décomposer un calcul et aller plus vite", "chapitre": "Propriétés des opérations" },
+
+    { "code": "pb-plusieurs-etapes", "domaine": "Problèmes", "libelle": "Résoudre un problème en plusieurs étapes", "objectif": "S'entraîner aux problèmes à deux étapes : repérer la question finale avant de calculer", "chapitre": "Problèmes à plusieurs étapes" },
+    { "code": "pb-proportionnalite", "domaine": "Problèmes", "libelle": "Résoudre un problème de proportionnalité", "objectif": "Revoir la proportionnalité : chercher le rapport entre les quantités", "chapitre": "Proportionnalité" },
+    { "code": "pb-reste-division", "domaine": "Problèmes", "libelle": "Interpréter le reste d'une division", "objectif": "S'entraîner à interpréter le reste d'une division dans un problème concret", "chapitre": "Division et interprétation du reste" },
+    { "code": "pb-fraction-quantite", "domaine": "Problèmes", "libelle": "Calculer la fraction d'une quantité", "objectif": "Revoir le calcul d'une fraction d'une quantité", "chapitre": "Fraction d'une quantité" },
+
+    { "code": "gm-convertir", "domaine": "Grandeurs et mesures", "libelle": "Convertir des unités de mesure", "objectif": "Reprendre les tableaux de conversion : longueurs, masses, contenances", "chapitre": "Unités et conversions" },
+    { "code": "gm-durees", "domaine": "Grandeurs et mesures", "libelle": "Calculer des durées et des horaires", "objectif": "Revoir le calcul des durées : on compte en base 60, pas en base 10", "chapitre": "Durées et horaires" },
+    { "code": "gm-perimetre-aire", "domaine": "Grandeurs et mesures", "libelle": "Distinguer et calculer périmètre et aire", "objectif": "Revoir la différence entre périmètre et aire, et leurs formules pour le rectangle", "chapitre": "Périmètre et aire" },
+
+    { "code": "geo-vocabulaire", "domaine": "Espace et géométrie", "libelle": "Maîtriser le vocabulaire géométrique", "objectif": "Reprendre le vocabulaire de base : perpendiculaires, parallèles, angles aigus et obtus", "chapitre": "Vocabulaire de géométrie" },
+    { "code": "geo-figures-solides", "domaine": "Espace et géométrie", "libelle": "Reconnaître les figures et solides usuels", "objectif": "Revoir les quadrilatères, les triangles particuliers, le cercle et les solides usuels", "chapitre": "Figures et solides usuels" },
+    { "code": "geo-symetrie", "domaine": "Espace et géométrie", "libelle": "Reconnaître des axes de symétrie", "objectif": "S'entraîner à trouver les axes de symétrie d'une figure", "chapitre": "Symétrie axiale" },
+    { "code": "geo-programme-construction", "domaine": "Espace et géométrie", "libelle": "Lire un programme de construction", "objectif": "S'entraîner à suivre un programme de construction et à anticiper la figure obtenue", "chapitre": "Programmes de construction" }
+  ],
+
+  "parties": [
+    {
+      "titre": "Nombres entiers et décimaux",
+      "dureeMin": 5,
+      "questions": [
+        {
+          "numeroExterne": "p1q1", "numeroAffiche": "1", "type": "saisie_courte",
+          "enonce": "Écris en chiffres le nombre suivant : « trois millions quarante mille six cent cinq ».",
+          "competences": ["nb-lire-ecrire"],
+          "explication": "Trois millions s'écrivent 3 000 000. Quarante mille occupe ensuite la classe des mille : 040. Puis six cent cinq : 605. On obtient 3 040 605. Chaque classe compte trois chiffres, et les rangs vides se remplissent par des zéros.",
+          "erreurRevelatrice": "340 605 ou 3 400 605 : des zéros oubliés ou mal placés, parce que le nombre est écrit comme il se prononce plutôt que classe par classe.",
+          "champs": [{ "typeSaisie": "nombre", "reponsesAcceptees": ["3040605"] }]
+        },
+        {
+          "numeroExterne": "p1q2", "numeroAffiche": "2", "type": "choix_unique",
+          "enonce": "Dans le nombre 7 452 916, quel est le chiffre des dizaines de mille ?",
+          "competences": ["nb-valeur-chiffres"],
+          "explication": "On lit les rangs de droite à gauche : 6 unités, 1 dizaine, 9 centaines, 2 unités de mille, 5 dizaines de mille, 4 centaines de mille, 7 millions. Le chiffre des dizaines de mille est donc 5.",
+          "erreurRevelatrice": "Répondre 4 : les dizaines de mille et les centaines de mille sont confondues, on se décale d'un rang.",
+          "options": [
+            { "lettre": "A", "libelle": "7" },
+            { "lettre": "B", "libelle": "4" },
+            { "lettre": "C", "libelle": "5", "estCorrecte": true },
+            { "lettre": "D", "libelle": "2" }
+          ]
+        },
+        {
+          "numeroExterne": "p1q3", "numeroAffiche": "3", "type": "ordre",
+          "enonce": "Range ces nombres dans l'ordre croissant, du plus petit au plus grand.",
+          "competences": ["nb-comparer-ranger"],
+          "explication": "Les parties entières sont toutes égales à 3 : on compare donc les décimales, rang par rang. Au rang des dixièmes : 0 pour 3,05 ; 1 pour 3,15 ; 5 pour 3,5 et 3,51. Entre 3,5 et 3,51, on compare les centièmes : 0 contre 1. D'où 3,05 < 3,15 < 3,5 < 3,51.",
+          "erreurRevelatrice": "3,5 placé en premier : la règle « plus il y a de chiffres, plus le nombre est grand », vraie pour les entiers, est appliquée à tort aux décimaux.",
+          "elements": [
+            { "libelle": "3,5", "position": 3 },
+            { "libelle": "3,15", "position": 2 },
+            { "libelle": "3,05", "position": 1 },
+            { "libelle": "3,51", "position": 4 }
+          ]
+        },
+        {
+          "numeroExterne": "p1q4", "numeroAffiche": "4", "type": "choix_unique",
+          "enonce": "Quel nombre est compris entre 4,7 et 4,8 ?",
+          "competences": ["nb-comparer-ranger"],
+          "explication": "Entre deux décimaux, il y a toujours d'autres décimaux. 4,75 se lit « 4 et 75 centièmes », et 75 centièmes est bien entre 70 et 80 centièmes.",
+          "erreurRevelatrice": "Répondre 4,08 : la partie décimale est lue comme un entier, et 08 semble tomber entre 7 et 8.",
+          "options": [
+            { "lettre": "A", "libelle": "4,65" },
+            { "lettre": "B", "libelle": "4,75", "estCorrecte": true },
+            { "lettre": "C", "libelle": "4,85" },
+            { "lettre": "D", "libelle": "4,08" }
+          ]
+        },
+        {
+          "numeroExterne": "p1q5", "numeroAffiche": "5", "type": "choix_unique",
+          "enonce": "Dans le nombre 12,374, que représente le chiffre 7 ?",
+          "competences": ["nb-valeur-chiffres"],
+          "explication": "Après la virgule viennent les dixièmes, puis les centièmes, puis les millièmes : 3 dixièmes, 7 centièmes, 4 millièmes. Le 7 vaut donc 7 centièmes.",
+          "erreurRevelatrice": "Répondre 7 dixièmes : les rangs après la virgule ne sont pas encore automatisés, on s'arrête au premier nom connu.",
+          "options": [
+            { "lettre": "A", "libelle": "7 dizaines" },
+            { "lettre": "B", "libelle": "7 dixièmes" },
+            { "lettre": "C", "libelle": "7 centièmes", "estCorrecte": true },
+            { "lettre": "D", "libelle": "7 millièmes" }
+          ]
+        },
+        {
+          "numeroExterne": "p1q6", "numeroAffiche": "6", "type": "saisie_courte",
+          "enonce": "Écris le nombre décimal qui correspond à chacune de ces écritures.",
+          "competences": ["nb-fraction-decimale"],
+          "explication": "25/100 se lit « 25 centièmes » : les centièmes occupent le deuxième rang après la virgule, donc 0,25. « 3 unités et 4 centièmes » donne 3,04 — il faut un zéro au rang des dixièmes, qui est vide.",
+          "erreurRevelatrice": "Écrire 3,4 au lieu de 3,04 : le zéro des dixièmes est oublié, dixièmes et centièmes sont confondus.",
+          "champs": [
+            { "libelle": "25/100", "typeSaisie": "nombre", "reponsesAcceptees": ["0,25"] },
+            { "libelle": "3 unités et 4 centièmes", "typeSaisie": "nombre", "reponsesAcceptees": ["3,04"] }
+          ]
+        },
+        {
+          "numeroExterne": "p1defi", "numeroAffiche": "Défi", "type": "saisie_courte", "estDefi": true,
+          "enonce": "Combien y a-t-il de nombres entiers compris entre 3,7 et 12,02 ?",
+          "explication": "Les entiers concernés vont de 4 à 12. De 4 à 12, il y en a 12 − 4 + 1 = 9. Cette question demande de relier décimaux et entiers, et de dénombrer un intervalle sans oublier les bornes.",
+          "champs": [{ "typeSaisie": "nombre", "reponsesAcceptees": ["9"] }]
+        }
+      ]
+    },
+
+    {
+      "titre": "Fractions",
+      "dureeMin": 5,
+      "questions": [
+        {
+          "numeroExterne": "p2q1", "numeroAffiche": "1", "type": "saisie_courte",
+          "enonce": "Une pizza est coupée en 8 parts égales. Tom en mange 3. Quelle fraction de la pizza Tom a-t-il mangée ?",
+          "competences": ["fr-partage"],
+          "explication": "Le dénominateur dit en combien de parts égales le tout est partagé : 8. Le numérateur dit combien de parts sont prises : 3. Tom a mangé 3/8 de la pizza.",
+          "erreurRevelatrice": "Répondre 3/5 : les parts mangées sont comparées aux parts restantes au lieu du total.",
+          "champs": [{ "typeSaisie": "fraction", "reponsesAcceptees": ["3/8"] }]
+        },
+        {
+          "numeroExterne": "p2q2", "numeroAffiche": "2", "type": "choix_unique",
+          "enonce": "Quelle fraction est égale à 1/2 ?",
+          "competences": ["fr-egales"],
+          "explication": "Multiplier numérateur et dénominateur par un même nombre ne change pas la valeur : 1/2 = 2/4. Sur un dessin, une part sur deux ou deux parts sur quatre recouvrent la même surface.",
+          "erreurRevelatrice": "Répondre 2/1 : le numérateur et le dénominateur sont intervertis, et 2/1 vaut en réalité 2.",
+          "options": [
+            { "lettre": "A", "libelle": "2/4", "estCorrecte": true },
+            { "lettre": "B", "libelle": "1/3" },
+            { "lettre": "C", "libelle": "2/1" },
+            { "lettre": "D", "libelle": "3/5" }
+          ]
+        },
+        {
+          "numeroExterne": "p2q3", "numeroAffiche": "3", "type": "saisie_courte",
+          "enonce": "Complète chaque comparaison avec le signe <, > ou =.",
+          "competences": ["fr-comparer"],
+          "explication": "3/4 est plus petit que 1, car le numérateur est plus petit que le dénominateur. 5/2 vaut 2,5, donc plus que 2. Enfin, à dénominateur égal, c'est le numérateur qui décide : 2/5 < 4/5.",
+          "erreurRevelatrice": "Écrire 5/2 < 2 : une fraction est perçue comme toujours inférieure à 1, alors qu'elle dépasse 1 dès que le numérateur dépasse le dénominateur.",
+          "champs": [
+            { "libelle": "3/4 … 1", "typeSaisie": "texte", "reponsesAcceptees": ["<"] },
+            { "libelle": "5/2 … 2", "typeSaisie": "texte", "reponsesAcceptees": [">"] },
+            { "libelle": "2/5 … 4/5", "typeSaisie": "texte", "reponsesAcceptees": ["<"] }
+          ]
+        },
+        {
+          "numeroExterne": "p2q4", "numeroAffiche": "4", "type": "choix_unique",
+          "enonce": "Quelle fraction est égale à 0,7 ?",
+          "competences": ["nb-fraction-decimale"],
+          "explication": "0,7 se lit « 7 dixièmes », ce qui s'écrit 7/10. Attention à 70/10, qui vaut 7 et non 0,7.",
+          "erreurRevelatrice": "Répondre 7/100 : dixièmes et centièmes sont confondus, le premier rang après la virgule est pris pour les centièmes.",
+          "options": [
+            { "lettre": "A", "libelle": "7/100" },
+            { "lettre": "B", "libelle": "7/10", "estCorrecte": true },
+            { "lettre": "C", "libelle": "1/7" },
+            { "lettre": "D", "libelle": "70/10" }
+          ]
+        },
+        {
+          "numeroExterne": "p2q5", "numeroAffiche": "5", "type": "saisie_courte",
+          "enonce": "Calcule le quart de 20.",
+          "competences": ["pb-fraction-quantite"],
+          "explication": "Prendre le quart, c'est partager en 4 parts égales : 20 : 4 = 5. Prendre une fraction d'une quantité, c'est toujours diviser par le dénominateur, puis multiplier par le numérateur.",
+          "erreurRevelatrice": "Répondre 80 : on multiplie par 4 au lieu de diviser, « quart » étant associé au nombre 4 sans son sens de partage.",
+          "champs": [{ "typeSaisie": "nombre", "reponsesAcceptees": ["5"] }]
+        },
+        {
+          "numeroExterne": "p2q6", "numeroAffiche": "6", "type": "saisie_courte",
+          "enonce": "Une droite graduée va de 0 à 1. Le segment entre 0 et 1 est partagé en 5 parts égales. Quelle fraction correspond à la 3e graduation après 0 ?",
+          "competences": ["fr-droite-graduee"],
+          "explication": "Chaque part vaut 1/5. La 3e graduation après 0 est donc à 3 parts de l'origine : 3/5.",
+          "erreurRevelatrice": "Répondre 3/6 : les traits sont comptés au lieu des intervalles, ce qui ajoute une unité au dénominateur.",
+          "champs": [{ "typeSaisie": "fraction", "reponsesAcceptees": ["3/5"] }]
+        },
+        {
+          "numeroExterne": "p2defi", "numeroAffiche": "Défi", "type": "saisie_courte", "estDefi": true,
+          "enonce": "Écris 7/4 sous la forme d'un nombre entier plus une fraction plus petite que 1, puis sous la forme d'un nombre décimal.",
+          "explication": "4/4 font 1, il reste 3/4 : donc 7/4 = 1 + 3/4. Et comme 3/4 = 0,75, on obtient 1,75. Cette question relie trois écritures d'un même nombre.",
+          "champs": [
+            { "libelle": "Nombre entier", "typeSaisie": "nombre", "reponsesAcceptees": ["1"] },
+            { "libelle": "Fraction", "typeSaisie": "fraction", "reponsesAcceptees": ["3/4"] },
+            { "libelle": "Nombre décimal", "typeSaisie": "nombre", "reponsesAcceptees": ["1,75"] }
+          ]
+        }
+      ]
+    },
+
+    {
+      "titre": "Calcul",
+      "dureeMin": 8,
+      "questions": [
+        {
+          "numeroExterne": "p3q1a", "numeroAffiche": "1 a", "section": "A. Calcul mental",
+          "type": "saisie_courte",
+          "enonce": "Écris directement le résultat, sans poser l'opération.",
+          "competences": ["ca-tables"],
+          "explication": "Ces trois calculs reposent sur les tables : 7 × 8 = 56, 63 : 9 = 7, et 25 × 4 = 100. La division se lit comme une multiplication à trous : 9 × ? = 63.",
+          "champs": [
+            { "libelle": "7 × 8", "typeSaisie": "nombre", "reponsesAcceptees": ["56"] },
+            { "libelle": "63 : 9", "typeSaisie": "nombre", "reponsesAcceptees": ["7"] },
+            { "libelle": "25 × 4", "typeSaisie": "nombre", "reponsesAcceptees": ["100"] }
+          ]
+        },
+        {
+          "numeroExterne": "p3q1b", "numeroAffiche": "1 b", "section": "A. Calcul mental",
+          "type": "saisie_courte",
+          "enonce": "Écris directement le résultat, sans poser l'opération.",
+          "competences": ["ca-mult-div-10"],
+          "explication": "Multiplier par 10 ou 100 décale les chiffres vers la gauche, diviser les décale vers la droite : 45 × 10 = 450, 3,6 × 100 = 360, 250 : 10 = 25. On ne « rajoute pas des zéros » : on change le rang de chaque chiffre.",
+          "erreurRevelatrice": "Écrire 3,600 pour 3,6 × 100 : la règle « on ajoute deux zéros », valable pour les entiers, est appliquée telle quelle à un décimal.",
+          "champs": [
+            { "libelle": "45 × 10", "typeSaisie": "nombre", "reponsesAcceptees": ["450"] },
+            { "libelle": "3,6 × 100", "typeSaisie": "nombre", "reponsesAcceptees": ["360"] },
+            { "libelle": "250 : 10", "typeSaisie": "nombre", "reponsesAcceptees": ["25"] }
+          ]
+        },
+        {
+          "numeroExterne": "p3q1c", "numeroAffiche": "1 c", "section": "A. Calcul mental",
+          "type": "saisie_courte",
+          "enonce": "Écris directement le résultat, sans poser l'opération.",
+          "competences": ["ca-mental-decimaux"],
+          "explication": "4,5 + 2,5 : les deux moitiés se complètent, 4 + 2 = 6 et 0,5 + 0,5 = 1, soit 7. Pour 1 − 0,3, on cherche ce qu'il manque à 0,3 pour atteindre 1 : 0,7.",
+          "erreurRevelatrice": "Répondre 0,3 ou 1,3 à 1 − 0,3 : le complément à 1 n'est pas installé, la soustraction est traitée comme si la virgule n'existait pas.",
+          "champs": [
+            { "libelle": "4,5 + 2,5", "typeSaisie": "nombre", "reponsesAcceptees": ["7"] },
+            { "libelle": "1 − 0,3", "typeSaisie": "nombre", "reponsesAcceptees": ["0,7"] }
+          ]
+        },
+        {
+          "numeroExterne": "p3q2a", "numeroAffiche": "2 a", "section": "B. Calcul posé",
+          "type": "saisie_courte",
+          "enonce": "Pose l'opération au brouillon, puis reporte le résultat : 4 805 − 2 967",
+          "competences": ["ca-poser-add-sous"],
+          "explication": "4 805 − 2 967 = 1 838. La soustraction demande trois retenues successives : chaque fois que le chiffre du haut est plus petit, on emprunte au rang suivant.",
+          "erreurRevelatrice": "Un résultat proche mais faux de quelques dizaines ou centaines : une retenue est perdue en chemin.",
+          "champs": [{ "typeSaisie": "nombre", "reponsesAcceptees": ["1838"] }]
+        },
+        {
+          "numeroExterne": "p3q2b", "numeroAffiche": "2 b", "section": "B. Calcul posé",
+          "type": "saisie_courte",
+          "enonce": "Pose l'opération au brouillon, puis reporte le résultat : 23,7 + 8,45",
+          "competences": ["ca-poser-add-sous"],
+          "explication": "23,7 + 8,45 = 32,15. Pour additionner des décimaux, on aligne les virgules — et non les derniers chiffres : 23,7 vaut 23,70.",
+          "erreurRevelatrice": "Un résultat du type 10,82 : les nombres ont été alignés par la droite au lieu d'aligner les virgules.",
+          "champs": [{ "typeSaisie": "nombre", "reponsesAcceptees": ["32,15"] }]
+        },
+        {
+          "numeroExterne": "p3q2c", "numeroAffiche": "2 c", "section": "B. Calcul posé",
+          "type": "saisie_courte",
+          "enonce": "Pose l'opération au brouillon, puis reporte le résultat : 247 × 36",
+          "competences": ["ca-poser-mult"],
+          "explication": "247 × 36 = 8 892. On calcule 247 × 6 = 1 482, puis 247 × 30 = 7 410, et on additionne. La deuxième ligne se décale d'un rang parce qu'on multiplie par des dizaines.",
+          "erreurRevelatrice": "Un résultat voisin de 2 200 : le décalage de la deuxième ligne a été oublié, on a multiplié par 3 au lieu de 30.",
+          "champs": [{ "typeSaisie": "nombre", "reponsesAcceptees": ["8892"] }]
+        },
+        {
+          "numeroExterne": "p3q2d", "numeroAffiche": "2 d", "section": "B. Calcul posé",
+          "type": "saisie_courte",
+          "enonce": "Pose l'opération au brouillon, puis reporte le résultat : 12,5 × 6",
+          "competences": ["ca-poser-mult"],
+          "explication": "12,5 × 6 = 75. On peut calculer 125 × 6 = 750, puis placer la virgule : il y a un chiffre après la virgule dans 12,5, donc un chiffre après la virgule dans le résultat, soit 75,0.",
+          "erreurRevelatrice": "Répondre 7,5 ou 750 : la virgule est mal placée, le nombre de décimales du résultat n'a pas été contrôlé.",
+          "champs": [{ "typeSaisie": "nombre", "reponsesAcceptees": ["75"] }]
+        },
+        {
+          "numeroExterne": "p3q3", "numeroAffiche": "3", "section": "B. Calcul posé",
+          "type": "saisie_courte",
+          "enonce": "Pose la division de 538 par 7, puis donne le quotient et le reste.",
+          "competences": ["ca-poser-division"],
+          "explication": "7 × 76 = 532, et 538 − 532 = 6. Le quotient est 76 et le reste 6. Le reste doit toujours être plus petit que le diviseur : s'il atteint 7, c'est que le quotient peut encore augmenter.",
+          "erreurRevelatrice": "Un reste supérieur ou égal à 7 : la division a été arrêtée trop tôt, la condition sur le reste n'est pas vérifiée.",
+          "champs": [
+            { "libelle": "Quotient", "typeSaisie": "nombre", "reponsesAcceptees": ["76"] },
+            { "libelle": "Reste", "typeSaisie": "nombre", "reponsesAcceptees": ["6"] }
+          ]
+        },
+        {
+          "numeroExterne": "p3q4", "numeroAffiche": "4", "section": "C. Estimer et raisonner",
+          "type": "choix_unique",
+          "enonce": "Sans poser l'opération, quel est l'ordre de grandeur du résultat de 398 × 21 ?",
+          "competences": ["ca-ordre-grandeur"],
+          "explication": "398 est proche de 400 et 21 de 20. Or 400 × 20 = 8 000. L'ordre de grandeur permet de vérifier un résultat avant même de le calculer.",
+          "erreurRevelatrice": "Un ordre de grandeur dix fois trop grand ou trop petit : les zéros des deux facteurs n'ont pas été comptés ensemble.",
+          "options": [
+            { "lettre": "A", "libelle": "800" },
+            { "lettre": "B", "libelle": "8 000", "estCorrecte": true },
+            { "lettre": "C", "libelle": "80 000" },
+            { "lettre": "D", "libelle": "800 000" }
+          ]
+        },
+        {
+          "numeroExterne": "p3q5", "numeroAffiche": "5", "section": "C. Estimer et raisonner",
+          "type": "saisie_courte",
+          "enonce": "Complète : 15 × 12 = 15 × 10 + 15 × …",
+          "competences": ["ca-proprietes"],
+          "explication": "12 se décompose en 10 + 2, donc 15 × 12 = 15 × 10 + 15 × 2. C'est la distributivité : elle permet de remplacer une multiplication difficile par deux calculs faciles.",
+          "erreurRevelatrice": "Répondre 12 : la décomposition n'est pas vue, le nombre de départ est recopié.",
+          "champs": [{ "typeSaisie": "nombre", "reponsesAcceptees": ["2"] }]
+        },
+        {
+          "numeroExterne": "p3defi", "numeroAffiche": "Défi", "type": "saisie_courte", "estDefi": true,
+          "enonce": "Sans poser l'opération, calcule 99 × 24, puis explique ta méthode.",
+          "explication": "99 = 100 − 1, donc 99 × 24 = 2 400 − 24 = 2 376. Remplacer un nombre par une différence facile à calculer est au cœur du calcul réfléchi.",
+          "champs": [
+            { "libelle": "Résultat", "typeSaisie": "nombre", "reponsesAcceptees": ["2376"] },
+            { "libelle": "Ta méthode", "typeSaisie": "libre", "points": 0 }
+          ]
+        }
+      ]
+    },
+
+    {
+      "titre": "Résolution de problèmes",
+      "dureeMin": 7,
+      "consigne": "Pour chaque problème, écris ton résultat dans la case prévue. Tu peux détailler ton raisonnement dans la zone de rédaction : elle n'est pas notée, mais ton professeur la lira.",
+      "questions": [
+        {
+          "numeroExterne": "p4q1", "numeroAffiche": "1", "type": "saisie_courte",
+          "enonce": "Un libraire reçoit 12 cartons de 24 livres. Il vend 175 livres. Combien de livres lui reste-t-il ?",
+          "competences": ["pb-plusieurs-etapes"],
+          "explication": "Deux étapes : d'abord le total reçu, 12 × 24 = 288 livres ; ensuite ce qui reste, 288 − 175 = 113 livres.",
+          "erreurRevelatrice": "Répondre 288 : le calcul s'arrête à la première étape, la question finale a été perdue de vue.",
+          "champs": [
+            { "libelle": "Résultat", "typeSaisie": "nombre", "reponsesAcceptees": ["113"], "unite": "livres" },
+            { "libelle": "Ton calcul et ta réponse par une phrase", "typeSaisie": "libre", "points": 0 }
+          ]
+        },
+        {
+          "numeroExterne": "p4q2", "numeroAffiche": "2", "type": "saisie_courte",
+          "enonce": "3 cahiers coûtent 4,50 €. Combien coûtent 9 cahiers identiques ?",
+          "competences": ["pb-proportionnalite"],
+          "explication": "9 cahiers, c'est 3 fois 3 cahiers. Le prix est donc multiplié par 3 : 4,50 × 3 = 13,50 €.",
+          "erreurRevelatrice": "Répondre 40,50 € : le prix de 3 cahiers a été multiplié par 9, comme s'il s'agissait du prix d'un seul.",
+          "champs": [
+            { "libelle": "Résultat", "typeSaisie": "nombre", "reponsesAcceptees": ["13,50"], "unite": "€" },
+            { "libelle": "Ton calcul et ta réponse par une phrase", "typeSaisie": "libre", "points": 0 }
+          ]
+        },
+        {
+          "numeroExterne": "p4q3", "numeroAffiche": "3", "type": "saisie_courte",
+          "enonce": "Une école organise une sortie pour 130 élèves. Un car peut transporter 50 élèves. Combien de cars faut-il réserver ?",
+          "competences": ["pb-reste-division"],
+          "explication": "130 : 50 donne 2 et il reste 30. Ces 30 élèves doivent aussi partir : il faut donc un troisième car, soit 3 cars.",
+          "erreurRevelatrice": "Répondre 2 ou 2,6 : le reste de la division n'a pas été interprété dans le contexte, où un car de plus est nécessaire.",
+          "champs": [
+            { "libelle": "Résultat", "typeSaisie": "nombre", "reponsesAcceptees": ["3"], "unite": "cars" },
+            { "libelle": "Ton calcul et ta réponse par une phrase", "typeSaisie": "libre", "points": 0 }
+          ]
+        },
+        {
+          "numeroExterne": "p4q4", "numeroAffiche": "4", "type": "saisie_courte",
+          "enonce": "Léo a 40 billes. Il donne les 3/4 de ses billes à sa sœur. Combien de billes lui reste-t-il ?",
+          "competences": ["pb-fraction-quantite"],
+          "explication": "Les 3/4 de 40, c'est 40 : 4 = 10, puis 10 × 3 = 30 billes données. Il lui reste donc 40 − 30 = 10 billes. On peut aussi voir qu'il garde 1/4 de ses billes.",
+          "erreurRevelatrice": "Répondre 30 : c'est le nombre de billes données, donc la réponse à la question intermédiaire et non à celle posée.",
+          "champs": [
+            { "libelle": "Résultat", "typeSaisie": "nombre", "reponsesAcceptees": ["10"], "unite": "billes" },
+            { "libelle": "Ton calcul et ta réponse par une phrase", "typeSaisie": "libre", "points": 0 }
+          ]
+        },
+        {
+          "numeroExterne": "p4defi", "numeroAffiche": "Défi", "type": "saisie_courte", "estDefi": true,
+          "enonce": "Dans une classe de 28 élèves, il y a 4 filles de plus que de garçons. Combien y a-t-il de filles ?",
+          "explication": "Si on retire les 4 filles supplémentaires, il reste 24 élèves à répartir également : 12 garçons et 12 filles. En remettant les 4, on obtient 16 filles et 12 garçons.",
+          "champs": [{ "typeSaisie": "nombre", "reponsesAcceptees": ["16"], "unite": "filles" }]
+        }
+      ]
+    },
+
+    {
+      "titre": "Grandeurs et mesures",
+      "dureeMin": 5,
+      "questions": [
+        {
+          "numeroExterne": "p5q1", "numeroAffiche": "1", "type": "saisie_courte",
+          "enonce": "Convertis.",
+          "competences": ["gm-convertir"],
+          "explication": "3,5 km = 3 500 m (1 km = 1 000 m). 250 cm = 2,5 m (1 m = 100 cm). 2 kg = 2 000 g. 1,5 L = 150 cL (1 L = 100 cL). Dans chaque cas, on compte les rangs du tableau de conversion.",
+          "erreurRevelatrice": "Des résultats dix fois trop grands ou trop petits : le tableau de conversion est décalé d'un rang, ou les rangs vides ne sont pas comblés par des zéros.",
+          "champs": [
+            { "libelle": "3,5 km = … m", "typeSaisie": "nombre", "reponsesAcceptees": ["3500"] },
+            { "libelle": "250 cm = … m", "typeSaisie": "nombre", "reponsesAcceptees": ["2,5"] },
+            { "libelle": "2 kg = … g", "typeSaisie": "nombre", "reponsesAcceptees": ["2000"] },
+            { "libelle": "1,5 L = … cL", "typeSaisie": "nombre", "reponsesAcceptees": ["150"] }
+          ]
+        },
+        {
+          "numeroExterne": "p5q2", "numeroAffiche": "2", "type": "saisie_courte",
+          "enonce": "Un film commence à 14 h 45 et dure 1 h 50 min. À quelle heure se termine-t-il ?",
+          "competences": ["gm-durees"],
+          "explication": "14 h 45 + 1 h = 15 h 45, puis + 50 min = 16 h 35, car 45 + 50 = 95 minutes, soit 1 h 35. Les durées se comptent en base 60 : passé 60 minutes, on ajoute une heure.",
+          "erreurRevelatrice": "Un résultat du type 15 h 95 ou 16 h 95 : le calcul est mené en base 10, comme s'il y avait cent minutes dans une heure.",
+          "champs": [{ "typeSaisie": "texte", "reponsesAcceptees": ["16h35", "16 h 35", "16h35min"] }]
+        },
+        {
+          "numeroExterne": "p5q3", "numeroAffiche": "3", "type": "saisie_courte",
+          "enonce": "Combien de minutes y a-t-il dans 2 h 15 min ?",
+          "competences": ["gm-durees"],
+          "explication": "2 heures font 2 × 60 = 120 minutes, auxquelles on ajoute 15 : 135 minutes.",
+          "erreurRevelatrice": "Répondre 215 : les deux nombres sont accolés, les heures ne sont pas converties en minutes.",
+          "champs": [{ "typeSaisie": "nombre", "reponsesAcceptees": ["135"], "unite": "minutes" }]
+        },
+        {
+          "numeroExterne": "p5q4", "numeroAffiche": "4", "type": "saisie_courte",
+          "enonce": "Un rectangle mesure 8 cm de longueur et 5 cm de largeur. Donne son périmètre et son aire.",
+          "competences": ["gm-perimetre-aire"],
+          "explication": "Le périmètre est le tour : (8 + 5) × 2 = 26 cm. L'aire est la surface : 8 × 5 = 40 cm². Le périmètre se mesure en cm, l'aire en cm² — l'unité suffit souvent à vérifier qu'on n'a pas confondu les deux.",
+          "erreurRevelatrice": "Périmètre et aire intervertis : les deux grandeurs sont confondues, l'une mesurant un tour et l'autre une surface.",
+          "champs": [
+            { "libelle": "Périmètre", "typeSaisie": "nombre", "reponsesAcceptees": ["26"], "unite": "cm" },
+            { "libelle": "Aire", "typeSaisie": "nombre", "reponsesAcceptees": ["40"], "unite": "cm²" }
+          ]
+        },
+        {
+          "numeroExterne": "p5q5", "numeroAffiche": "5", "type": "choix_unique",
+          "enonce": "Un angle plus petit qu'un angle droit s'appelle un angle :",
+          "competences": ["geo-vocabulaire"],
+          "explication": "Un angle aigu est plus petit qu'un angle droit ; un angle obtus est plus grand ; un angle plat mesure deux angles droits. Le mot « aigu » évoque la pointe fine de l'angle.",
+          "erreurRevelatrice": "Répondre « obtus » : le vocabulaire est inversé, les deux mots étant appris ensemble sans image associée.",
+          "options": [
+            { "lettre": "A", "libelle": "Obtus." },
+            { "lettre": "B", "libelle": "Aigu.", "estCorrecte": true },
+            { "lettre": "C", "libelle": "Plat." },
+            { "lettre": "D", "libelle": "Droit." }
+          ]
+        },
+        {
+          "numeroExterne": "p5defi", "numeroAffiche": "Défi", "type": "saisie_courte", "estDefi": true,
+          "enonce": "Un carré a un périmètre de 36 cm. Quelle est son aire ?",
+          "explication": "Le carré a 4 côtés égaux : 36 : 4 = 9 cm. Son aire vaut donc 9 × 9 = 81 cm². Il fallait enchaîner périmètre → côté → aire.",
+          "champs": [{ "typeSaisie": "nombre", "reponsesAcceptees": ["81"], "unite": "cm²" }]
+        }
+      ]
+    },
+
+    {
+      "titre": "Espace et géométrie",
+      "dureeMin": 5,
+      "questions": [
+        {
+          "numeroExterne": "p6q1", "numeroAffiche": "1", "type": "choix_unique",
+          "enonce": "Deux droites qui se coupent en formant un angle droit sont :",
+          "competences": ["geo-vocabulaire"],
+          "explication": "Deux droites perpendiculaires se coupent à angle droit. Des droites parallèles, elles, ne se coupent jamais.",
+          "erreurRevelatrice": "Répondre « parallèles » : les deux mots les plus courants du vocabulaire des droites sont intervertis.",
+          "options": [
+            { "lettre": "A", "libelle": "Parallèles." },
+            { "lettre": "B", "libelle": "Perpendiculaires.", "estCorrecte": true },
+            { "lettre": "C", "libelle": "Confondues." },
+            { "lettre": "D", "libelle": "Symétriques." }
+          ]
+        },
+        {
+          "numeroExterne": "p6q2", "numeroAffiche": "2", "type": "choix_unique",
+          "enonce": "Quel quadrilatère a 4 côtés de même longueur et 4 angles droits ?",
+          "competences": ["geo-figures-solides"],
+          "explication": "Le carré cumule les deux propriétés. Le rectangle a 4 angles droits mais pas forcément 4 côtés égaux ; le losange a 4 côtés égaux mais pas forcément d'angles droits.",
+          "erreurRevelatrice": "Répondre « rectangle » ou « losange » : une seule des deux propriétés a été retenue.",
+          "options": [
+            { "lettre": "A", "libelle": "Le rectangle." },
+            { "lettre": "B", "libelle": "Le losange." },
+            { "lettre": "C", "libelle": "Le carré.", "estCorrecte": true },
+            { "lettre": "D", "libelle": "Le trapèze." }
+          ]
+        },
+        {
+          "numeroExterne": "p6q3", "numeroAffiche": "3", "type": "choix_unique",
+          "enonce": "Un triangle qui a deux côtés de même longueur est un triangle :",
+          "competences": ["geo-figures-solides"],
+          "explication": "Deux côtés égaux : triangle isocèle. Trois côtés égaux : équilatéral. Un angle droit : rectangle.",
+          "erreurRevelatrice": "Répondre « équilatéral » : les triangles particuliers sont connus de nom, mais pas reliés à leur propriété exacte.",
+          "options": [
+            { "lettre": "A", "libelle": "Rectangle." },
+            { "lettre": "B", "libelle": "Isocèle.", "estCorrecte": true },
+            { "lettre": "C", "libelle": "Équilatéral." },
+            { "lettre": "D", "libelle": "Quelconque." }
+          ]
+        },
+        {
+          "numeroExterne": "p6q4", "numeroAffiche": "4", "type": "saisie_courte",
+          "enonce": "Un cercle a un rayon de 4 cm. Quelle est la longueur de son diamètre ?",
+          "competences": ["geo-figures-solides"],
+          "explication": "Le diamètre traverse le cercle de part en part en passant par le centre : il vaut deux fois le rayon, soit 8 cm.",
+          "erreurRevelatrice": "Répondre 2 cm : le rayon est divisé par deux au lieu d'être doublé, la relation est inversée.",
+          "champs": [{ "typeSaisie": "nombre", "reponsesAcceptees": ["8"], "unite": "cm" }]
+        },
+        {
+          "numeroExterne": "p6q5", "numeroAffiche": "5", "type": "saisie_courte",
+          "enonce": "Complète : un cube possède …",
+          "competences": ["geo-figures-solides"],
+          "explication": "Un cube a 6 faces carrées, 8 sommets et 12 arêtes. On peut les compter sur un dé : une face par direction, un sommet par coin.",
+          "erreurRevelatrice": "Confondre sommets et arêtes : le vocabulaire des solides n'est pas encore distingué.",
+          "champs": [
+            { "libelle": "faces", "typeSaisie": "nombre", "reponsesAcceptees": ["6"] },
+            { "libelle": "sommets", "typeSaisie": "nombre", "reponsesAcceptees": ["8"] }
+          ]
+        },
+        {
+          "numeroExterne": "p6q6", "numeroAffiche": "6", "type": "saisie_courte",
+          "enonce": "Combien d'axes de symétrie possède un carré ?",
+          "competences": ["geo-symetrie"],
+          "explication": "Le carré a 4 axes de symétrie : les deux médianes, qui joignent les milieux des côtés opposés, et les deux diagonales.",
+          "erreurRevelatrice": "Répondre 2 : seules les médianes ont été vues, les diagonales ont été oubliées.",
+          "champs": [{ "typeSaisie": "nombre", "reponsesAcceptees": ["4"], "unite": "axes" }]
+        },
+        {
+          "numeroExterne": "p6q7", "numeroAffiche": "7", "type": "choix_unique",
+          "enonce": "On trace un segment [AB] de 6 cm. En A et en B, on trace deux segments de 3 cm perpendiculaires à [AB], du même côté : [AD] et [BC]. On relie D et C. Quelle figure obtient-on ?",
+          "competences": ["geo-programme-construction"],
+          "explication": "Les quatre angles sont droits et les côtés opposés sont égaux : 6 cm et 3 cm. C'est donc un rectangle — pas un carré, puisque les côtés ne sont pas tous égaux.",
+          "erreurRevelatrice": "Répondre « carré » : la figure est imaginée sans tenir compte des longueurs données, 6 cm et 3 cm.",
+          "options": [
+            { "lettre": "A", "libelle": "Un carré." },
+            { "lettre": "B", "libelle": "Un rectangle.", "estCorrecte": true },
+            { "lettre": "C", "libelle": "Un losange." },
+            { "lettre": "D", "libelle": "Un trapèze." }
+          ]
+        },
+        {
+          "numeroExterne": "p6defi", "numeroAffiche": "Défi", "type": "saisie_courte", "estDefi": true,
+          "enonce": "Combien de carrés différents peut-on voir dans une grille de 2 × 2 carreaux ?",
+          "explication": "Quatre petits carrés, plus le grand carré formé par l'ensemble de la grille : 5 en tout. Il fallait penser à compter aussi la figure entière.",
+          "champs": [{ "typeSaisie": "nombre", "reponsesAcceptees": ["5"], "unite": "carrés" }]
+        }
+      ]
+    }
+  ]
+}

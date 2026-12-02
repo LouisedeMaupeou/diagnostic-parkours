@@ -218,6 +218,79 @@ async function main() {
     );
   }
 
+  // 7 — cohérence du contenu importé (§4.3, §5.5)
+  //
+  // Les mêmes règles que l'importeur, mais vérifiées sur la base : un contenu
+  // peut aussi arriver par un autre chemin — une correction à la main dans
+  // l'éditeur SQL, un import interrompu — et c'est l'état réel qui décide de
+  // ce que l'élève verra.
+  {
+    const { rows: diags } = await client.query(
+      `select d.id, d.matiere, d.niveau, d.publie,
+              (select count(*) from public.parties p where p.diagnostic_id = d.id) as parties,
+              (select count(*) from public.questions q
+                 join public.parties p on p.id = q.partie_id
+                where p.diagnostic_id = d.id) as questions,
+              (select count(*) from public.competences c where c.diagnostic_id = d.id) as competences
+         from public.diagnostics d order by d.matiere`,
+    );
+
+    const { rows: sansCompetence } = await client.query(
+      `select q.numero_externe, p.titre
+         from public.questions q
+         join public.parties p on p.id = q.partie_id
+        where not q.est_defi
+          and not exists (select 1 from public.questions_competences qc where qc.question_id = q.id)`,
+    );
+    const { rows: defiAvecCompetence } = await client.query(
+      `select q.numero_externe
+         from public.questions q
+        where q.est_defi
+          and exists (select 1 from public.questions_competences qc where qc.question_id = q.id)`,
+    );
+    const { rows: competenceSansQuestion } = await client.query(
+      `select c.code
+         from public.competences c
+        where not exists (select 1 from public.questions_competences qc where qc.competence_id = c.id)`,
+    );
+    const { rows: publieeSansExplication } = await client.query(
+      `select q.numero_externe
+         from public.questions q
+        where q.statut = 'publie' and coalesce(trim(q.explication), '') = ''`,
+    );
+
+    const soucis = [
+      ...sansCompetence.map(
+        (r) => `question ${r.numero_externe} (${r.titre}) sans compétence`,
+      ),
+      ...defiAvecCompetence.map(
+        (r) => `le défi ${r.numero_externe} porte une compétence, or un défi est noté à part`,
+      ),
+      ...competenceSansQuestion.map(
+        (r) => `compétence « ${r.code} » évaluée par aucune question`,
+      ),
+      ...publieeSansExplication.map(
+        (r) => `question ${r.numero_externe} publiée sans explication`,
+      ),
+    ];
+
+    noter(
+      soucis.length === 0,
+      "Cohérence du contenu",
+      soucis.length === 0
+        ? diags.length === 0
+          ? "Aucun diagnostic en base."
+          : diags
+              .map(
+                (d) =>
+                  `${d.matiere}/${d.niveau} : ${d.parties} parties, ${d.questions} questions, ${d.competences} compétences${d.publie ? "" : " (non publié)"}`,
+              )
+              .join(" ; ")
+        : soucis.slice(0, 8).join(" ; ") +
+          (soucis.length > 8 ? ` … et ${soucis.length - 8} autre(s)` : ""),
+    );
+  }
+
   await client.end();
 
   const echecs = resultats.filter((r) => !r.ok);

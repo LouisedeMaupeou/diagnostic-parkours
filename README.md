@@ -51,7 +51,10 @@ npm run dev                          # http://localhost:3000
 | `npm run build` | `next build` : le seul contrôle de typage complet |
 | `npm test` | tests `node:test` sur `src/**/*.test.ts` |
 | `npm run lint` | ESLint |
-| `npm run verifier-base` | relit la base distante et vérifie les invariants de sécurité (§4.2, §12) |
+| `npm run verifier-base` | relit la base distante et vérifie huit invariants de sécurité et de cohérence (§4.2, §12) |
+| `npm run importer-diagnostic -- contenu/x.json --simulation` | contrôle un sujet sans rien écrire |
+| `npm run importer-diagnostic -- contenu/x.json` | importe le sujet (idempotent, §4.3) |
+| `npm run exporter-relecture` | régénère les documents de relecture dans `relecture/` |
 
 ### Base de données
 
@@ -91,7 +94,7 @@ Le projet est découpé en neuf étapes (§16), livrées une par une.
 | # | Étape | État |
 |---|---|---|
 | 1 | Socle : dépôt, Next 16, charte, pages légales, `/health`, schéma + RLS | **livrée** |
-| 2 | Modèle de contenu et import des deux diagnostics 6ème | à faire |
+| 2 | Modèle de contenu et import des deux diagnostics 6ème | **livrée** |
 | 3 | Moteur de passation et notation serveur | à faire |
 | 4 | Résultats : grille par compétence, cinq objectifs, correction, PDF | à faire |
 | 5 | Parcours libre : création de compte, espace famille | à faire |
@@ -112,6 +115,24 @@ Le projet est découpé en neuf étapes (§16), livrées une par une.
   contenu importé. Ouverte en local, réservée aux administrateurs en
   production ;
 - le schéma complet et la RLS (`supabase/migrations`).
+
+### Ce que l'étape 2 contient
+
+- `contenu/mathematiques-6e-v1.json` et `contenu/francais-6e-v1.json` : les deux
+  sujets transcrits, avec leurs grilles de compétences, les réponses acceptées
+  et les erreurs révélatrices du corrigé ;
+- `scripts/importer-diagnostic.mjs` : import idempotent, `--simulation`
+  d'abord, et des contrôles qui refusent d'écrire quoi que ce soit si une
+  question n'a pas de compétence, si un défi en a une, si une compétence n'est
+  évaluée nulle part, ou si un champ noté n'a pas de réponse attendue ;
+- `scripts/exporter-relecture.mjs` : un document HTML par diagnostic, montrant
+  tout ce qui a été importé — réponses comprises. **Ne pas le transmettre à un
+  élève.**
+
+Les 75 questions sont en base **en statut `a_verifier`** : leurs explications
+ont été rédigées hors du corrigé d'origine (celui de français n'en comportait
+pas), et elles doivent être relues avant qu'un élève les voie. Relancer
+l'import avec `--publier` une fois la relecture faite.
 
 ### Ce qu'il reste à faire avant une vraie mise en production
 

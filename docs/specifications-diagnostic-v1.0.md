@@ -94,8 +94,12 @@ champs(id, question_id, ordre, libelle, type_saisie, reponses_acceptees,
 elements_ordre(id, question_id, libelle, position_attendue)
   -- pour le type ordre (« range ces nombres dans l'ordre croissant »)
 
-competences(id, diagnostic_id, domaine, libelle, objectif, chapitre, ordre)
+competences(id, diagnostic_id, code, domaine, libelle, objectif, chapitre, ordre)
   -- la grille de synthèse du corrigé, une ligne par compétence.
+  -- code : clé métier stable (« nb-comparer-ranger »), unique dans le
+     diagnostic. C'est elle qui sert d'idempotence à l'import, et non `ordre` :
+     insérer une compétence au milieu de la grille décalerait tout le reste et
+     réécrirait les libellés de bilans déjà figés.
   -- objectif : l'objectif de travail rédigé, réutilisé tel quel dans les
      cinq grands objectifs (§7.3).
   -- chapitre : le chapitre à revoir ; sert à dédoublonner les objectifs.
