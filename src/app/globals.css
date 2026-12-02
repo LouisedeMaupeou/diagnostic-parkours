@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* =============================================================================
+   Thème Diagnostic Parkours — repris de la charte d'admissible.parkours.fr
+   (mêmes variables, même police) pour que les deux services se ressemblent
+   (§15). Une seule addition : --color-maitrise / --color-consolider /
+   --color-non-maitrise, les trois niveaux de maîtrise de la grille (§7.1).
+   ============================================================================= */
+@theme {
+  --color-primaire: #2563eb;
+  --color-primaire-fonce: #1b4fc4;
+  --color-encre: #12263a; /* titres */
+  --color-texte: #3d4b5c; /* corps de texte */
+  --color-fond-doux: #f1f5fd; /* sections alternées */
+  --color-ligne: #e2e8f3;
+  --color-soleil: #ffc53d; /* accent secondaire */
+  --color-negatif: #c43d2f;
+  --color-positif: #15713c;
+
+  /* Les trois niveaux de maîtrise (§7.1). Choisis pour rester lisibles par un
+     daltonien : le vert et le rouge ne se distinguent pas seulement par la
+     teinte mais par la luminosité, et l'écran les double toujours d'un
+     libellé écrit — jamais une pastille seule. */
+  --color-maitrise: #15713c;
+  --color-consolider: #b06a00;
+  --color-non-maitrise: #c43d2f;
+
+  --radius-carte: 18px;
+
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Ces règles doivent vivre dans @layer base : du CSS écrit hors layer l'emporte
+   sur tout CSS layered, donc un `h1 { color: … }` non layered battrait les
+   utilitaires Tailwind et rendrait `text-white` inopérant. */
+@layer base {
+  body {
+    color: var(--color-texte);
+    line-height: 1.6;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.94), rgba(255, 255, 255, 0.94)),
+      url("/hero-eleves.jpg") center / cover no-repeat fixed;
+  }
+
+  /* `fixed` est retiré sous 840px : sur iOS background-attachment: fixed
+     provoque des sauts au scroll, et un élève qui passe son diagnostic sur le
+     téléphone de ses parents ne doit pas subir ça. */
+  @media (max-width: 840px) {
+    body {
+      background-attachment: scroll;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-encre);
+    line-height: 1.15;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-primaire);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}

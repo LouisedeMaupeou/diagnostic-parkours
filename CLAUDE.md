@@ -1,0 +1,117 @@
+# Diagnostic Parkours — repères pour Claude Code
+
+Tests de positionnement en mathématiques et en français, du CM2 à la
+Terminale, pour la prépa Parkours. Destination :
+<https://diagnostic.parkours.fr> (Vercel + Supabase).
+
+Service frère d'**admissible.parkours.fr** (dépôt `qcm-annales`, dans
+`C:\Users\paul\dev\qcm-annales`), dont la charte, les composants de base et
+les règles de travail sont reprises. Les deux projets sont **indépendants** :
+dépôts séparés, projets Vercel séparés, **projets Supabase séparés**.
+
+## Où lire avant d'écrire
+
+| Document | Ce qu'il contient |
+|---|---|
+| [`docs/specifications-diagnostic-v1.0.md`](docs/specifications-diagnostic-v1.0.md) | **source de vérité fonctionnelle**. Les références `§x.y` du code et des commits y renvoient |
+| [`README.md`](README.md) | stack, démarrage local, variables d'environnement, état d'avancement des neuf étapes |
+
+Les specs primeront toujours sur l'habitude ou sur un souvenir de
+conversation : pour une règle produit, aller les lire.
+
+## Emplacement et commandes
+
+Le code est dans `C:\Users\paul\dev\diagnostic-parkours` — **hors OneDrive**,
+comme `qcm-annales` depuis le 19/07/2026 : OneDrive synchronisait
+`node_modules`, d'où des builds lents et des erreurs `EPERM`/`EBUSY`. Les
+sessions Claude Code démarrent parfois ailleurs, et le répertoire courant du
+shell est réinitialisé entre deux appels : **toujours se placer explicitement
+dans le dossier**.
+
+Node n'est pas rafraîchi dans le `PATH` des nouveaux shells PowerShell, d'où
+le préfixe :
+
+```powershell
+$env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
+Set-Location C:\Users\paul\dev\diagnostic-parkours
+```
+
+```powershell
+npm run dev     # serveur local (Turbopack) — ne type-checke pas
+npm run build   # next build : le seul contrôle de typage complet
+npm test        # tests node:test sur src/**/*.test.ts
+npm run lint
+```
+
+## Trois règles de travail
+
+**1. Un `next build` avant chaque push qui touche du TypeScript.** `next dev`
+(Turbopack) ne fait pas le type-check complet : une erreur de typage passe
+inaperçue en local et **casse le build de production sur Vercel**. `next build`
+tourne sans les variables de prod — le contrôle strict de `src/lib/env.ts` ne
+s'active que si `VERCEL_ENV=production` ou `VERIFIER_PROD=1`.
+
+**2. Une étape du §16 à la fois.** Livrer l'étape, la faire vérifier
+concrètement (serveur local, `/health`), présenter les arbitrages pris, puis
+**s'arrêter et attendre l'accord explicite**. Demande de l'utilisateur au
+lancement du projet.
+
+**3. Le SQL n'est couvert par aucun contrôle local.** Pas de PostgreSQL local
+(Docker absent) : le build et les tests ne voient que le TypeScript. Une
+migration ne se découvre fausse qu'au `npx supabase db push`, sur la base
+distante. Donc relire les migrations à la main, et **ne jamais réécrire un
+fichier SQL avec `String.replace()` en JavaScript** — un `$$` dans la chaîne
+de remplacement devient un seul `$` et casse la délimitation des corps de
+fonction PL/pgSQL. (Les corps de fonction de ce dépôt sont délimités par
+`$fonction$` plutôt que `$$`, pour la même raison.)
+
+## Invariants à ne pas casser
+
+- **Le corrigé ne sort jamais avant la soumission (§4.2).**
+  `options.est_correcte`, `champs.reponses_acceptees`,
+  `elements_ordre.position_attendue`, `questions.explication` et
+  `questions.erreur_revelatrice` ne doivent jamais atteindre le navigateur
+  d'un élève en cours de passation. La RLS n'accorde **aucun** droit sur les
+  tables de contenu — ni à `anon`, ni à `authenticated` : le privilège lui-même
+  est révoqué, pas seulement les lignes. Tout passe par du code serveur, et la
+  notation se fait côté serveur.
+- **Un élève en passation n'est pas authentifié.** Ni dans le parcours lien
+  (§8), ni dans le parcours libre avant la création de compte (§9). Donc :
+  aucune écriture de réponse par le client, toutes les écritures passent par
+  des routes serveur avec la clé de service.
+- **Les résultats sont figés à la soumission (§6.4).** `resultats_competences`
+  et `objectifs` sont écrits une fois. Une correction du corrigé ne doit pas
+  réécrire six mois plus tard le bilan déjà envoyé à une famille.
+- **Le contenu jouable se lit par `diagnostics_jouables`, pas par
+  `diagnostics`.** `publie` est l'intention de l'administrateur ; la vue
+  ajoute la condition « aucune question en relecture » (§4.4). Une requête de
+  contenu public qui lit `diagnostics` directement peut servir un diagnostic
+  incomplet.
+- **Le rôle vit dans `profils`, pas dans les métadonnées du jeton (§12).** Le
+  privilège d'`update` sur `profils` est accordé colonne par colonne et exclut
+  `role` : on ne devient pas professeur en modifiant son profil.
+- **Les jetons de lien sont stockés hachés (§8.2).** Un dump de la base ne
+  doit pas donner accès aux bilans.
+- **Le référentiel des matières et des niveaux est écrit deux fois** — dans
+  `src/lib/referentiel.ts` et dans la migration `referentiels` — pour que
+  l'accueil se dessine sans requête. Toute modification se fait des deux
+  côtés ; un voyant de `/health` compare les deux listes.
+
+## Conventions
+
+- **Tout en français** : interface, libellés, noms de colonnes et de
+  fonctions, commentaires, messages de commit.
+- **Messages de commit** : sujet court en français, sous la forme
+  « Sujet : ce qui change », puis un corps en prose qui explique **pourquoi** —
+  ce que l'ancien comportement faisait de travers, ce que le nouveau fait, et
+  les garde-fous. Pas de préfixe type `feat:`. Terminer par la ligne
+  `Co-Authored-By:` de l'agent.
+- **Import de contenu** : toujours passer par `--simulation` d'abord ; les
+  scripts d'import sont idempotents (clé `numero_externe` dans la partie).
+- Une question importée d'une source dégradée entre en statut `a_verifier`
+  (visible en relecture, invisible à l'élève tant qu'un humain ne l'a pas
+  validée), jamais publiée directement (§4.4).
+- **Accessibilité** : un niveau de maîtrise n'est jamais indiqué par la seule
+  couleur ; toujours doublé d'un libellé écrit. Les élèves de CM2 passent le
+  diagnostic sur le téléphone de leurs parents : zones tactiles confortables,
+  aucun compte à rebours bloquant (§6.2).

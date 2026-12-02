@@ -1,0 +1,113 @@
+# Diagnostic Parkours
+
+Tests de positionnement en mathématiques et en français, du CM2 à la
+Terminale. Un élève passe un **diagnostic** d'une trentaine de minutes ; la
+famille et le professeur reçoivent la maîtrise compétence par compétence, les
+cinq chapitres à revoir en priorité, et la correction expliquée de chaque
+question.
+
+Destination : <https://diagnostic.parkours.fr> (Vercel + Supabase). Service
+frère d'[admissible.parkours.fr](https://admissible.parkours.fr), dont la
+charte graphique et les briques techniques sont reprises.
+
+## Où lire avant d'écrire
+
+| Document | Ce qu'il contient |
+|---|---|
+| [`docs/specifications-diagnostic-v1.0.md`](docs/specifications-diagnostic-v1.0.md) | **source de vérité fonctionnelle**. Les références `§x.y` du code et des commits y renvoient |
+| [`CLAUDE.md`](CLAUDE.md) | repères de travail : emplacement, commandes, invariants à ne pas casser, conventions |
+
+Les specs primeront toujours sur l'habitude ou sur un souvenir de
+conversation : pour une règle produit, aller les lire.
+
+## Stack
+
+- **Next 16** (App Router, React 19), TypeScript strict, Tailwind 4
+- **Supabase** (Postgres + Auth) — projet **dédié**, distinct de celui
+  d'admissible : une migration du diagnostic ne doit jamais s'exécuter sur la
+  base où travaillent les élèves d'admissible (§15)
+- **Resend** pour les emails transactionnels (à partir de l'étape 6)
+- **Vercel** pour l'hébergement
+
+## Démarrage local
+
+Node n'est pas dans le `PATH` des nouveaux shells PowerShell sur ce poste,
+d'où le préfixe :
+
+```powershell
+$env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
+Set-Location C:\Users\paul\dev\diagnostic-parkours
+```
+
+```powershell
+npm install
+Copy-Item .env.example .env.local   # puis renseigner les clés Supabase
+npm run dev                          # http://localhost:3000
+```
+
+| Commande | Ce qu'elle fait |
+|---|---|
+| `npm run dev` | serveur local (Turbopack) — **ne type-checke pas** |
+| `npm run build` | `next build` : le seul contrôle de typage complet |
+| `npm test` | tests `node:test` sur `src/**/*.test.ts` |
+| `npm run lint` | ESLint |
+
+### Base de données
+
+Les migrations vivent dans `supabase/migrations`. Pour les appliquer au projet
+distant :
+
+```powershell
+npx supabase link --project-ref <ref-du-projet>
+npx supabase db push
+```
+
+Il n'y a **pas de PostgreSQL local** sur ce poste (Docker absent) : une
+migration ne se découvre fausse qu'au `db push`, sur la base distante. Les
+relire à la main avant de les pousser.
+
+## Variables d'environnement
+
+Voir [`.env.example`](.env.example). En production, l'absence d'une variable
+dont dépend une fonction silencieuse **fait échouer le build**
+(`src/lib/env.ts`, appelé depuis `next.config.ts`) : mieux vaut un déploiement
+refusé qu'une famille qui ne reçoit jamais son lien.
+
+## État d'avancement
+
+Le projet est découpé en neuf étapes (§16), livrées une par une.
+
+| # | Étape | État |
+|---|---|---|
+| 1 | Socle : dépôt, Next 16, charte, pages légales, `/health`, schéma + RLS | **livrée** |
+| 2 | Modèle de contenu et import des deux diagnostics 6ème | à faire |
+| 3 | Moteur de passation et notation serveur | à faire |
+| 4 | Résultats : grille par compétence, cinq objectifs, correction, PDF | à faire |
+| 5 | Parcours libre : création de compte, espace famille | à faire |
+| 6 | Parcours lien : jetons, campagnes, emails | à faire |
+| 7 | Accès professeur : recherche et fiche élève | à faire |
+| 8 | Admin : import/export xlsx, envois, comptes professeurs | à faire |
+| 9 | Mise en ligne : Vercel, domaine, Resend, recette | à faire |
+
+### Ce que l'étape 1 contient
+
+- l'accueil avec la grille des 16 diagnostics (§3), les deux du 6ème ouverts,
+  les quatorze autres annoncés ;
+- les trois pages légales, en **trame non validée juridiquement** — les
+  passages entre crochets restent à compléter (§13) ;
+- le bandeau de consentement aux cookies, sans aucun outil de mesure branché ;
+- `/health`, la page de contrôle d'infrastructure : configuration, connexion
+  au projet, clé de service, schéma appliqué, cohérence des référentiels,
+  contenu importé. Ouverte en local, réservée aux administrateurs en
+  production ;
+- le schéma complet et la RLS (`supabase/migrations`).
+
+### Ce qu'il reste à faire avant une vraie mise en production
+
+- faire relire les trois pages légales et compléter les mentions entre
+  crochets (§13) ;
+- vérifier un domaine d'expédition dans Resend et poser les enregistrements
+  DNS (§14, §17.1) ;
+- créer le projet Vercel, poser le CNAME `diagnostic` et les variables
+  d'environnement (§15) ;
+- intégrer les quatorze diagnostics manquants (§17.3).
