@@ -39,6 +39,11 @@ export function verifierEnvironnement(env: NodeJS.ProcessEnv = process.env) {
       pourquoi:
         "les liens de diagnostic et de confirmation pointeraient vers localhost (§8)",
     },
+    {
+      nom: "CLE_JETONS",
+      pourquoi:
+        "les jetons des liens de diagnostic seraient dérivés d'une clé de développement publique, donc devinables (§8.2)",
+    },
   ];
 
   // `next build` bascule NODE_ENV en production même en local : ce n'est pas le

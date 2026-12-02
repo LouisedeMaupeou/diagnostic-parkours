@@ -299,9 +299,18 @@ d'approfondissement.
 1. L'admin crée une **campagne** et y ajoute des destinataires (saisie ou
    import xlsx, §11.2) : email, nom du destinataire, prénom/nom de l'élève
    (facultatif), **matière** et **niveau**.
-2. Le site génère pour chacun un **lien unique** `/d/<jeton>` — jeton
-   aléatoire de 32 octets, dont seul le **hachage** est stocké. Le lien porte
-   déjà la matière et le niveau : la famille n'a rien à choisir.
+2. Le site génère pour chacun un **lien unique** `/d/<jeton>`, dont seule
+   l'**empreinte** est stockée. Le lien porte déjà la matière et le niveau :
+   la famille n'a rien à choisir.
+
+   Le jeton n'est pas tiré au hasard : il est **dérivé** de l'identifiant de
+   l'invitation par un HMAC-SHA256, avec une clé qui ne vit que dans
+   l'environnement du serveur (`CLE_JETONS`). Un dump de la base ne donne donc
+   ni le jeton ni le moyen de le recalculer — la propriété recherchée — mais
+   le serveur, lui, peut le reproduire. C'est ce qui permet de **relancer une
+   famille sans casser son premier lien** : avec un jeton tiré puis haché, il
+   aurait fallu en générer un nouveau, et le lien déjà reçu serait mort dans
+   la boîte mail d'un parent qui s'y fierait.
 3. L'email part de l'adresse de l'équipe (§14) vers le parent.
 4. L'enfant ouvre le lien, saisit prénom et nom (pré-remplis si connus),
    confirme sa classe et son établissement, fait le diagnostic.
@@ -439,12 +448,22 @@ Les données traitées sont celles d'un enfant mineur : prénom, nom, classe,
 diagnostic), **relance**, **confirmation d'inscription** ; plus l'envoi
 facultatif du **bilan** à la famille après soumission.
 
-L'expéditeur doit appartenir à un domaine vérifié dans Resend : il faudra
-vérifier `diagnostic.parkours.fr` (ou `parkours.fr`) et expédier depuis une
-adresse de ce domaine — l'enseignement de la mise en ligne d'admissible, où un
-expéditeur non vérifié faisait échouer les envois en silence. Sans
-`RESEND_API_KEY`, les emails sont écrits dans la console du serveur (pratique
-en local) et le **build de production échoue** (§15).
+L'expéditeur doit appartenir à un domaine vérifié dans Resend — l'enseignement
+de la mise en ligne d'admissible, où un expéditeur non vérifié faisait échouer
+les envois en silence. Sans `RESEND_API_KEY`, les emails sont écrits dans la
+console du serveur (pratique en local) et le **build de production échoue**
+(§15).
+
+Le compte Resend est celui d'admissible, partagé entre les deux services.
+État au 03/12/2026 : `admissible.parkours.fr` est **vérifié**,
+`diagnostic.parkours.fr` existe mais ses enregistrements DNS ne sont **pas
+posés**, et `parkours.fr` est en échec. L'expéditeur est donc provisoirement
+`diagnostic@admissible.parkours.fr` — qui fonctionne, mais annonce le mauvais
+service à la famille. À remplacer par `diagnostic@diagnostic.parkours.fr` dès
+que le domaine est vérifié.
+
+**Le service d'email intégré à Supabase n'est pas utilisé** : il est plafonné
+à deux envois par heure sur un projet gratuit (§9.4). Tout passe par Resend.
 
 ## §15. Infrastructure
 

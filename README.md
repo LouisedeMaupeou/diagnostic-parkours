@@ -98,7 +98,7 @@ Le projet est découpé en neuf étapes (§16), livrées une par une.
 | 3 | Moteur de passation et notation serveur | **livrée** |
 | 4 | Résultats : grille par compétence, cinq objectifs, correction, PDF | **livrée** |
 | 5 | Parcours libre : création de compte, espace famille | **livrée** |
-| 6 | Parcours lien : jetons, campagnes, emails | à faire |
+| 6 | Parcours lien : jetons, campagnes, emails | **livrée** |
 | 7 | Accès professeur : recherche et fiche élève | à faire |
 | 8 | Admin : import/export xlsx, envois, comptes professeurs | à faire |
 | 9 | Mise en ligne : Vercel, domaine, Resend, recette | à faire |
@@ -185,6 +185,30 @@ RLS tranche.
 la connexion ne l'exige donc pas. Le service d'email intégré à Supabase est
 plafonné à deux envois par heure et n'est pas utilisé ; tout passera par
 Resend (§9.4, §14).
+
+### Ce que l'étape 6 contient
+
+Le parcours lien, de l'envoi au bilan. `/admin/campagnes` crée une campagne,
+envoie les invitations et relance ceux qui n'ont pas commencé ; `/d/<jeton>`
+est la seule adresse que la famille conserve — elle sert à commencer, à
+reprendre, puis à consulter le bilan, sans aucun compte.
+
+Le jeton d'un lien est **dérivé** de l'identifiant de l'invitation par un HMAC
+(`CLE_JETONS`), et non tiré au hasard : la base n'en garde que l'empreinte,
+mais le serveur peut le reproduire — c'est ce qui permet de relancer une
+famille **avec le même lien** plutôt que d'en émettre un nouveau qui tuerait
+le premier (§8.2).
+
+Les emails passent par **Resend**, compte partagé avec admissible. Sans
+`RESEND_API_KEY`, ils sont écrits dans la console du serveur et les liens
+restent utilisables : le parcours se teste entièrement sans configuration.
+
+**À faire pour que les emails portent le bon nom** : poser les enregistrements
+DNS de `diagnostic.parkours.fr` (ils sont listés dans le tableau de bord
+Resend, domaine déjà créé), puis remplacer `EMAIL_EXPEDITEUR` par
+`diagnostic@diagnostic.parkours.fr`. En attendant, l'expéditeur est
+`diagnostic@admissible.parkours.fr`, seul domaine vérifié — il fonctionne mais
+annonce le mauvais service.
 
 ### Ce qu'il reste à faire avant une vraie mise en production
 

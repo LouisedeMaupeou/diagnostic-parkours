@@ -260,8 +260,20 @@ export async function chargerContenuParId(
 const hacher = (jeton: string) =>
   createHash("sha256").update(jeton).digest("hex");
 
+/**
+ * Fabrique un jeton de navigateur : la valeur à déposer en cookie, et
+ * l'empreinte à stocker. La base ne voit jamais la valeur en clair (§8.2).
+ */
+export function fabriquerJetonNavigateur() {
+  const jeton = randomBytes(32).toString("hex");
+  return { jeton, empreinte: hacher(jeton) };
+}
+
 /** Nom du cookie qui porte le droit d'accès à une passation (§6.3). */
 export const nomCookie = (passationId: string) => `passation-${passationId}`;
+
+/** Durée du cookie de reprise : trente jours (§6.3). */
+export const DUREE_COOKIE_PASSATION = 30 * 24 * 60 * 60;
 
 // ---------------------------------------------------------------------------
 // Cycle de vie d'une passation

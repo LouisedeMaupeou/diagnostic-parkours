@@ -113,6 +113,12 @@ fonction PL/pgSQL. (Les corps de fonction de ce dépôt sont délimités par
   caractères hors WinAnsi (signe moins U+2212 en tête) sont remplacés avant le
   rendu, pour la même raison : Helvetica n'a pas leur glyphe, et la largeur
   introuvable fait partir le calcul à l'infini.
+- **Le jeton d'un lien de diagnostic est dérivé, pas tiré au hasard (§8.2).**
+  `HMAC(CLE_JETONS, invitation_id)`, dont seule l'empreinte est stockée. Ne
+  jamais remplacer cela par un tirage aléatoire : on perdrait la possibilité de
+  relancer une famille avec **le même** lien, et le premier email reçu
+  deviendrait un lien mort. Changer `CLE_JETONS` invalide tous les liens
+  envoyés.
 - **Les jetons de lien sont stockés hachés (§8.2).** Un dump de la base ne
   doit pas donner accès aux bilans. Même chose pour le jeton de navigateur
   d'une passation, déposé en cookie `httpOnly` : l'identifiant d'une passation

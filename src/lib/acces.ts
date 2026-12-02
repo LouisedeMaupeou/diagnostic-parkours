@@ -37,15 +37,22 @@ export async function estAdmin() {
 }
 
 /**
- * Accès à la page d'état du système (§11).
+ * Accès aux écrans d'administration, `/health` compris (§11).
  *
- * En local et en préproduction, elle est ouverte : c'est l'outil de contrôle de
- * fin d'étape, et aucune donnée d'élève n'y figure. En production, elle est
- * réservée à un administrateur connecté — et comme les comptes n'arrivent qu'à
- * l'étape 5, elle y est simplement introuvable d'ici là. Mieux vaut une page
- * absente qu'une page qui raconte l'état de l'infrastructure à tout venant.
+ * En local et en préproduction, ils sont ouverts : ce sont les outils de
+ * contrôle de fin d'étape, et il n'y a pas encore de compte administrateur à
+ * qui les réserver. En production, ils exigent un administrateur connecté —
+ * et tant que ce rôle n'est attribué à personne, ils y sont simplement
+ * introuvables. Mieux vaut une page absente qu'une page qui raconte l'état de
+ * l'infrastructure, ou qui envoie des emails, à tout venant.
+ *
+ * L'étape 8 remplacera ce garde-fou par le rôle `admin` de
+ * `administrateurs_autorises` (§11.4).
  */
-export async function acceSanteAutorise() {
+export async function accesAdministrationAutorise() {
   if (process.env.VERCEL_ENV !== "production") return true;
   return estAdmin();
 }
+
+/** @deprecated utiliser `accesAdministrationAutorise`. */
+export const acceSanteAutorise = accesAdministrationAutorise;
