@@ -95,7 +95,7 @@ Le projet est découpé en neuf étapes (§16), livrées une par une.
 |---|---|---|
 | 1 | Socle : dépôt, Next 16, charte, pages légales, `/health`, schéma + RLS | **livrée** |
 | 2 | Modèle de contenu et import des deux diagnostics 6ème | **livrée** |
-| 3 | Moteur de passation et notation serveur | à faire |
+| 3 | Moteur de passation et notation serveur | **livrée** |
 | 4 | Résultats : grille par compétence, cinq objectifs, correction, PDF | à faire |
 | 5 | Parcours libre : création de compte, espace famille | à faire |
 | 6 | Parcours lien : jetons, campagnes, emails | à faire |
@@ -140,6 +140,22 @@ le repasse en relecture.
 l'étape 3 puisse être développée et testée de bout en bout, **français 6ème en
 relecture**. Le diagnostic de maths est donc à relire avant toute mise en
 ligne réelle.
+
+### Ce que l'étape 3 contient
+
+Un diagnostic se passe de bout en bout : page d'entrée, prénom et nom, une
+partie par écran, sauvegarde à chaque saisie, soumission définitive, notation
+côté serveur et bilan figé.
+
+Le cœur testable vit dans `src/lib` et porte **37 tests** (`npm test`) :
+
+- `normalisation.ts` — `3 500` = `3500` = `3500,0`, virgule ou point, accents,
+  ponctuation finale, unité réécrite, `:` ou `/` pour une division. Et ce que
+  la tolérance ne doit **pas** effacer : `3,05` ≠ `3,5` ;
+- `notation.ts` — les cinq types de question, le barème proportionnel du choix
+  multiple, les défis comptés à part ;
+- `bilan.ts` — les niveaux de maîtrise (§7.1) et le choix des cinq objectifs
+  (§7.3).
 
 ### Ce qu'il reste à faire avant une vraie mise en production
 

@@ -154,17 +154,29 @@ mots). L'énoncé le dit explicitement. Notation **proportionnelle** :
 Un ou plusieurs champs, chacun noté indépendamment. La comparaison est faite
 sur une **forme normalisée** : espaces (y compris insécables et séparateurs de
 milliers) supprimés, minuscules, comparaison insensible aux accents, virgule
-et point décimaux équivalents, `:` et `/` équivalents pour une division,
-`cm2` et `cm²` équivalents. Pour `type_saisie = nombre`, comparaison numérique
-après normalisation : `3 500`, `3500`, `3500,0` valent pareil.
+et point décimaux équivalents, `:`, `/` et `÷` équivalents pour une division,
+`cm2` et `cm²` équivalents, **ponctuation finale ignorée** (un élève qui
+recopie la phrase du sujet garde souvent le point), et **unité réécrite
+tolérée** sur un champ numérique dont l'unité est déjà affichée à l'écran
+(« 13,50 € » vaut « 13,50 »). Pour `type_saisie = nombre`, comparaison
+numérique après normalisation : `3 500`, `3500`, `3500,0` valent pareil.
 `reponses_acceptees` liste les variantes rédactionnelles acceptées
 (« ils prenaient », « prenaient »). Un champ non renseigné vaut 0 et compte
 comme non maîtrisé.
+
+La tolérance s'arrête là où commence la notion mesurée : `3,05` et `3,5`
+restent deux réponses différentes, et `0,375` ne vaut pas `3/8` sur un champ
+de type fraction — la question demandait une fraction.
 
 ### §5.4 `ordre`
 Ranger des éléments (« 3,05 < 3,15 < 3,5 < 3,51 »). L'élève ordonne des
 étiquettes. Tout juste = `points`, sinon 0 (un rangement partiellement correct
 ne prouve pas la compétence).
+
+Les étiquettes sont présentées dans un ordre **mélangé, propre à chaque
+passation** et stable d'un chargement à l'autre : un élève qui recharge sa
+page doit retrouver son travail, mais deux élèves ne doivent pas voir le même
+point de départ — et ce point de départ ne doit jamais être la solution.
 
 ### §5.5 Questions Défi
 `est_defi = true`. Notées **à part**, elles n'entrent ni dans le score global
@@ -270,6 +282,12 @@ Dérivés à la soumission, jamais saisis à la main :
 5. chaque objectif affiche l'`objectif` rédigé de la compétence (« Revoir la
    valeur des chiffres et la comparaison des décimaux ») et un **pourquoi**
    tiré des erreurs effectivement commises.
+
+« Effectivement commises » exclut les questions **sans réponse**. Une case
+vide fait bien baisser le niveau de maîtrise — ne pas répondre est une
+information — mais elle ne dit rien de la confusion de l'élève. Un objectif
+dont la question n'a pas été traitée s'affiche donc sans « pourquoi », plutôt
+qu'avec une erreur que l'élève n'a pas faite.
 
 Moins de cinq candidats : on affiche ceux qui existent, et on le dit
 (« trois chapitres à revoir seulement — c'est un bon diagnostic »). Aucun

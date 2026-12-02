@@ -97,7 +97,17 @@ fonction PL/pgSQL. (Les corps de fonction de ce dépôt sont délimités par
   privilège d'`update` sur `profils` est accordé colonne par colonne et exclut
   `role` : on ne devient pas professeur en modifiant son profil.
 - **Les jetons de lien sont stockés hachés (§8.2).** Un dump de la base ne
-  doit pas donner accès aux bilans.
+  doit pas donner accès aux bilans. Même chose pour le jeton de navigateur
+  d'une passation, déposé en cookie `httpOnly` : l'identifiant d'une passation
+  ne suffit jamais à l'ouvrir.
+- **Les étiquettes d'une question de rangement sont mélangées par passation**
+  (§5.4), et le mélange évite explicitement l'ordre attendu. Un premier essai
+  trié par identifiant donnait le même ordre à tout le monde — et c'était le
+  bon.
+- **Un « pourquoi » d'objectif ne s'affiche que si la question a été
+  répondue** (§7.3). Une case vide fait baisser le niveau de maîtrise, mais ne
+  prouve aucune confusion : afficher l'erreur révélatrice d'une question non
+  traitée raconte à la famille une erreur qui n'a pas eu lieu.
 - **Le référentiel des matières et des niveaux est écrit deux fois** — dans
   `src/lib/referentiel.ts` et dans la migration `referentiels` — pour que
   l'accueil se dessine sans requête. Toute modification se fait des deux
