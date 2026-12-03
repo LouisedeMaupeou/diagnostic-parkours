@@ -19,8 +19,8 @@ publier des enregistrements DNS.
 | Contenu en base | mathématiques 6ème **publié**, français 6ème **en relecture** (31 questions) |
 | Compte administrateur | `stages@parkours.fr`, rôle `admin` |
 | Resend — `admissible.parkours.fr` | **verified** |
-| Resend — `diagnostic.parkours.fr` | **not_started** : le domaine existe, ses DNS ne sont pas posés |
-| DNS `diagnostic.parkours.fr` | n'existe pas encore |
+| Resend — `diagnostic.parkours.fr` | **verified** le 03/12/2026 — les trois enregistrements sont posés chez OVH et contrôlés, et un envoi réel depuis `diagnostic@diagnostic.parkours.fr` a été accepté |
+| DNS `diagnostic.parkours.fr` | les trois entrées Resend sont posées ; **le CNAME vers Vercel manque encore**, c'est lui qui empêche le site de répondre |
 
 Contrôle en une commande, avant tout le reste :
 
@@ -108,7 +108,15 @@ sera différent.
 
 ---
 
-## 4. Vérifier le domaine d'expédition Resend **[vous]**
+## 4. Vérifier le domaine d'expédition Resend — ✅ fait le 03/12/2026
+
+> Les trois enregistrements ci-dessous sont posés chez OVH, leur valeur a été
+> contrôlée, la vérification Resend est passée, et un envoi réel depuis
+> `diagnostic@diagnostic.parkours.fr` a été accepté. Il reste à poser
+> `EMAIL_EXPEDITEUR=Diagnostic Parkours <diagnostic@diagnostic.parkours.fr>`
+> **sur Vercel** et à redéployer ; c'est déjà fait dans `.env.local`.
+>
+> Conservé pour mémoire, et pour le jour où il faudra recommencer.
 
 Trois enregistrements, dans la zone `parkours.fr`. Les noms sont **relatifs**
 à la zone ; si le registrar demande le nom complet, ajouter `.parkours.fr`.
