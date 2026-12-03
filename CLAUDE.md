@@ -178,6 +178,18 @@ fonction PL/pgSQL. (Les corps de fonction de ce dépôt sont délimités par
   l'accueil se dessine sans requête. Toute modification se fait des deux
   côtés ; un voyant de `/health` compare les deux listes.
 
+- **Une entité HTML dans un texte JSX mange l'espace qui le précède.** Un
+  nœud de texte qui suit une balise fermante ou une expression **et** qui
+  contient une entité (`&apos;`, `&nbsp;`, `&laquo;`…) perd son espace de
+  tête — espace simple comme retour à la ligne. `<b>définitive</b> : les
+  réponses` donne « définitive: les réponses », `{n} fois. Le retirer
+  n&apos;efface` donne « 1fois ». Le compilateur ne dit rien, le typage non
+  plus, et la relecture du code non plus : cela ne se voit qu'à l'écran. Dans
+  ce cas précis, écrire `{" "}` explicitement. Treize occurrences ont été
+  corrigées le 03/12/2026 ; le détecteur tient en une expression régulière :
+  un `>` de balise fermante ou un `}`, puis de l'espace, puis un texte
+  contenant `&xxx;`.
+
 ## Conventions
 
 - **Tout en français** : interface, libellés, noms de colonnes et de

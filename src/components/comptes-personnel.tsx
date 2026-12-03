@@ -23,7 +23,7 @@ import type { CompteConnu } from "@/lib/administration.ts";
  * qui ne nomme plus personne ne protège plus personne.
  */
 
-function MotDePasse({ etat }: { etat: EtatCompte }) {
+function Message({ etat }: { etat: EtatCompte }) {
   if (!etat) return null;
 
   if (!etat.ok) {
@@ -66,6 +66,11 @@ export function ComptesPersonnel({ comptes }: { comptes: CompteConnu[] }) {
     FormData
   >(nouveauMotDePasse, null);
 
+  const [etatActivation, actionActivation] = useActionState<
+    EtatCompte,
+    FormData
+  >(activerCompte, null);
+
   return (
     <>
       <section className="rounded-carte mb-10 border-2 border-ligne bg-white/80 p-6">
@@ -98,7 +103,7 @@ export function ComptesPersonnel({ comptes }: { comptes: CompteConnu[] }) {
           </button>
         </form>
 
-        <MotDePasse etat={etatCreation} />
+        <Message etat={etatCreation} />
       </section>
 
       <h2 className="mb-4 text-xl font-extrabold text-encre">
@@ -159,7 +164,9 @@ export function ComptesPersonnel({ comptes }: { comptes: CompteConnu[] }) {
                     </button>
                   </form>
 
-                  <form action={activerCompte.bind(null, c.userId, !actif)}>
+                  <form action={actionActivation}>
+                    <input type="hidden" name="userId" value={c.userId} />
+                    <input type="hidden" name="actif" value={actif ? "0" : "1"} />
                     <button
                       type="submit"
                       className={`cursor-pointer rounded-full px-5 py-2.5 text-sm font-bold transition ${
@@ -178,7 +185,8 @@ export function ComptesPersonnel({ comptes }: { comptes: CompteConnu[] }) {
         </ul>
       )}
 
-      <MotDePasse etat={etatMotDePasse} />
+      <Message etat={etatMotDePasse} />
+      <Message etat={etatActivation} />
     </>
   );
 }

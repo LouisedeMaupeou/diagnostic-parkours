@@ -78,7 +78,7 @@ export default async function PageCampagnes() {
             </>
           ) : (
             <>
-              <code className="text-xs">RESEND_API_KEY</code> n&apos;est pas
+              <code className="text-xs">RESEND_API_KEY</code>{" "}n&apos;est pas
               configurée : les messages seront écrits dans la console du serveur
               au lieu d&apos;être envoyés. Les liens restent valides et
               utilisables.

@@ -33,7 +33,7 @@ export default function PageConfidentialite() {
         </li>
         <li>
           <strong>Réponses au diagnostic, score, niveaux de maîtrise, temps
-          passé</strong> — c&apos;est l&apos;objet même du service.
+          passé</strong>{" "}— c&apos;est l&apos;objet même du service.
         </li>
         <li>
           <strong>Réponses rédigées</strong> (les « explique ta méthode ») —
@@ -46,7 +46,7 @@ export default function PageConfidentialite() {
           transmettre le bilan.
         </li>
         <li>
-          <strong>Mot de passe</strong> — jamais en clair : il est conservé sous
+          <strong>Mot de passe</strong>{" "}— jamais en clair : il est conservé sous
           forme chiffrée par notre prestataire d&apos;authentification et nous
           n&apos;y avons pas accès.
         </li>
@@ -59,7 +59,7 @@ export default function PageConfidentialite() {
           diagnostic et la restitution du bilan.
         </li>
         <li>
-          <strong>Intérêt légitime</strong> de Parkours : permettre au professeur
+          <strong>Intérêt légitime</strong>{" "}de Parkours : permettre au professeur
           qui accompagnera l&apos;élève de préparer sa séance à partir du bilan.
         </li>
         <li>
@@ -93,7 +93,7 @@ export default function PageConfidentialite() {
       <h2>Nos sous-traitants</h2>
       <ul>
         <li>
-          <strong>Supabase</strong> — base de données et authentification,
+          <strong>Supabase</strong>{" "}— base de données et authentification,
           infrastructure dans l&apos;Union européenne, région{" "}
           <strong>eu-central-1 (Francfort)</strong>. Aucune donnée
           d&apos;élève ne quitte l&apos;Union européenne.
@@ -120,11 +120,11 @@ export default function PageConfidentialite() {
           puis suppression.
         </li>
         <li>
-          <strong>Lien de diagnostic non utilisé : 60 jours</strong> après
+          <strong>Lien de diagnostic non utilisé : 60 jours</strong>{" "}après
           l&apos;envoi.
         </li>
         <li>
-          <strong>Compte parent</strong> : jusqu&apos;à votre demande de
+          <strong>Compte parent</strong>{" "}: jusqu&apos;à votre demande de
           suppression, et au plus tard 3 ans après la dernière connexion.
         </li>
       </ul>
@@ -149,7 +149,7 @@ export default function PageConfidentialite() {
       </p>
       <p>
         <strong>Aucun outil de mesure d&apos;audience n&apos;est actif à ce
-        jour.</strong> Si nous en ajoutons un, il ne se chargera
+        jour.</strong>{" "}Si nous en ajoutons un, il ne se chargera
         qu&apos;après votre acceptation explicite, et vous pourrez revenir sur
         votre choix à tout moment par le lien « Gérer les cookies » en bas de
         page.

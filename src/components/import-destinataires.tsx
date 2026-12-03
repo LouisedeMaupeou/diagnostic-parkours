@@ -71,6 +71,7 @@ export function ImportDestinataires() {
   const [envoi, setEnvoi] = useState<EtatEnvoi>(null);
   const [erreur, setErreur] = useState<string | null>(null);
   const [nomFichier, setNomFichier] = useState<string | null>(null);
+  const [lignesFichier, setLignesFichier] = useState<number[]>([]);
   const [enCours, demarrer] = useTransition();
 
   async function telechargerModele() {
@@ -146,17 +147,28 @@ export function ImportDestinataires() {
       const cellule = (l: string[], i: number) =>
         i >= 0 ? String(l[i] ?? "").trim() : "";
 
-      extraites = grille
-        .slice(indexEntete + 1)
-        .filter((l) => l.some((c) => String(c).trim() !== ""))
-        .map((l) => ({
-          email: cellule(l, iEmail),
-          nomDestinataire: cellule(l, iNom) || null,
-          elevePrenom: cellule(l, iPrenomEleve) || null,
-          eleveNom: cellule(l, iNomEleve) || null,
-          matiere: codeMatiere(cellule(l, iMatiere)),
-          niveau: codeNiveau(cellule(l, iNiveau)),
-        }));
+      // On retient le numéro de ligne **du tableur**, en-tête et lignes vides
+      // comprises : c'est celui que l'administrateur voit en rouvrant son
+      // fichier pour corriger. Un rapport qui compterait les lignes de
+      // données l'enverrait chercher la mauvaise famille.
+      const retenues: { ligneFichier: number; donnees: Ligne }[] = [];
+      grille.slice(indexEntete + 1).forEach((l, i) => {
+        if (!l.some((c) => String(c).trim() !== "")) return;
+        retenues.push({
+          ligneFichier: indexEntete + 2 + i,
+          donnees: {
+            email: cellule(l, iEmail),
+            nomDestinataire: cellule(l, iNom) || null,
+            elevePrenom: cellule(l, iPrenomEleve) || null,
+            eleveNom: cellule(l, iNomEleve) || null,
+            matiere: codeMatiere(cellule(l, iMatiere)),
+            niveau: codeNiveau(cellule(l, iNiveau)),
+          },
+        });
+      });
+
+      setLignesFichier(retenues.map((r) => r.ligneFichier));
+      extraites = retenues.map((r) => r.donnees);
     } catch (e) {
       setErreur(e instanceof Error ? e.message : "Fichier illisible.");
       return;
@@ -246,15 +258,14 @@ export function ImportDestinataires() {
             <b className="text-[color:var(--color-maitrise)]">
               {valides.length} destinataire{valides.length > 1 ? "s" : ""}
             </b>{" "}
-            recevra{valides.length > 1 ? "ont" : ""} un lien.
+            {valides.length > 1 ? "recevront" : "recevra"} un lien.
             {rejetees.length > 0 && (
               <>
                 {" "}
                 <b className="text-[color:var(--color-non-maitrise)]">
                   {rejetees.length} ligne{rejetees.length > 1 ? "s" : ""}
                 </b>{" "}
-                sera{rejetees.length > 1 ? "ont" : ""} ignorée
-                {rejetees.length > 1 ? "s" : ""}.
+                {rejetees.length > 1 ? "seront ignorées" : "sera ignorée"}.
               </>
             )}
           </p>
@@ -263,7 +274,7 @@ export function ImportDestinataires() {
             <ul className="mb-4 flex flex-col gap-1 text-sm">
               {rejetees.map((r) => (
                 <li key={`${r.ligne}-${r.email}`}>
-                  <b>ligne {r.ligne}</b> — {r.email || "(sans adresse)"} :{" "}
+                  <b>ligne {lignesFichier[r.ligne - 1] ?? r.ligne}</b> — {r.email || "(sans adresse)"} :{" "}
                   <span className="text-[color:var(--color-non-maitrise)]">
                     {r.motif}
                   </span>
@@ -280,7 +291,7 @@ export function ImportDestinataires() {
               <ul className="mt-2 flex flex-col gap-1">
                 {valides.map((v) => (
                   <li key={v.ligne}>
-                    {v.email} — {v.diagnostic}
+                    ligne {lignesFichier[v.ligne - 1] ?? v.ligne} — {v.email} — {v.diagnostic}
                   </li>
                 ))}
               </ul>

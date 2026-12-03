@@ -42,7 +42,7 @@ export default async function PageContenu() {
         </h1>
         <p className="mb-8 max-w-[66ch] text-sm text-texte">
           Les sujets en base et leur état. Un diagnostic n&apos;est ouvert à un
-          élève que s&apos;il est publié <em>et</em> qu&apos;aucune de ses
+          élève que s&apos;il est publié <em>et</em>{" "}qu&apos;aucune de ses
           questions n&apos;attend une relecture.
         </p>
 
@@ -96,7 +96,7 @@ export default async function PageContenu() {
                     {d.publie && d.aVerifier > 0 && (
                       <p className="mt-2 max-w-[60ch] text-sm font-bold text-encre">
                         Publié, mais fermé : {d.aVerifier} question
-                        {d.aVerifier > 1 ? "s attendent" : " attend"} une
+                        {d.aVerifier > 1 ? "s attendent" : " attend"}{" "}une
                         relecture. Relisez-les, puis relancez l&apos;import avec{" "}
                         <code className="text-xs">--publier</code>.
                       </p>
@@ -119,7 +119,7 @@ export default async function PageContenu() {
 
                 {d.publie && d.passations > 0 && (
                   <p className="mt-3 text-xs text-texte">
-                    Ce sujet a déjà été passé {d.passations} fois. Le retirer
+                    Ce sujet a déjà été passé {d.passations}{" "}fois. Le retirer
                     n&apos;efface aucun bilan : les résultats sont figés à la
                     soumission (§6.4).
                   </p>
@@ -145,7 +145,7 @@ export default async function PageContenu() {
           <p className="mt-3 max-w-[66ch] text-texte">
             Les documents sont écrits dans <code>relecture/</code>. Une fois la
             relecture faite, <code>npm run importer-diagnostic -- &lt;fichier&gt;
-            --publier</code> fait passer les questions en « publié ». Un écran
+            --publier</code>{" "}fait passer les questions en « publié ». Un écran
             de validation question par question viendra plus tard ; en
             attendant, c&apos;est ce chemin qui fait foi.
           </p>

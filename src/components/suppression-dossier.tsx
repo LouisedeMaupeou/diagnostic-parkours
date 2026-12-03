@@ -52,7 +52,7 @@ export function SuppressionDossier({
       </h2>
       <p className="mb-3 max-w-[64ch] text-sm">
         Une famille peut demander l&apos;effacement des données de son enfant
-        (§13). La suppression est <b>définitive</b> : les réponses, le bilan,
+        (§13). La suppression est <b>définitive</b>{" "}: les réponses, le bilan,
         les objectifs et les lignes du journal de consultation disparaissent.
         Le bilan PDF n&apos;est stocké nulle part, il est recalculé à chaque
         téléchargement — il disparaît donc aussi.

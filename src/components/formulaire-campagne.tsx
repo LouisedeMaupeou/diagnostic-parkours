@@ -108,7 +108,7 @@ export function FormulaireCampagne({
 
           {reussis.some((r) => r.simule) && (
             <p className="rounded-carte mb-4 border-2 border-soleil bg-soleil/10 p-3 text-sm">
-              <strong className="text-encre">Emails simulés</strong> — aucune
+              <strong className="text-encre">Emails simulés</strong>{" "}— aucune
               clé Resend n&apos;est configurée. Les messages, liens compris, ont
               été écrits dans la console du serveur.
             </p>

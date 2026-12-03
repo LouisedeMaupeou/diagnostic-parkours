@@ -30,9 +30,22 @@ export async function creerProfesseur(
   return resultat;
 }
 
-export async function activerCompte(userId: string, actif: boolean) {
-  await basculerCompte(userId, actif);
+/**
+ * Désactiver ou réactiver, par un formulaire plutôt que par une action liée :
+ * le refus doit s'afficher. Un bouton qui ne fait rien sans rien dire — c'est
+ * ce qui arrivait à l'administrateur essayant de fermer son propre compte —
+ * se lit comme une panne.
+ */
+export async function activerCompte(
+  _etat: EtatCompte,
+  donnees: FormData,
+): Promise<EtatCompte> {
+  const resultat = await basculerCompte(
+    String(donnees.get("userId") ?? ""),
+    donnees.get("actif") === "1",
+  );
   revalidatePath("/admin/comptes");
+  return resultat;
 }
 
 export async function nouveauMotDePasse(

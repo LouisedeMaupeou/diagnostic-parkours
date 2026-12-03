@@ -3,6 +3,7 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 
 import { estAdmin } from "@/lib/acces.ts";
+import { utilisateurCourant } from "@/lib/comptes.ts";
 import { createAdminClient } from "@/lib/supabase/admin.ts";
 
 /**
@@ -154,6 +155,22 @@ export async function basculerCompte(
   actif: boolean,
 ): Promise<ResultatCompte> {
   if (!(await estAdmin())) return { ok: false, erreur: REFUS };
+
+  // On ne se ferme pas la porte à soi-même. Il n'existe aucun écran pour
+  // rouvrir un compte administrateur — il faudrait repasser par la ligne de
+  // commande, et s'il n'y a qu'un administrateur, le service se retrouve sans
+  // personne pour envoyer les liens.
+  if (!actif) {
+    const moi = await utilisateurCourant();
+    if (moi?.id === userId) {
+      return {
+        ok: false,
+        erreur:
+          "Vous ne pouvez pas désactiver votre propre compte : personne ne " +
+          "pourrait le rouvrir depuis le site.",
+      };
+    }
+  }
 
   const { error } = await createAdminClient()
     .from("profils")

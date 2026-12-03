@@ -37,7 +37,7 @@ export default function PageCGU() {
 
       <h2>3. Ce que le diagnostic est, et ce qu&apos;il n&apos;est pas</h2>
       <p>
-        Le diagnostic est un <strong>outil de positionnement</strong> : il
+        Le diagnostic est un <strong>outil de positionnement</strong>{" "}: il
         repère les notions acquises et celles qui demandent à être retravaillées,
         à un moment donné, sur un échantillon de questions. Il ne constitue ni
         une évaluation scolaire officielle, ni un diagnostic médical ou

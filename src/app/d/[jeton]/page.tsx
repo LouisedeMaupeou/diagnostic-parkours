@@ -70,7 +70,7 @@ export default async function PageLien({
           Ce lien n&apos;est plus valable
         </h1>
         <p className="mb-4 max-w-[62ch]">
-          Le diagnostic de {m?.libelle.toLowerCase() ?? invitation.matiere} n&apos;a
+          Le diagnostic de {m?.libelle.toLowerCase() ?? invitation.matiere}{" "}n&apos;a
           pas été commencé dans le délai prévu. Le lien a expiré, mais tout
           n&apos;est pas perdu.
         </p>
@@ -126,7 +126,7 @@ export default async function PageLien({
           <a href="mailto:stages@parkours.fr" className="underline">
             stages@parkours.fr
           </a>
-          , nous vous préviendrons dès qu&apos;il le sera.
+          {", nous vous préviendrons dès qu'il le sera."}
         </p>
       </>,
     );

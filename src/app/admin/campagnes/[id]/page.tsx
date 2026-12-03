@@ -90,7 +90,7 @@ export default async function PageSuiviCampagne({
                 type="submit"
                 className="cursor-pointer rounded-full border-2 border-ligne px-5 py-2.5 text-sm font-bold text-encre transition hover:bg-fond-doux"
               >
-                Relancer les {aRelancer} qui n&apos;ont pas commencé
+                Relancer les {aRelancer}{" "}qui n&apos;ont pas commencé
               </button>
             </form>
           )}

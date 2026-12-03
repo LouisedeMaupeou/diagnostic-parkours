@@ -46,7 +46,7 @@ export default async function PageComptes() {
             Pour nommer un administrateur
           </h2>
           <p className="mb-3 max-w-[64ch]">
-            Le rôle <code>admin</code> n&apos;est accordé qu&apos;à une adresse
+            Le rôle <code>admin</code>{" "}n&apos;est accordé qu&apos;à une adresse
             inscrite dans <code>administrateurs_autorises</code>, et il se donne
             en ligne de commande. C&apos;est volontaire : un écran qui
             permettrait de se nommer administrateur viderait la liste blanche de

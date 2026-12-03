@@ -434,6 +434,9 @@ Précisions arrêtées à la livraison (étape 8) :
   `npm run definir-role`. `est_admin()` consulte la liste blanche **à chaque
   requête**, de sorte que retirer une adresse révoque l'administration
   immédiatement ;
+- un administrateur ne peut pas désactiver **son propre** compte : aucun écran
+  ne permet de rouvrir un compte administrateur, et s'il n'y en a qu'un, le
+  service se retrouverait sans personne pour envoyer les liens ;
 - les mots de passe provisoires sont affichés une seule fois, à l'écran, et
   ne partent par aucun email — un mot de passe expédié par email reste lisible
   dans une boîte aux lettres aussi longtemps que vit le compte ;
