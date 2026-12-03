@@ -94,6 +94,23 @@ npx vercel --prod
 
 ---
 
+### Un réglage à ne pas manquer : la protection de déploiement
+
+Settings → **Deployment Protection** → *Vercel Authentication*. Trois valeurs
+possibles, et l'une d'elles ferme le site aux familles :
+
+| Réglage | Conséquence |
+|---|---|
+| **Standard Protection** | préproductions protégées, **domaine public ouvert** — c'est ce qu'il faut, et c'est ce qui est configuré |
+| Only Preview Deployments | équivalent ici |
+| **All Deployments** | ☠️ une famille qui ouvre son lien de diagnostic tombe sur une page de connexion Vercel |
+
+Ce réglage ne se voit pas : le site répond parfaitement quand on est connecté
+à Vercel, et renvoie une page de connexion à tous les autres. Celui qui déploie
+est précisément celui qui ne peut pas s'en apercevoir. À vérifier depuis une
+fenêtre de navigation privée, ou en demandant à quelqu'un d'autre d'ouvrir le
+lien.
+
 ## 3. Brancher le domaine **[vous]**
 
 Dans Vercel, ajouter le domaine `diagnostic.parkours.fr` au projet. Vercel
