@@ -51,7 +51,8 @@ npm run dev                          # http://localhost:3000
 | `npm run build` | `next build` : le seul contrôle de typage complet |
 | `npm test` | tests `node:test` sur `src/**/*.test.ts` |
 | `npm run lint` | ESLint |
-| `npm run verifier-base` | relit la base distante et vérifie huit invariants de sécurité et de cohérence (§4.2, §12) |
+| `npm run verifier-base` | relit la base distante et vérifie neuf invariants de sécurité et de cohérence (§4.2, §10, §12) |
+| `npm run definir-role -- <email> <role> [--creer]` | attribue `famille`, `professeur` ou `admin` à un compte (§10, §11.4) |
 | `npm run importer-diagnostic -- contenu/x.json --simulation` | contrôle un sujet sans rien écrire |
 | `npm run importer-diagnostic -- contenu/x.json` | importe le sujet (idempotent, §4.3) |
 | `npm run exporter-relecture` | régénère les documents de relecture dans `relecture/` |
@@ -74,11 +75,12 @@ relire à la main avant de les pousser, puis lancer le contrôle :
 npm run verifier-base
 ```
 
-Il relit la base telle qu'elle est et vérifie sept invariants — tables
+Il relit la base telle qu'elle est et vérifie neuf invariants — tables
 présentes, RLS active, aucun privilège public sur le contenu et le corrigé,
 `profils.role` non modifiable par son titulaire, privilèges par défaut
-inversés, référentiels conformes au TypeScript. C'est le seul filet dont
-dispose le SQL de ce dépôt.
+inversés, référentiels conformes au TypeScript, et la fonction de recherche du
+personnel toujours fermée par défaut. C'est le seul filet dont dispose le SQL
+de ce dépôt.
 
 ## Variables d'environnement
 
@@ -99,7 +101,7 @@ Le projet est découpé en neuf étapes (§16), livrées une par une.
 | 4 | Résultats : grille par compétence, cinq objectifs, correction, PDF | **livrée** |
 | 5 | Parcours libre : création de compte, espace famille | **livrée** |
 | 6 | Parcours lien : jetons, campagnes, emails | **livrée** |
-| 7 | Accès professeur : recherche et fiche élève | à faire |
+| 7 | Accès professeur : recherche et fiche élève | **livrée** |
 | 8 | Admin : import/export xlsx, envois, comptes professeurs | à faire |
 | 9 | Mise en ligne : Vercel, domaine, Resend, recette | à faire |
 
@@ -209,6 +211,45 @@ Resend, domaine déjà créé), puis remplacer `EMAIL_EXPEDITEUR` par
 `diagnostic@diagnostic.parkours.fr`. En attendant, l'expéditeur est
 `diagnostic@admissible.parkours.fr`, seul domaine vérifié — il fonctionne mais
 annonce le mauvais service.
+
+### Ce que l'étape 7 contient
+
+L'accès professeur (§10). `/professeur` : une barre de recherche par prénom,
+nom, établissement ou email du parent, insensible à la casse **et aux
+accents** — « lea » trouve Léa. `/professeur/passation/<id>` : la fiche, qui
+répond à une autre question que le bilan de la famille — **par où commencer**.
+Score global, score de chaque partie du sujet, les cinq objectifs, la grille
+compétence par compétence, ce que l'élève a rédigé dans les zones non notées,
+le temps passé, les autres diagnostics du même enfant, le PDF, et la
+correction question par question à un clic.
+
+La recherche est une fonction SQL `rechercher_passations`, en SECURITY DEFINER,
+gardée par `est_personnel()`. Ce détour n'est pas de la coquetterie : elle doit
+chercher sur `auth.users` et `invitations`, que personne d'autre ne peut lire,
+et `unaccent()` n'existe pas dans le langage de filtres de PostgREST. Une seule
+porte, donc un seul endroit où vérifier le droit d'entrer — et
+`npm run verifier-base` contrôle que ce garde-fou y est toujours.
+
+Chaque consultation d'un bilan par le personnel est journalisée dans
+`journal_consultations` (§10), et la fiche l'affiche. L'écriture du journal est
+posée dans la fonction d'autorisation de `correction.ts`, par laquelle passent
+l'écran du bilan, son PDF et la fiche : une journalisation écrite dans chaque
+page est une journalisation qu'on oublie à la quatrième.
+
+Il n'existe **aucune porte dérobée de développement** sur ces pages,
+contrairement à `/health` et `/admin/campagnes` : sans rôle, elles répondent
+404 — en local comme en production. Le premier compte professeur se crée donc
+en ligne de commande :
+
+```powershell
+npm run definir-role -- prof@parkours.fr professeur --creer
+```
+
+Le mot de passe est tiré au hasard et affiché une seule fois. Le rôle `admin`
+n'est accordé qu'à une adresse déjà inscrite dans `administrateurs_autorises`
+(§11) ; la liste blanche est en base, pas dans le script. L'écran
+d'administration des comptes professeurs vient à l'étape 8 (§11.4) ; il
+appellera du code serveur qui fait exactement ce que fait ce script.
 
 ### Ce qu'il reste à faire avant une vraie mise en production
 

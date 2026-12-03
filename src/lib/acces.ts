@@ -4,6 +4,8 @@ import { createClient } from "@/lib/supabase/server";
 
 export type RoleProfil = "famille" | "professeur" | "admin";
 
+type ClientSession = Awaited<ReturnType<typeof createClient>>;
+
 /**
  * Rôle de l'utilisateur connecté, lu dans `profils` (§12).
  *
@@ -11,9 +13,15 @@ export type RoleProfil = "famille" | "professeur" | "admin";
  * écrites à l'inscription et on ne doit pas pouvoir devenir professeur en
  * s'inscrivant. La politique RLS de `profils` n'autorise la lecture que de sa
  * propre ligne.
+ *
+ * `client` sert au seul cas où la session vient d'être ouverte dans la requête
+ * en cours (l'action de connexion) : le client qui a signé détient déjà le
+ * jeton, alors qu'un client neuf devrait relire un cookie à peine posé.
  */
-export async function roleCourant(): Promise<RoleProfil | null> {
-  const db = await createClient();
+export async function roleCourant(
+  client?: ClientSession,
+): Promise<RoleProfil | null> {
+  const db = client ?? (await createClient());
 
   const {
     data: { user },
@@ -34,6 +42,22 @@ export async function roleCourant(): Promise<RoleProfil | null> {
 
 export async function estAdmin() {
   return (await roleCourant()) === "admin";
+}
+
+/**
+ * Le personnel Parkours : professeur ou admin (§10, §11).
+ *
+ * L'admin a tout ce que le professeur a — la fiche d'un élève lui est donc
+ * ouverte sans qu'on lui crée un second compte.
+ *
+ * Aucune porte dérobée de développement ici, contrairement aux écrans
+ * d'infrastructure plus bas : une fiche contient les réponses d'un enfant, et
+ * il n'existe pas de circonstance où l'ouvrir à qui n'est pas connecté serait
+ * acceptable. Le premier compte se crée avec `npm run definir-role`.
+ */
+export async function estPersonnel(client?: ClientSession) {
+  const role = await roleCourant(client);
+  return role === "professeur" || role === "admin";
 }
 
 /**

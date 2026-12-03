@@ -131,6 +131,24 @@ fonction PL/pgSQL. (Les corps de fonction de ce dépôt sont délimités par
   répondue** (§7.3). Une case vide fait baisser le niveau de maîtrise, mais ne
   prouve aucune confusion : afficher l'erreur révélatrice d'une question non
   traitée raconte à la famille une erreur qui n'a pas eu lieu.
+- **La recherche du personnel est gardée dans le SQL, pas dans la page**
+  (§10). `rechercher_passations` est SECURITY DEFINER — elle lit `auth.users`
+  et `invitations`, fermées à tous les rôles publics — et sa première
+  condition est `est_personnel()`. Ne jamais la rappeler avec la clé de
+  service « pour simplifier » : le contrôle d'accès reviendrait dans une page,
+  où il s'oublie. Un contrôle de `npm run verifier-base` vérifie que le
+  garde-fou, le `search_path` figé et la fermeture à `anon` sont toujours là.
+- **La consultation d'un bilan par le personnel est journalisée dans
+  `accesAutorise`** (`correction.ts`), pas dans les pages (§10). L'écran du
+  bilan, son PDF et la fiche élève passent tous par cette porte ; une
+  journalisation posée page par page est une journalisation qu'on oublie à la
+  quatrième. Seul le chemin du personnel est tracé — une famille qui relit le
+  bilan de son enfant n'a pas à être suivie.
+- **Pas de porte dérobée de développement sur `/professeur`.** `/health` et
+  `/admin/campagnes` sont ouverts hors production, faute de compte admin ; la
+  fiche d'un élève, non — elle contient les réponses d'un enfant. Sans rôle,
+  404, en local comme ailleurs. Le compte se crée par
+  `npm run definir-role -- <email> professeur --creer`.
 - **Le référentiel des matières et des niveaux est écrit deux fois** — dans
   `src/lib/referentiel.ts` et dans la migration `referentiels` — pour que
   l'accueil se dessine sans requête. Toute modification se fait des deux

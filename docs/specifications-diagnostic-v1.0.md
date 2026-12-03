@@ -374,6 +374,30 @@ modifier une réponse, ni supprimer une passation, ni voir les mots de passe.
 Chaque consultation est journalisée (`journal_consultations`) : ce sont des
 données d'enfants.
 
+Précisions arrêtées à la livraison (étape 7) :
+
+- **la fiche est identifiée par la passation**, pas par l'élève. Une passation
+  ouverte par lien n'a pas de ligne dans `eleves` — elle ne porte que le
+  prénom et le nom saisis par l'enfant (§6.1). Inventer une identité d'élève à
+  partir de ces deux champs reviendrait à risquer d'attribuer à un enfant le
+  bilan d'un homonyme. La fiche affiche donc **les autres diagnostics du même
+  élève** en rapprochant sur `eleve_id` quand il existe, et sur le prénom et le
+  nom sinon — insensible à la casse, mais pas aux accents : ici, à la
+  différence de la recherche, un rapprochement trop large serait une erreur
+  grave et non une commodité ;
+- **la recherche est une fonction SQL** `rechercher_passations`, en SECURITY
+  DEFINER, dont la première condition est `est_personnel()`. Elle doit chercher
+  sur `auth.users` (parcours libre) et `invitations` (parcours lien), fermées à
+  tous les rôles publics, et `unaccent()` n'existe pas dans le langage de
+  filtres de PostgREST. Un terme vide renvoie les dernières passations : c'est
+  ce que l'écran montre avant toute frappe ;
+- **aucune porte dérobée de développement** sur ces pages, à la différence de
+  `/health` et de `/admin/campagnes` : sans rôle, elles répondent 404 en local
+  comme en production ;
+- le premier compte professeur se crée en ligne de commande
+  (`npm run definir-role`), faute d'écran d'administration des comptes avant
+  l'étape 8 (§11.4).
+
 ## §11. Accès administrateur
 
 Réservé aux emails inscrits dans `administrateurs_autorises`, dont

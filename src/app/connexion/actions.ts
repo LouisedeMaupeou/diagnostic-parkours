@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 
+import { estPersonnel } from "@/lib/acces.ts";
 import { createClient } from "@/lib/supabase/server.ts";
 
 export type EtatConnexion = { erreur: string } | null;
@@ -43,7 +44,10 @@ export async function seConnecter(
     return { erreur: "Adresse email ou mot de passe incorrect." };
   }
 
-  redirect("/mes-diagnostics");
+  // Le personnel n'a rien à faire dans l'espace famille : il y verrait une
+  // page vide. On l'envoie à sa recherche d'élève (§10). Le rôle est relu
+  // dans `profils`, après la connexion — jamais deviné depuis l'adresse email.
+  redirect((await estPersonnel(db)) ? "/professeur" : "/mes-diagnostics");
 }
 
 export async function seDeconnecter() {

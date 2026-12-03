@@ -2,9 +2,11 @@ import "server-only";
 
 import { createHash } from "node:crypto";
 
+import { estPersonnel } from "@/lib/acces.ts";
 import { createAdminClient } from "@/lib/supabase/admin.ts";
 import { utilisateurCourant } from "@/lib/comptes.ts";
 import type { TypeSaisie } from "@/lib/normalisation.ts";
+import { journaliserConsultation } from "@/lib/personnel.ts";
 
 /**
  * Le bilan complet d'une passation soumise : scores figés, grille de maîtrise,
@@ -73,6 +75,8 @@ export type BilanComplet = {
   passationId: string;
   elevePrenom: string;
   eleveNom: string;
+  /** L'enfant déclaré par la famille ; nul pour une passation par lien. */
+  eleveId: string | null;
   diagnosticTitre: string;
   matiere: string;
   niveau: string;
@@ -109,24 +113,42 @@ const texteSaisi = (ligne: LigneReponse | undefined) =>
   String(ligne?.valeur?.texte ?? "").trim();
 
 /**
- * Deux façons légitimes d'ouvrir un bilan (§8.5, §9.5) :
+ * Trois façons légitimes d'ouvrir un bilan (§8.5, §9.5, §10) :
  *
  *  - le **jeton du navigateur** où le diagnostic a été passé, déposé en
  *    cookie — c'est ce qui permet à une famille de lire son bilan sans compte,
  *    juste après la passation ;
  *  - le **compte parent** auquel la passation est rattachée, qui retrouve le
- *    bilan depuis n'importe quel appareil.
+ *    bilan depuis n'importe quel appareil ;
+ *  - le **personnel Parkours** — professeur ou admin — qui lit tous les
+ *    bilans, et dont chaque consultation est journalisée (§10).
  *
- * L'accès professeur viendra à l'étape 7, par un troisième chemin.
+ * Le journal est écrit **ici**, dans la fonction d'autorisation, et pas dans
+ * les pages : l'écran du bilan, son PDF et la fiche élève passent tous les
+ * trois par cette porte, et une journalisation posée dans chaque page est une
+ * journalisation qu'on oublie à la quatrième. Seul le chemin du personnel est
+ * tracé — une famille qui relit le bilan de son enfant n'a pas à être suivie.
  */
 async function accesAutorise(
-  passation: { jeton_navigateur: string | null; compte_id: string | null },
+  passation: {
+    id: string;
+    jeton_navigateur: string | null;
+    compte_id: string | null;
+  },
   jeton: string | undefined,
 ): Promise<boolean> {
   if (jeton && passation.jeton_navigateur === hacher(jeton)) return true;
-  if (!passation.compte_id) return false;
+
   const user = await utilisateurCourant();
-  return Boolean(user && user.id === passation.compte_id);
+  if (!user) return false;
+  if (passation.compte_id && user.id === passation.compte_id) return true;
+
+  if (await estPersonnel()) {
+    await journaliserConsultation(user.id, passation.id);
+    return true;
+  }
+
+  return false;
 }
 
 export async function chargerBilanComplet(
@@ -138,7 +160,7 @@ export async function chargerBilanComplet(
   const { data: p } = await db
     .from("passations")
     .select(
-      "id, statut, jeton_navigateur, compte_id, diagnostic_id, eleve_prenom, eleve_nom, score, score_max, score_defi, score_defi_max, secondes_passees, soumise_le, diagnostics(titre, matiere, niveau)",
+      "id, statut, jeton_navigateur, compte_id, diagnostic_id, eleve_id, eleve_prenom, eleve_nom, score, score_max, score_defi, score_defi_max, secondes_passees, soumise_le, diagnostics(titre, matiere, niveau)",
     )
     .eq("id", passationId)
     .maybeSingle();
@@ -345,6 +367,7 @@ export async function chargerBilanComplet(
   return {
     passationId: p.id,
     elevePrenom: p.eleve_prenom,
+    eleveId: p.eleve_id,
     eleveNom: p.eleve_nom,
     diagnosticTitre: diagnostic.titre,
     matiere: diagnostic.matiere,

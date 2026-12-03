@@ -13,7 +13,8 @@
  *   4. `profils.role` n'est pas modifiable par son titulaire ;
  *   5. les privilèges par défaut du schéma sont inversés, pour qu'une table
  *      future naisse fermée ;
- *   6. les référentiels sont peuplés et concordent avec le TypeScript.
+ *   6. les référentiels sont peuplés et concordent avec le TypeScript ;
+ *   7. la fonction de recherche du personnel reste fermée par défaut.
  *
  * Usage :
  *   node --env-file=.env.local scripts/verifier-base.mjs
@@ -288,6 +289,47 @@ async function main() {
               .join(" ; ")
         : soucis.slice(0, 8).join(" ; ") +
           (soucis.length > 8 ? ` … et ${soucis.length - 8} autre(s)` : ""),
+    );
+  }
+
+  // 7 — la recherche du personnel est fermée par défaut (§10)
+  {
+    const { rows } = await client.query(
+      `select p.proname,
+              p.prosecdef                                   as definer,
+              p.proconfig                                   as config,
+              pg_get_functiondef(p.oid)                     as corps,
+              has_function_privilege('anon', p.oid, 'execute')          as anon,
+              has_function_privilege('authenticated', p.oid, 'execute') as authentifie
+         from pg_proc p
+         join pg_namespace n on n.oid = p.pronamespace
+        where n.nspname = 'public' and p.proname = 'rechercher_passations'`,
+    );
+
+    const f = rows[0];
+    const soucis = [];
+    if (!f) soucis.push("la fonction rechercher_passations est absente");
+    else {
+      // SECURITY DEFINER : la fonction lit `auth.users` et `invitations`, que
+      // personne d'autre ne peut lire. Son seul garde-fou est l'appel à
+      // `est_personnel()` dans son corps — s'il disparaissait, toute personne
+      // connectée lirait le fichier des élèves.
+      if (!f.definer) soucis.push("elle n'est plus SECURITY DEFINER");
+      if (!/est_personnel\(\)/.test(f.corps))
+        soucis.push("elle n'appelle plus est_personnel() : garde-fou perdu");
+      if (!(f.config ?? []).some((c) => c.startsWith("search_path=")))
+        soucis.push("son search_path n'est pas figé");
+      if (f.anon) soucis.push("anon peut l'exécuter");
+      if (!f.authentifie)
+        soucis.push("authenticated ne peut pas l'exécuter : la recherche ne marchera pas");
+    }
+
+    noter(
+      soucis.length === 0,
+      "Recherche du personnel",
+      soucis.length === 0
+        ? "rechercher_passations : SECURITY DEFINER, search_path figé, est_personnel() en garde, fermée à anon."
+        : soucis.join(" ; "),
     );
   }
 
