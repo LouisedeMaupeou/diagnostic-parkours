@@ -44,6 +44,11 @@ export function verifierEnvironnement(env: NodeJS.ProcessEnv = process.env) {
       pourquoi:
         "les jetons des liens de diagnostic seraient dérivés d'une clé de développement publique, donc devinables (§8.2)",
     },
+    {
+      nom: "EMAIL_EXPEDITEUR",
+      pourquoi:
+        "les invitations partiraient de l'adresse de test partagée de Resend (onboarding@resend.dev), que Resend ne délivre qu'au titulaire du compte : les familles ne recevraient rien, et aucune erreur ne le dirait (§14)",
+    },
   ];
 
   // `next build` bascule NODE_ENV en production même en local : ce n'est pas le

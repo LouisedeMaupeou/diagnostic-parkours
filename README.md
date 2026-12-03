@@ -16,6 +16,7 @@ charte graphique et les briques techniques sont reprises.
 |---|---|
 | [`docs/specifications-diagnostic-v1.0.md`](docs/specifications-diagnostic-v1.0.md) | **source de vérité fonctionnelle**. Les références `§x.y` du code et des commits y renvoient |
 | [`CLAUDE.md`](CLAUDE.md) | repères de travail : emplacement, commandes, invariants à ne pas casser, conventions |
+| [`docs/mise-en-ligne.md`](docs/mise-en-ligne.md) | la marche à suivre pour déployer : variables, domaine, DNS Resend, recette |
 
 Les specs primeront toujours sur l'habitude ou sur un souvenir de
 conversation : pour une règle produit, aller les lire.
@@ -53,6 +54,7 @@ npm run dev                          # http://localhost:3000
 | `npm run lint` | ESLint |
 | `npm run verifier-base` | relit la base distante et vérifie dix invariants de sécurité et de cohérence (§4.2, §10, §12) |
 | `npm run definir-role -- <email> <role> [--creer]` | attribue `famille`, `professeur` ou `admin` à un compte (§10, §11.4) |
+| `npm run verifier-prod` | contrôle que `.env.local` suffirait à un déploiement de production (§15) |
 | `npm run importer-diagnostic -- contenu/x.json --simulation` | contrôle un sujet sans rien écrire |
 | `npm run importer-diagnostic -- contenu/x.json` | importe le sujet (idempotent, §4.3) |
 | `npm run exporter-relecture` | régénère les documents de relecture dans `relecture/` |
@@ -103,7 +105,7 @@ Le projet est découpé en neuf étapes (§16), livrées une par une.
 | 6 | Parcours lien : jetons, campagnes, emails | **livrée** |
 | 7 | Accès professeur : recherche et fiche élève | **livrée** |
 | 8 | Admin : import/export xlsx, envois, comptes professeurs | **livrée** |
-| 9 | Mise en ligne : Vercel, domaine, Resend, recette | à faire |
+| 9 | Mise en ligne : Vercel, domaine, Resend, recette | **préparée** — reste les actions de compte |
 
 ### Ce que l'étape 1 contient
 
@@ -301,6 +303,35 @@ npm run definir-role -- stages@parkours.fr admin --creer
 Un compte du personnel se **désactive**, il ne se supprime pas :
 `journal_consultations` porte l'identifiant de qui a ouvert le dossier d'un
 enfant, et un journal qui ne nomme plus personne ne protège plus personne.
+
+### Ce que l'étape 9 contient
+
+Tout ce qui pouvait être préparé sans toucher à un compte : le durcissement
+de la configuration de production, `robots.txt` et `sitemap.xml`, les en-têtes
+de sécurité, et [`docs/mise-en-ligne.md`](docs/mise-en-ligne.md) — la marche à
+suivre complète, variables, domaine, DNS Resend et recette.
+
+Un ajout mérite d'être noté : **`EMAIL_EXPEDITEUR` est maintenant exigée au
+build en production.** Sans elle, l'expéditeur retombait sur
+`onboarding@resend.dev`, l'adresse de test partagée que Resend ne délivre
+qu'au titulaire du compte : toutes les invitations seraient parties dans le
+vide, sans la moindre erreur. C'est exactement le genre de panne silencieuse
+que `src/lib/env.ts` existe pour empêcher.
+
+`robots.txt` écarte `/d/`, `/passation/`, `/professeur`, `/admin` et
+`/mes-diagnostics` — y compris le PDF d'un bilan, qui est une route et
+qu'aucune métadonnée de page ne couvrait. `sitemap.xml` ne liste que les
+diagnostics **réellement** ouverts, lus dans `diagnostics_jouables` : annoncer
+à un moteur une page qui répond « pas encore ouvert » ne sert personne.
+
+Côté en-têtes, HSTS sur deux ans et les directives CSP qui ne peuvent rien
+casser (`base-uri`, `object-src`, `frame-ancestors`, `form-action`). La
+politique sur les scripts, qui demande des nonces sur tout le rendu de Next,
+est un chantier à part — elle est décrite en fin de `docs/mise-en-ligne.md`
+plutôt que glissée dans un déploiement.
+
+Ce qui reste exige les comptes : `gh auth login`, `vercel login`, et la
+publication des enregistrements DNS.
 
 ### Ce qu'il reste à faire avant une vraie mise en production
 
