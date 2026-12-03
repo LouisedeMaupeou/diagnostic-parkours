@@ -129,7 +129,7 @@ export default async function PageProfesseur({
                 </p>
                 <p>
                   Essayez le prénom seul, ou le nom seul — la recherche porte
-                  sur l&apos;un <em>ou</em> l&apos;autre, pas sur les deux
+                  sur l&apos;un <em>ou</em>{" "}l&apos;autre, pas sur les deux
                   ensemble.
                 </p>
               </>

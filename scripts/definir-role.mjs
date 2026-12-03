@@ -9,6 +9,11 @@
  * tiré au hasard et affiché une seule fois, à transmettre à son titulaire qui
  * le changera.
  *
+ * Avec `--mot-de-passe`, un nouveau mot de passe provisoire est tiré pour un
+ * compte qui existe déjà. Un mot de passe affiché une seule fois est un mot de
+ * passe qu'on perd : sans cette option, le compte deviendrait inutilisable et
+ * il faudrait en créer un autre, en laissant le premier traîner.
+ *
  * Pourquoi un script et pas un écran : le rôle est le seul privilège du
  * service, et `profils.role` n'est modifiable par aucun utilisateur — le
  * privilège d'`update` sur `profils` est accordé colonne par colonne et
@@ -32,7 +37,7 @@ function usage(message) {
   console.error(`\n  ${message}\n`);
   console.error("  Usage :");
   console.error(
-    "    node --env-file=.env.local scripts/definir-role.mjs <email> <role> [--creer]\n",
+    "    node --env-file=.env.local scripts/definir-role.mjs <email> <role> [--creer] [--mot-de-passe]\n",
   );
   console.error(`  Rôles : ${ROLES.join(", ")}\n`);
   process.exit(1);
@@ -41,6 +46,7 @@ function usage(message) {
 async function main() {
   const arguments_ = process.argv.slice(2);
   const creer = arguments_.includes("--creer");
+  const renouveler = arguments_.includes("--mot-de-passe");
   const [email, role] = arguments_.filter((a) => !a.startsWith("--"));
 
   if (!email || !role) usage("Adresse email et rôle attendus.");
@@ -92,9 +98,7 @@ async function main() {
       process.exit(1);
     }
 
-    // 24 octets en base64url : assez long pour qu'il ne se devine pas, assez
-    // court pour se transmettre de vive voix si besoin.
-    motDePasseTire = randomBytes(24).toString("base64url");
+    motDePasseTire = tirerMotDePasse();
     const { data, error } = await db.auth.admin.createUser({
       email: adresse,
       password: motDePasseTire,
@@ -102,6 +106,12 @@ async function main() {
     });
     if (error) throw new Error(`Création du compte : ${error.message}`);
     utilisateur = data.user;
+  } else if (renouveler) {
+    motDePasseTire = tirerMotDePasse();
+    const { error } = await db.auth.admin.updateUserById(utilisateur.id, {
+      password: motDePasseTire,
+    });
+    if (error) throw new Error(`Nouveau mot de passe : ${error.message}`);
   }
 
   // --- le rôle, dans `profils`
@@ -116,12 +126,27 @@ async function main() {
     console.log(
       "  À transmettre à son titulaire, qui le changera. Il ne sera plus affiché.",
     );
+  } else {
+    // Sans cette ligne, on se demande pourquoi aucun mot de passe n'apparaît,
+    // et on finit par créer un second compte en laissant traîner le premier.
+    console.log(
+      "\n  Le compte existait déjà : son mot de passe est inchangé.\n" +
+        "  Pour en tirer un nouveau, relancez avec --mot-de-passe.",
+    );
   }
   console.log(
     role === "famille"
       ? "\n  Le compte retrouve l'espace famille /mes-diagnostics.\n"
       : "\n  Connexion sur /connexion, puis recherche d'un élève sur /professeur.\n",
   );
+}
+
+/**
+ * 24 octets en base64url : assez long pour qu'il ne se devine pas, assez
+ * court pour se transmettre de vive voix si besoin.
+ */
+function tirerMotDePasse() {
+  return randomBytes(24).toString("base64url");
 }
 
 /**

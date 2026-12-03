@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { Bilan } from "@/components/bilan";
 import { Entete } from "@/components/marque";
 import { PiedDePage } from "@/components/pied-de-page";
+import { estPersonnel } from "@/lib/acces.ts";
 import { chargerBilanComplet } from "@/lib/correction.ts";
 import { nomCookie, resumePassation } from "@/lib/passation.ts";
 
@@ -30,10 +31,16 @@ export default async function PageResultat({
   const magasin = await cookies();
   const jeton = magasin.get(nomCookie(id))?.value;
 
-  // Parcours libre sans compte : le bilan passe par la création de compte
-  // (§9.3). On le vérifie avant de charger quoi que ce soit.
+  // Parcours libre sans compte : la famille passe par la création de compte
+  // (§9.3). Le personnel, lui, ne la passe pas : on lui demanderait de créer
+  // le compte d'une famille qui a abandonné là, pour lire un bilan qui est
+  // déjà calculé et qu'il a le droit de lire (§10).
   const resume = await resumePassation(id, jeton);
-  if (resume?.origine === "libre" && resume.compteId === null) {
+  if (
+    resume?.origine === "libre" &&
+    resume.compteId === null &&
+    !(await estPersonnel())
+  ) {
     redirect(`/passation/${id}/compte`);
   }
 
