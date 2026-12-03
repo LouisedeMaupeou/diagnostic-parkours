@@ -14,7 +14,8 @@
  *   5. les privilèges par défaut du schéma sont inversés, pour qu'une table
  *      future naisse fermée ;
  *   6. les référentiels sont peuplés et concordent avec le TypeScript ;
- *   7. la fonction de recherche du personnel reste fermée par défaut.
+ *   7. la fonction de recherche du personnel reste fermée par défaut ;
+ *   8. le rôle admin reste adossé à la liste blanche, et un compte se ferme.
  *
  * Usage :
  *   node --env-file=.env.local scripts/verifier-base.mjs
@@ -329,6 +330,49 @@ async function main() {
       "Recherche du personnel",
       soucis.length === 0
         ? "rechercher_passations : SECURITY DEFINER, search_path figé, est_personnel() en garde, fermée à anon."
+        : soucis.join(" ; "),
+    );
+  }
+
+  // 8 — le rôle admin reste adossé à la liste blanche, et un compte se ferme
+  {
+    const { rows } = await client.query(
+      `select p.proname, pg_get_functiondef(p.oid) as corps
+         from pg_proc p
+         join pg_namespace n on n.oid = p.pronamespace
+        where n.nspname = 'public'
+          and p.proname in ('est_admin', 'est_personnel')`,
+    );
+    const corps = Object.fromEntries(rows.map((r) => [r.proname, r.corps]));
+
+    const { rows: colonnes } = await client.query(
+      `select 1 from information_schema.columns
+        where table_schema = 'public' and table_name = 'profils'
+          and column_name = 'desactive_le'`,
+    );
+
+    const soucis = [];
+    if (colonnes.length === 0)
+      soucis.push("profils.desactive_le est absente : un compte ne se ferme plus");
+    if (!corps.est_admin) soucis.push("est_admin est absente");
+    else {
+      // Sans cette jointure, retirer une adresse de la liste blanche ne
+      // retirerait plus rien : le rôle écrit dans `profils` ferait seul loi,
+      // et la liste blanche ne serait qu'un souvenir (§11).
+      if (!/administrateurs_autorises/.test(corps.est_admin))
+        soucis.push("est_admin ne consulte plus administrateurs_autorises");
+      if (!/desactive_le/.test(corps.est_admin))
+        soucis.push("est_admin ignore les comptes désactivés");
+    }
+    if (!corps.est_personnel) soucis.push("est_personnel est absente");
+    else if (!/desactive_le/.test(corps.est_personnel))
+      soucis.push("est_personnel ignore les comptes désactivés");
+
+    noter(
+      soucis.length === 0,
+      "Rôles et désactivation",
+      soucis.length === 0
+        ? "est_admin adossée à la liste blanche, comptes désactivables, est_personnel les exclut."
         : soucis.join(" ; "),
     );
   }

@@ -1,21 +1,27 @@
+
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
 import { relancerCampagne } from "./actions";
+import { EnteteAdmin } from "@/components/entete-admin";
+import { ExportSuivi } from "@/components/export-suivi";
 import { FormulaireCampagne } from "@/components/formulaire-campagne";
-import { Entete } from "@/components/marque";
+import { ImportDestinataires } from "@/components/import-destinataires";
 import { accesAdministrationAutorise } from "@/lib/acces.ts";
-import { resumeCampagnes } from "@/lib/invitations.ts";
+import { resumeCampagnes, suivi } from "@/lib/invitations.ts";
 import { createAdminClient } from "@/lib/supabase/admin.ts";
 import { expediteur } from "@/lib/emails.ts";
 import { matiere as trouverMatiere, niveau as trouverNiveau } from "@/lib/referentiel.ts";
+import { enExport, nomFichierSuivi } from "@/lib/suivi-export.ts";
 
 /**
- * Envoi des liens de diagnostic (§11.1).
+ * Envoi des liens de diagnostic (§11.1, §11.2, §11.3).
  *
- * Écran minimal de l'étape 6 : créer une campagne, envoyer les invitations,
- * relancer. L'import xlsx, l'export de suivi et le détail destinataire par
- * destinataire viennent à l'étape 8 (§11.2, §11.3).
+ * Deux façons d'ajouter des destinataires, et elles ne se concurrencent pas :
+ * la saisie directe pour trois familles qu'on a au téléphone, l'import xlsx
+ * pour une classe entière. Les deux passent par la même validation, et
+ * l'import montre son rapport avant d'écrire quoi que ce soit.
  */
 export const dynamic = "force-dynamic";
 
@@ -42,10 +48,11 @@ export default async function PageCampagnes() {
 
   const campagnes = await resumeCampagnes();
   const avecCle = Boolean(process.env.RESEND_API_KEY?.trim());
+  const toutLeSuivi = await suivi();
 
   return (
-    <div className="mx-auto flex w-full max-w-[860px] flex-1 flex-col px-[22px]">
-      <Entete />
+    <div className="mx-auto flex w-full max-w-[940px] flex-1 flex-col px-[22px]">
+      <EnteteAdmin actif="/admin/campagnes" />
 
       <main className="flex-1 py-6">
         <h1 className="mb-2 text-[clamp(1.7rem,4vw,2.4rem)] font-black">
@@ -85,10 +92,23 @@ export default async function PageCampagnes() {
             inviter. Publiez-en un d&apos;abord.
           </p>
         ) : (
-          <FormulaireCampagne diagnosticsOuverts={diagnosticsOuverts} />
+          <>
+            <FormulaireCampagne diagnosticsOuverts={diagnosticsOuverts} />
+            <div className="mt-6">
+              <ImportDestinataires />
+            </div>
+          </>
         )}
 
-        <h2 className="mt-12 mb-4 text-xl font-extrabold">Suivi</h2>
+        <div className="mt-12 mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="text-xl font-extrabold">Suivi</h2>
+          {toutLeSuivi.length > 0 && (
+            <ExportSuivi
+              lignes={toutLeSuivi.map(enExport)}
+              nomFichier={nomFichierSuivi("toutes-campagnes")}
+            />
+          )}
+        </div>
 
         {campagnes.length === 0 ? (
           <p className="text-sm text-texte">Aucune campagne pour l&apos;instant.</p>
@@ -100,7 +120,12 @@ export default async function PageCampagnes() {
                 className="rounded-carte flex flex-wrap items-center justify-between gap-4 border-2 border-ligne bg-white/80 p-5"
               >
                 <div>
-                  <p className="font-extrabold text-encre">{c.libelle}</p>
+                  <Link
+                    href={`/admin/campagnes/${c.id}`}
+                    className="font-extrabold text-primaire no-underline hover:underline"
+                  >
+                    {c.libelle}
+                  </Link>
                   <p className="text-sm text-texte">
                     {new Date(c.creeLe).toLocaleDateString("fr-FR")} ·{" "}
                     {c.envoyees} envoyé{c.envoyees > 1 ? "s" : ""} sur{" "}

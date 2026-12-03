@@ -51,7 +51,7 @@ npm run dev                          # http://localhost:3000
 | `npm run build` | `next build` : le seul contrôle de typage complet |
 | `npm test` | tests `node:test` sur `src/**/*.test.ts` |
 | `npm run lint` | ESLint |
-| `npm run verifier-base` | relit la base distante et vérifie neuf invariants de sécurité et de cohérence (§4.2, §10, §12) |
+| `npm run verifier-base` | relit la base distante et vérifie dix invariants de sécurité et de cohérence (§4.2, §10, §12) |
 | `npm run definir-role -- <email> <role> [--creer]` | attribue `famille`, `professeur` ou `admin` à un compte (§10, §11.4) |
 | `npm run importer-diagnostic -- contenu/x.json --simulation` | contrôle un sujet sans rien écrire |
 | `npm run importer-diagnostic -- contenu/x.json` | importe le sujet (idempotent, §4.3) |
@@ -75,12 +75,12 @@ relire à la main avant de les pousser, puis lancer le contrôle :
 npm run verifier-base
 ```
 
-Il relit la base telle qu'elle est et vérifie neuf invariants — tables
+Il relit la base telle qu'elle est et vérifie dix invariants — tables
 présentes, RLS active, aucun privilège public sur le contenu et le corrigé,
 `profils.role` non modifiable par son titulaire, privilèges par défaut
-inversés, référentiels conformes au TypeScript, et la fonction de recherche du
-personnel toujours fermée par défaut. C'est le seul filet dont dispose le SQL
-de ce dépôt.
+inversés, référentiels conformes au TypeScript, fonction de recherche du
+personnel toujours fermée par défaut, et rôle `admin` toujours adossé à la
+liste blanche. C'est le seul filet dont dispose le SQL de ce dépôt.
 
 ## Variables d'environnement
 
@@ -102,7 +102,7 @@ Le projet est découpé en neuf étapes (§16), livrées une par une.
 | 5 | Parcours libre : création de compte, espace famille | **livrée** |
 | 6 | Parcours lien : jetons, campagnes, emails | **livrée** |
 | 7 | Accès professeur : recherche et fiche élève | **livrée** |
-| 8 | Admin : import/export xlsx, envois, comptes professeurs | à faire |
+| 8 | Admin : import/export xlsx, envois, comptes professeurs | **livrée** |
 | 9 | Mise en ligne : Vercel, domaine, Resend, recette | à faire |
 
 ### Ce que l'étape 1 contient
@@ -250,6 +250,57 @@ n'est accordé qu'à une adresse déjà inscrite dans `administrateurs_autorises
 (§11) ; la liste blanche est en base, pas dans le script. L'écran
 d'administration des comptes professeurs vient à l'étape 8 (§11.4) ; il
 appellera du code serveur qui fait exactement ce que fait ce script.
+
+### Ce que l'étape 8 contient
+
+L'administration (§11), sous `/admin` : **campagnes**, **comptes**,
+**contenu**, plus la recherche d'élève du professeur.
+
+- **Import xlsx** (§11.2) : un classeur aux colonnes *email, nom, prénom
+  élève, nom élève, matière, niveau*, un modèle téléchargeable, et surtout
+  une **simulation d'abord** — lignes retenues, lignes rejetées avec leur
+  motif — puis une confirmation avant d'écrire et d'envoyer. Déposer un
+  fichier n'envoie rien.
+- **Suivi** (§11.1) : `/admin/campagnes/<id>` montre chaque destinataire, son
+  état (créée, envoyée, commencée, terminée, expirée) et **son lien**,
+  reconstruit à la volée puisque la base n'en garde que l'empreinte (§8.2) —
+  de quoi le redonner à un parent qui a perdu son email, sans casser celui
+  qu'il avait reçu.
+- **Export xlsx** (§11.3) : par campagne ou global, avec le lien, les dates,
+  le score et les cinq objectifs en clair.
+- **Comptes** (§11.4) : créer un professeur, lui donner un mot de passe
+  provisoire affiché **une seule fois**, le régénérer, désactiver et
+  réactiver un compte.
+- **Contenu** (§11.4) : l'état de publication de chaque sujet, et la
+  distinction qui compte — *publié* n'est pas *ouvert aux élèves* tant
+  qu'une question attend une relecture (§4.4).
+- **Suppression** (§13) : sur la fiche d'un élève, et pour l'administrateur
+  seul, l'effacement d'un diagnostic ou de l'élève et de tous les siens.
+
+Deux choix méritent une ligne.
+
+**SheetJS vient de son CDN, pas de npm** (§11.3) : le paquet npm `xlsx` est
+figé à une version vulnérable à la pollution de prototype, et le chemin
+d'attaque serait exactement le nôtre — un fichier déposé dans un écran
+d'administration. Le classeur est donc lu **dans le navigateur**, seules les
+lignes extraites arrivent au serveur en JSON, et celui-ci revalide tout. Le
+script est chargé avec son empreinte SHA-384 (`src/lib/sheetjs.ts`).
+
+**Les écrans d'administration n'ont plus de porte dérobée de développement.**
+Ils étaient ouverts hors production jusqu'à l'étape 7 ; ils envoient des
+emails à des familles, téléchargent un fichier d'adresses d'enfants et
+suppriment des passations. Le rôle `admin` est maintenant exigé partout,
+`/health` compris, et il est adossé à `administrateurs_autorises` **à chaque
+requête** : retirer une adresse de cette table révoque l'administration à
+l'instant. Le premier administrateur se crée en ligne de commande :
+
+```powershell
+npm run definir-role -- stages@parkours.fr admin --creer
+```
+
+Un compte du personnel se **désactive**, il ne se supprime pas :
+`journal_consultations` porte l'identifiant de qui a ouvert le dossier d'un
+enfant, et un journal qui ne nomme plus personne ne protège plus personne.
 
 ### Ce qu'il reste à faire avant une vraie mise en production
 

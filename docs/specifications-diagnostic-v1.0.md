@@ -424,6 +424,25 @@ version vulnérable à la pollution de prototype, exactement le chemin d'un
 import de fichier).
 
 ### §11.4 Comptes et contenu
+Précisions arrêtées à la livraison (étape 8) :
+
+- un compte du personnel se **désactive** (`profils.desactive_le`), il ne se
+  supprime pas : `journal_consultations` porte l'identifiant de qui a consulté
+  le dossier d'un enfant, et supprimer le compte rendrait ces lignes anonymes ;
+- le rôle `admin` ne s'accorde pas depuis un écran : il exige une adresse
+  inscrite dans `administrateurs_autorises`, et se donne par
+  `npm run definir-role`. `est_admin()` consulte la liste blanche **à chaque
+  requête**, de sorte que retirer une adresse révoque l'administration
+  immédiatement ;
+- les mots de passe provisoires sont affichés une seule fois, à l'écran, et
+  ne partent par aucun email — un mot de passe expédié par email reste lisible
+  dans une boîte aux lettres aussi longtemps que vit le compte ;
+- la relecture question par question reste pour l'instant le document HTML de
+  `npm run exporter-relecture` et la republication par
+  `npm run importer-diagnostic -- --publier` ; l'écran `/admin/contenu` montre
+  l'état de publication et permet de publier ou de retirer un sujet, mais pas
+  encore de valider une question une à une.
+
 Créer/désactiver un compte professeur, voir la liste des diagnostics et leur
 état de publication, relire les questions en `a_verifier` (§4.4), et supprimer
 une passation ou un élève sur demande d'une famille (§13).

@@ -30,9 +30,14 @@ export async function roleCourant(
 
   const { data } = await db
     .from("profils")
-    .select("role")
+    .select("role, desactive_le")
     .eq("user_id", user.id)
     .maybeSingle();
+
+  // Un compte désactivé n'a plus de rôle (§11.4) : il ne se supprime pas, pour
+  // que le journal des consultations garde un nom en face de chaque ligne,
+  // mais il n'ouvre plus rien.
+  if (data?.desactive_le) return null;
 
   const role = data?.role;
   return role === "famille" || role === "professeur" || role === "admin"
@@ -40,8 +45,40 @@ export async function roleCourant(
     : null;
 }
 
-export async function estAdmin() {
-  return (await roleCourant()) === "admin";
+/** `true` si le compte connecté est désactivé — pour le dire à la connexion. */
+export async function compteDesactive(client?: ClientSession) {
+  const db = client ?? (await createClient());
+  const {
+    data: { user },
+  } = await db.auth.getUser();
+  if (!user) return false;
+
+  const { data } = await db
+    .from("profils")
+    .select("desactive_le")
+    .eq("user_id", user.id)
+    .maybeSingle();
+  return Boolean(data?.desactive_le);
+}
+
+/**
+ * Administrateur, au sens du §11 : rôle `admin`, compte actif, **et** adresse
+ * inscrite dans `administrateurs_autorises`.
+ *
+ * La question est posée à la base, pas recalculée ici. `est_admin()` est la
+ * fonction dont dépendent déjà la RLS et la recherche du personnel : deux
+ * définitions du mot « administrateur », l'une en SQL et l'autre en
+ * TypeScript, finiraient tôt ou tard par diverger, et c'est la plus permissive
+ * qui ferait loi.
+ */
+export async function estAdmin(client?: ClientSession) {
+  const db = client ?? (await createClient());
+  const { data, error } = await db.rpc("est_admin");
+  if (error) {
+    console.error(`[accès] est_admin : ${error.message}`);
+    return false;
+  }
+  return data === true;
 }
 
 /**
@@ -56,25 +93,31 @@ export async function estAdmin() {
  * acceptable. Le premier compte se crée avec `npm run definir-role`.
  */
 export async function estPersonnel(client?: ClientSession) {
-  const role = await roleCourant(client);
-  return role === "professeur" || role === "admin";
+  const db = client ?? (await createClient());
+  const { data, error } = await db.rpc("est_personnel");
+  if (error) {
+    console.error(`[accès] est_personnel : ${error.message}`);
+    return false;
+  }
+  return data === true;
 }
 
 /**
  * Accès aux écrans d'administration, `/health` compris (§11).
  *
- * En local et en préproduction, ils sont ouverts : ce sont les outils de
- * contrôle de fin d'étape, et il n'y a pas encore de compte administrateur à
- * qui les réserver. En production, ils exigent un administrateur connecté —
- * et tant que ce rôle n'est attribué à personne, ils y sont simplement
- * introuvables. Mieux vaut une page absente qu'une page qui raconte l'état de
- * l'infrastructure, ou qui envoie des emails, à tout venant.
+ * Ces écrans étaient ouverts hors production jusqu'à l'étape 7, faute de
+ * compte administrateur à qui les réserver. Ils ne le sont plus : ils
+ * envoient des emails à des familles, téléchargent un fichier d'adresses
+ * d'enfants et suppriment des passations. Une porte dérobée de développement
+ * sur des actions pareilles finit par rester ouverte le jour de la mise en
+ * ligne.
  *
- * L'étape 8 remplacera ce garde-fou par le rôle `admin` de
- * `administrateurs_autorises` (§11.4).
+ * Le premier administrateur se crée en ligne de commande — son adresse doit
+ * déjà figurer dans `administrateurs_autorises` :
+ *
+ *     npm run definir-role -- stages@parkours.fr admin --creer
  */
 export async function accesAdministrationAutorise() {
-  if (process.env.VERCEL_ENV !== "production") return true;
   return estAdmin();
 }
 

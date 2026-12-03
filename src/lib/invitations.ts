@@ -3,6 +3,7 @@ import "server-only";
 import { createHash, createHmac, randomUUID } from "node:crypto";
 
 import { createAdminClient } from "@/lib/supabase/admin.ts";
+import type { EtatInvitation } from "@/lib/etats.ts";
 import { messageInvitation, messageRelance, envoyer } from "@/lib/emails.ts";
 import { matiere as trouverMatiere, niveau as trouverNiveau } from "@/lib/referentiel.ts";
 import { urlSite } from "@/lib/site.ts";
@@ -91,6 +92,111 @@ export async function creerCampagne(
  * reproductible que parce qu'il est dérivé (voir en tête de fichier) — on peut
  * donc réessayer plus tard sans rien perdre.
  */
+export type LigneRejetee = {
+  /** Numéro de ligne dans le fichier déposé, pour que l'admin la retrouve. */
+  ligne: number;
+  email: string;
+  motif: string;
+};
+
+export type Simulation = {
+  valides: (Destinataire & { ligne: number; dureeMin: number })[];
+  rejetees: LigneRejetee[];
+};
+
+/**
+ * Contrôle une liste de destinataires **sans rien écrire ni envoyer** (§11.2).
+ *
+ * C'est la fonction que l'import xlsx montre en simulation avant d'écrire, et
+ * c'est la même qu'`inviter()` applique au moment d'écrire : un import qui
+ * validerait autrement que l'envoi serait un mensonge poli, et on découvrirait
+ * les refus après coup, une fois les emails partis.
+ *
+ * Quatre motifs de rejet, ceux du §11.2 :
+ *  - adresse invalide ;
+ *  - niveau ou matière inconnus ;
+ *  - diagnostic non disponible — publié et sans question en relecture (§4.4) ;
+ *  - doublon, dans le fichier lui-même ou avec une invitation déjà envoyée et
+ *    toujours valable pour le même diagnostic.
+ */
+export async function validerDestinataires(
+  destinataires: readonly Destinataire[],
+): Promise<Simulation> {
+  const db = createAdminClient();
+
+  const { data: jouables } = await db
+    .from("diagnostics_jouables")
+    .select("matiere, niveau, duree_indicative_min");
+  const disponible = new Map(
+    (jouables ?? []).map((d) => [
+      `${d.matiere}/${d.niveau}`,
+      d.duree_indicative_min,
+    ]),
+  );
+
+  // Les invitations déjà en vie : même adresse, même diagnostic, pas expirée.
+  // Réinviter une famille qui a déjà son lien lui en donne un second et la
+  // laisse se demander lequel compte.
+  const { data: existantes } = await db
+    .from("invitations")
+    .select("email, matiere, niveau, expire_le");
+  const dejaInvitees = new Set(
+    (existantes ?? [])
+      .filter(
+        (i) =>
+          !i.expire_le || new Date(i.expire_le).getTime() > Date.now(),
+      )
+      .map((i) => `${i.email}|${i.matiere}/${i.niveau}`),
+  );
+
+  const valides: Simulation["valides"] = [];
+  const rejetees: LigneRejetee[] = [];
+  const vuesDansLeFichier = new Set<string>();
+
+  destinataires.forEach((d, index) => {
+    const ligne = index + 1;
+    const email = d.email.trim().toLowerCase();
+    const cle = `${d.matiere}/${d.niveau}`;
+    const identite = `${email}|${cle}`;
+
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) {
+      rejetees.push({ ligne, email: d.email, motif: "adresse invalide" });
+      return;
+    }
+    if (!trouverMatiere(d.matiere)) {
+      rejetees.push({ ligne, email, motif: `matière inconnue : « ${d.matiere} »` });
+      return;
+    }
+    if (!trouverNiveau(d.niveau)) {
+      rejetees.push({ ligne, email, motif: `niveau inconnu : « ${d.niveau} »` });
+      return;
+    }
+
+    const duree = disponible.get(cle);
+    if (duree === undefined) {
+      rejetees.push({ ligne, email, motif: `diagnostic ${cle} non disponible` });
+      return;
+    }
+    if (vuesDansLeFichier.has(identite)) {
+      rejetees.push({ ligne, email, motif: "doublon dans le fichier" });
+      return;
+    }
+    if (dejaInvitees.has(identite)) {
+      rejetees.push({
+        ligne,
+        email,
+        motif: "déjà invitée pour ce diagnostic, lien encore valable",
+      });
+      return;
+    }
+
+    vuesDansLeFichier.add(identite);
+    valides.push({ ...d, email, ligne, dureeMin: duree });
+  });
+
+  return { valides, rejetees };
+}
+
 export async function inviter(
   campagneId: string,
   destinataires: readonly Destinataire[],
@@ -98,32 +204,14 @@ export async function inviter(
   const db = createAdminClient();
   const resultats: ResultatDestinataire[] = [];
 
-  // Les diagnostics réellement jouables, pour ne pas inviter vers une page
-  // close (§4.4).
-  const { data: jouables } = await db
-    .from("diagnostics_jouables")
-    .select("matiere, niveau, duree_indicative_min");
-  const disponible = new Map(
-    (jouables ?? []).map((d) => [`${d.matiere}/${d.niveau}`, d.duree_indicative_min]),
-  );
+  const { valides, rejetees } = await validerDestinataires(destinataires);
+  for (const r of rejetees) {
+    resultats.push({ email: r.email, ok: false, motif: r.motif });
+  }
 
-  for (const d of destinataires) {
-    const email = d.email.trim().toLowerCase();
-    const cle = `${d.matiere}/${d.niveau}`;
-    const duree = disponible.get(cle);
-
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email)) {
-      resultats.push({ email, ok: false, motif: "adresse invalide" });
-      continue;
-    }
-    if (duree === undefined) {
-      resultats.push({
-        email,
-        ok: false,
-        motif: `diagnostic ${cle} non disponible`,
-      });
-      continue;
-    }
+  for (const d of valides) {
+    const email = d.email;
+    const duree = d.dureeMin;
 
     const invitationId = randomUUID();
     const jeton = jetonPour(invitationId);
@@ -289,6 +377,132 @@ export async function resumeCampagnes(): Promise<ResumeCampagne[]> {
       soumises: siennes.filter((i) => etatParInvitation.get(i.id) === "soumise")
         .length,
       relancees: siennes.filter((i) => (i.nb_relances ?? 0) > 0).length,
+    };
+  });
+}
+
+export type LigneSuivi = {
+  invitationId: string;
+  campagne: string;
+  email: string;
+  nomDestinataire: string | null;
+  elevePrenom: string | null;
+  eleveNom: string | null;
+  matiere: string;
+  niveau: string;
+  lien: string;
+  etat: EtatInvitation;
+  envoyeLe: string | null;
+  relanceLe: string | null;
+  commenceeLe: string | null;
+  soumiseLe: string | null;
+  score: number | null;
+  scoreMax: number | null;
+  passationId: string | null;
+  /** Les cinq objectifs en clair, pour préparer un rendez-vous (§11.3). */
+  objectifs: string[];
+};
+
+/**
+ * Le suivi destinataire par destinataire (§11.1, §11.3), pour une campagne ou
+ * pour toutes.
+ *
+ * Le **lien** y figure, reconstruit à la volée : il est dérivé de
+ * l'identifiant de l'invitation, et la base n'en garde que l'empreinte (§8.2).
+ * C'est ce qui permet de le remettre à une famille qui a perdu son email sans
+ * invalider celui qu'elle avait reçu.
+ */
+export async function suivi(campagneId?: string): Promise<LigneSuivi[]> {
+  const db = createAdminClient();
+
+  const { data: campagnes } = await db
+    .from("campagnes")
+    .select("id, libelle");
+  const libelleCampagne = new Map(
+    (campagnes ?? []).map((c) => [c.id, c.libelle]),
+  );
+
+  let requete = db
+    .from("invitations")
+    .select(
+      "id, campagne_id, email, nom_destinataire, eleve_prenom, eleve_nom, matiere, niveau, envoye_le, derniere_relance_le, expire_le",
+    )
+    .order("cree_le", { ascending: false });
+  if (campagneId) requete = requete.eq("campagne_id", campagneId);
+
+  const { data: invitations, error } = await requete;
+  if (error) {
+    console.error(`[suivi] invitations : ${error.message}`);
+    return [];
+  }
+
+  const ids = (invitations ?? []).map((i) => i.id);
+  if (ids.length === 0) return [];
+
+  const { data: passations } = await db
+    .from("passations")
+    .select(
+      "id, invitation_id, statut, commencee_le, soumise_le, score, score_max",
+    )
+    .in("invitation_id", ids);
+  const parInvitation = new Map(
+    (passations ?? []).map((p) => [p.invitation_id as string, p]),
+  );
+
+  const { data: objectifs } = await db
+    .from("objectifs")
+    .select("passation_id, rang, intitule")
+    .in(
+      "passation_id",
+      (passations ?? []).map((p) => p.id).length > 0
+        ? (passations ?? []).map((p) => p.id)
+        : ["00000000-0000-0000-0000-000000000000"],
+    )
+    .order("rang");
+  const parPassation = new Map<string, string[]>();
+  for (const o of objectifs ?? []) {
+    const liste = parPassation.get(o.passation_id) ?? [];
+    liste.push(o.intitule);
+    parPassation.set(o.passation_id, liste);
+  }
+
+  return (invitations ?? []).map((i) => {
+    const p = parInvitation.get(i.id);
+    const expiree =
+      !p && i.expire_le && new Date(i.expire_le).getTime() < Date.now();
+
+    const etat: EtatInvitation = p
+      ? p.statut === "soumise"
+        ? "soumise"
+        : "commencee"
+      : expiree
+        ? "expiree"
+        : i.envoye_le
+          ? "envoyee"
+          : "creee";
+
+    return {
+      invitationId: i.id,
+      campagne: libelleCampagne.get(i.campagne_id ?? "") ?? "—",
+      email: i.email,
+      nomDestinataire: i.nom_destinataire,
+      elevePrenom: i.eleve_prenom,
+      eleveNom: i.eleve_nom,
+      matiere: i.matiere,
+      niveau: i.niveau,
+      lien: lienDiagnostic(jetonPour(i.id)),
+      etat,
+      envoyeLe: i.envoye_le,
+      relanceLe: i.derniere_relance_le,
+      commenceeLe: p?.commencee_le ?? null,
+      soumiseLe: p?.soumise_le ?? null,
+      score: p?.score === null || p?.score === undefined ? null : Number(p.score),
+      scoreMax:
+        p?.score_max === null || p?.score_max === undefined
+          ? null
+          : Number(p.score_max),
+      passationId: p?.id ?? null,
+      objectifs: p ? (parPassation.get(p.id) ?? []) : [],
     };
   });
 }

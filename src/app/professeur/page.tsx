@@ -41,13 +41,13 @@ const dateCourte = (iso: string) =>
 export default async function PageProfesseur({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string }>;
+  searchParams: Promise<{ q?: string; supprime?: string }>;
 }) {
   // Pas de porte dérobée de développement : la fiche d'un élève contient les
   // réponses d'un enfant (§10, §13).
   if (!(await estPersonnel())) notFound();
 
-  const { q } = await searchParams;
+  const { q, supprime } = await searchParams;
   const terme = (q ?? "").trim();
   const chercheVraiment = terme.length >= LONGUEUR_MINIMALE_RECHERCHE;
   const resultats = await rechercherPassations(terme);
@@ -79,6 +79,14 @@ export default async function PageProfesseur({
       />
 
       <main className="flex-1 py-6">
+        {supprime && (
+          <p className="rounded-carte mb-6 border-2 border-ligne bg-fond-doux p-4 text-sm font-bold text-encre">
+            {supprime === "eleve"
+              ? "L'élève et tous ses diagnostics ont été supprimés définitivement (§13)."
+              : "Le diagnostic a été supprimé définitivement (§13)."}
+          </p>
+        )}
+
         <h1 className="mb-2 text-[clamp(1.7rem,4vw,2.4rem)] font-black">
           Retrouver un élève
         </h1>

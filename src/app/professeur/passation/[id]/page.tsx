@@ -6,7 +6,8 @@ import { seDeconnecter } from "@/app/connexion/actions";
 import { FicheEleve } from "@/components/fiche-eleve";
 import { Entete } from "@/components/marque";
 import { PiedDePage } from "@/components/pied-de-page";
-import { estPersonnel } from "@/lib/acces.ts";
+import { SuppressionDossier } from "@/components/suppression-dossier";
+import { estAdmin, estPersonnel } from "@/lib/acces.ts";
 import { chargerBilanComplet } from "@/lib/correction.ts";
 import { autresPassationsDeLEleve, consultations } from "@/lib/personnel.ts";
 
@@ -41,6 +42,7 @@ export default async function PageFicheEleve({
   const bilan = await chargerBilanComplet(id, undefined);
   if (!bilan) notFound();
 
+  const admin = await estAdmin();
   const [autres, trace] = await Promise.all([
     autresPassationsDeLEleve(
       id,
@@ -76,6 +78,17 @@ export default async function PageFicheEleve({
 
       <main className="flex-1 py-6">
         <FicheEleve bilan={bilan} autres={autres} consultations={trace} />
+
+        {admin && (
+          <div className="mt-10 mb-6">
+            <SuppressionDossier
+              passationId={bilan.passationId}
+              eleveId={bilan.eleveId}
+              elevePrenom={bilan.elevePrenom}
+              eleveNom={bilan.eleveNom}
+            />
+          </div>
+        )}
       </main>
 
       <PiedDePage />

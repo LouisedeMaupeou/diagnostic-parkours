@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 
-import { estPersonnel } from "@/lib/acces.ts";
+import { compteDesactive, estPersonnel } from "@/lib/acces.ts";
 import { createClient } from "@/lib/supabase/server.ts";
 
 export type EtatConnexion = { erreur: string } | null;
@@ -42,6 +42,18 @@ export async function seConnecter(
     // Même message pour un email inconnu et un mot de passe faux : préciser
     // lequel des deux est en cause dit à un inconnu si l'adresse est inscrite.
     return { erreur: "Adresse email ou mot de passe incorrect." };
+  }
+
+  // Supabase ne connaît pas nos désactivations : il accepte le mot de passe
+  // d'un compte fermé (§11.4). On referme donc la session aussitôt, et on le
+  // dit — un compte désactivé qui se heurterait à « mot de passe incorrect »
+  // enverrait son titulaire le réinitialiser en boucle.
+  if (await compteDesactive(db)) {
+    await db.auth.signOut();
+    return {
+      erreur:
+        "Ce compte a été désactivé. Écrivez à l'équipe Parkours pour le rouvrir.",
+    };
   }
 
   // Le personnel n'a rien à faire dans l'espace famille : il y verrait une

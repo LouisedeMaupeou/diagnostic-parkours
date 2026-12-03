@@ -144,11 +144,35 @@ fonction PL/pgSQL. (Les corps de fonction de ce dépôt sont délimités par
   journalisation posée page par page est une journalisation qu'on oublie à la
   quatrième. Seul le chemin du personnel est tracé — une famille qui relit le
   bilan de son enfant n'a pas à être suivie.
-- **Pas de porte dérobée de développement sur `/professeur`.** `/health` et
-  `/admin/campagnes` sont ouverts hors production, faute de compte admin ; la
-  fiche d'un élève, non — elle contient les réponses d'un enfant. Sans rôle,
-  404, en local comme ailleurs. Le compte se crée par
-  `npm run definir-role -- <email> professeur --creer`.
+- **Aucune porte dérobée de développement, nulle part.** Ni sur
+  `/professeur`, ni sur `/admin`, ni sur `/health` : ces écrans envoient des
+  emails à des familles, téléchargent un fichier d'adresses d'enfants et
+  suppriment des passations. Sans rôle, 404, en local comme ailleurs. Les
+  comptes se créent par `npm run definir-role` — le premier administrateur
+  n'a pas d'autre chemin, et c'est voulu.
+- **Le rôle `admin` est adossé à `administrateurs_autorises` à chaque
+  requête** (§11), pas seulement au moment où on l'accorde. `est_admin()`
+  joint la table ; retirer une adresse révoque l'administration à l'instant.
+  Et `est_personnel()` est écrite comme « professeur actif **ou**
+  `est_admin()` », jamais comme `role in ('professeur','admin')` : sans cela,
+  un admin retiré de la liste blanche garderait l'accès en lecture à tous les
+  dossiers d'enfants, ce qu'on voulait précisément lui retirer.
+- **Un compte du personnel se désactive, il ne se supprime pas** (§11.4).
+  `journal_consultations` porte l'identifiant de qui a ouvert le dossier d'un
+  enfant ; supprimer le compte laisserait ces lignes anonymes, et un journal
+  qui ne nomme plus personne ne protège plus personne.
+- **SheetJS vient du CDN, jamais de npm** (§11.3), et le classeur se lit dans
+  le navigateur. Le paquet npm `xlsx` est figé à une version vulnérable à la
+  pollution de prototype, et notre cas d'usage — un fichier déposé dans un
+  écran d'administration — est exactement le chemin d'attaque. Le script est
+  chargé avec son empreinte SHA-384 ; en changer la version impose de
+  recalculer l'empreinte (la commande est dans `src/lib/sheetjs.ts`). Le
+  serveur ne reçoit que des lignes JSON, et **il revalide tout** : ce que le
+  navigateur annonce n'engage personne.
+- **Un import montre avant d'écrire** (§11.2). Déposer un fichier ne doit
+  jamais envoyer un email. La même fonction, `validerDestinataires()`, sert à
+  la simulation et à l'envoi : deux validations différentes feraient découvrir
+  les refus après coup, une fois les emails partis.
 - **Le référentiel des matières et des niveaux est écrit deux fois** — dans
   `src/lib/referentiel.ts` et dans la migration `referentiels` — pour que
   l'accueil se dessine sans requête. Toute modification se fait des deux
