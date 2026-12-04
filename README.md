@@ -105,7 +105,7 @@ Le projet est découpé en neuf étapes (§16), livrées une par une.
 | 6 | Parcours lien : jetons, campagnes, emails | **livrée** |
 | 7 | Accès professeur : recherche et fiche élève | **livrée** |
 | 8 | Admin : import/export xlsx, envois, comptes professeurs | **livrée** |
-| 9 | Mise en ligne : Vercel, domaine, Resend, recette | **préparée** — reste les actions de compte |
+| 9 | Mise en ligne : Vercel, domaine, Resend, recette | **livrée** — en ligne le 04/12/2026 |
 
 ### Ce que l'étape 1 contient
 

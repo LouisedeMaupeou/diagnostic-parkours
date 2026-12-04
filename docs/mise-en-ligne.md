@@ -20,7 +20,8 @@ publier des enregistrements DNS.
 | Compte administrateur | `stages@parkours.fr`, rôle `admin` |
 | Resend — `admissible.parkours.fr` | **verified** |
 | Resend — `diagnostic.parkours.fr` | **verified** le 03/12/2026 — les trois enregistrements sont posés chez OVH et contrôlés, et un envoi réel depuis `diagnostic@diagnostic.parkours.fr` a été accepté |
-| DNS `diagnostic.parkours.fr` | les trois entrées Resend sont posées ; **le CNAME vers Vercel manque encore**, c'est lui qui empêche le site de répondre |
+| DNS `diagnostic.parkours.fr` | les quatre entrées sont posées (OVH, `ns11.ovh.net`) ; le CNAME pointe sur `e2f109d959f25b24.vercel-dns-017.com` |
+| **Le site est en ligne** | <https://diagnostic.parkours.fr> répond depuis le 04/12/2026, recette de bout en bout passée (§6) |
 
 Contrôle en une commande, avant tout le reste :
 
@@ -175,9 +176,32 @@ un service en ligne :
 
 ---
 
-## 6. Recette en production
+## 6. Recette en production — ✅ passée le 04/12/2026
 
-Dans l'ordre, sur le site en ligne :
+Résultat : l'accueil répond ; `/health`, `/professeur` et les trois écrans
+`/admin` renvoient **404** à un inconnu ; `robots.txt` et `sitemap.xml` sont
+conformes et le sitemap ne liste que le diagnostic réellement ouvert ; les six
+en-têtes de sécurité sont en place ; le français 6ème s'annonce fermé et le
+maths sert son formulaire. Une campagne a été envoyée, **l'email délivré**
+depuis `diagnostic@diagnostic.parkours.fr`, le lien a ouvert le diagnostic avec
+le prénom pré-rempli, la passation a été soumise, le bilan affiché, le PDF
+produit (60 Ko), la fiche professeur ouverte et **la consultation journalisée**,
+l'export xlsx téléchargé avec ses 20 colonnes, puis la passation supprimée
+depuis la fiche (§13). Les données de recette ont été effacées.
+
+Deux pièges rencontrés, notés pour la prochaine fois :
+
+- **l'intégration Vercel↔Supabase** avait posé ses propres variables et créé
+  une base vide ; la production lisait celle-là, et annonçait le diagnostic de
+  maths « en cours de relecture » alors qu'il était publié chez nous. Vercel
+  refusant de *créer* une variable qui existe déjà, il faut **modifier** les
+  valeurs existantes plutôt que tenter de les recréer ;
+- `NEXT_PUBLIC_SITE_URL` et `NEXT_PUBLIC_SUPABASE_URL` se ressemblent assez
+  pour qu'on mette l'une à la place de l'autre. Le symptôme est lisible de
+  l'extérieur : `robots.txt` et `sitemap.xml` annoncent alors la mauvaise
+  adresse, et **tous les liens envoyés par email pointeraient vers elle**.
+
+À refaire, dans l'ordre, sur le site en ligne :
 
 - [ ] `/` s'affiche, la grille des 16 diagnostics est là, deux sont ouverts ;
 - [ ] `/health` répond **404** à un visiteur anonyme, et s'ouvre pour
