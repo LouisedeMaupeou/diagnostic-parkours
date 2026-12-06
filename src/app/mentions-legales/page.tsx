@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ACompleter, PageLegale } from "@/components/page-legale";
+import { PageLegale } from "@/components/page-legale";
 
 export const metadata: Metadata = {
   title: "Mentions légales — Diagnostic Parkours",
@@ -17,14 +17,9 @@ export default function PageMentionsLegales() {
       </p>
       <ul>
         <li>Numéro de TVA intracommunautaire : FR 17 813 720 133</li>
-        <li>
-          Directeur de la publication : <ACompleter>nom du dirigeant</ACompleter>
-        </li>
+        <li>Directeur de la publication : Paul de Maupeou</li>
         <li>
           Contact : <a href="mailto:stages@parkours.fr">stages@parkours.fr</a>
-        </li>
-        <li>
-          Téléphone : <ACompleter>numéro</ACompleter>
         </li>
       </ul>
 

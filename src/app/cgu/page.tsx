@@ -109,16 +109,14 @@ export default function PageCGU() {
       <h2>9. Droit applicable</h2>
       <p>
         Les présentes conditions sont soumises au droit français. En cas de
-        litige, et à défaut de résolution amiable, vous pouvez saisir à votre
-        choix l&apos;une des juridictions territorialement compétentes au sens
-        du code de procédure civile, ou la juridiction du lieu où vous demeuriez
-        lors de la conclusion du contrat ou de la survenance du fait
-        dommageable.
+        litige, et à défaut de résolution amiable, le tribunal compétent est
+        celui de Paris.
       </p>
       <p>
-        Nous n&apos;imposons volontairement aucun tribunal : une clause
-        désignant par avance le ressort du siège de Parkours serait réputée
-        non écrite à l&apos;égard d&apos;un particulier.
+        Si vous êtes un particulier, la loi vous laisse en outre la faculté de
+        saisir la juridiction du lieu où vous demeuriez lors de la conclusion
+        du contrat ou de la survenance du fait dommageable : cette possibilité
+        vous reste ouverte quoi qu&apos;il soit écrit ici.
       </p>
     </PageLegale>
   );
