@@ -12,7 +12,8 @@
     "importer-diagnostic": "node --env-file=.env.local scripts/importer-diagnostic.mjs",
     "exporter-relecture": "node --env-file=.env.local scripts/exporter-relecture.mjs",
     "definir-role": "node --env-file=.env.local scripts/definir-role.mjs",
-    "verifier-prod": "node --env-file=.env.local --experimental-strip-types scripts/verifier-prod.mjs"
+    "verifier-prod": "node --env-file=.env.local --experimental-strip-types scripts/verifier-prod.mjs",
+    "page-relecture": "node --env-file=.env.local scripts/exporter-relecture-json.mjs && node scripts/construire-page-relecture.mjs"
   },
   "dependencies": {
     "@react-pdf/renderer": "^4.9.2",

@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relecture des diagnostics 6ème</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+/* Palette et typographie reprises du site Diagnostic Parkours, pour que la
+   relecture se fasse dans les couleurs du service qu'elle sert.
+   Mise en page : une colonne de lecture étroite, barre d'état collée en haut. */
+:root {
+  color-scheme: light;
+  --primaire: #2563eb;
+  --encre: #12263a;
+  --texte: #3d4b5c;
+  --fond: #f7f9fd;
+  --carte: #ffffff;
+  --ligne: #dde5f2;
+  --valide: #15713c;
+  --corriger: #c43d2f;
+  --attention: #b06a00;
+  --soleil: #ffc53d;
+  --display: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --corps: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --encre: #eaf1fb;
+    --texte: #b4c2d6;
+    --fond: #0d1420;
+    --carte: #141e2e;
+    --ligne: #27354a;
+    --primaire: #6ea0ff;
+    --valide: #4cc281;
+    --corriger: #ff8f82;
+    --attention: #f0b254;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --encre: #eaf1fb;
+  --texte: #b4c2d6;
+  --fond: #0d1420;
+  --carte: #141e2e;
+  --ligne: #27354a;
+  --primaire: #6ea0ff;
+  --valide: #4cc281;
+  --corriger: #ff8f82;
+  --attention: #f0b254;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--corps);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--display); color: var(--encre); text-wrap: balance; margin: 0; }
+p { margin: 0; }
+code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: .88em; }
+
+/* ---------------------------------------------------------- barre d'état */
+.barre {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--fond) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--ligne);
+}
+.barre-interieur {
+  max-width: 940px; margin: 0 auto; padding: 14px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;
+}
+.marque { font-weight: 900; font-size: 1.05rem; color: var(--encre); letter-spacing: -.01em; }
+.marque span { color: var(--primaire); }
+.onglets { display: flex; gap: 6px; }
+.onglet {
+  font: inherit; font-weight: 700; cursor: pointer;
+  border: 1.5px solid var(--ligne); background: transparent; color: var(--texte);
+  border-radius: 999px; padding: 6px 14px;
+}
+.onglet[aria-selected="true"] { background: var(--primaire); border-color: var(--primaire); color: #fff; }
+.onglet:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--primaire); outline-offset: 2px;
+}
+.avancement { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: .85rem; }
+.jauge { width: 130px; height: 8px; border-radius: 999px; background: var(--ligne); overflow: hidden; }
+.jauge > i { display: block; height: 100%; background: var(--valide); width: 0; transition: width .25s; }
+.compteur { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--encre); }
+
+/* -------------------------------------------------------------- contenu */
+main { max-width: 940px; margin: 0 auto; padding: 28px 20px 90px; }
+.intro { margin-bottom: 26px; }
+.intro h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); font-weight: 900; margin-bottom: 8px; }
+.intro p { max-width: 66ch; }
+.avertissement {
+  margin-top: 14px; padding: 12px 16px; border-radius: 12px;
+  border: 1.5px solid var(--soleil); background: color-mix(in srgb, var(--soleil) 14%, transparent);
+  color: var(--encre); font-weight: 700; font-size: .93rem;
+}
+.outils { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 20px 0 10px; }
+select, .bouton {
+  font: inherit; font-weight: 700; border-radius: 999px; padding: 8px 16px;
+  border: 1.5px solid var(--ligne); background: var(--carte); color: var(--encre); cursor: pointer;
+}
+.etat-stockage { font-size: .82rem; color: var(--texte); margin-left: auto; }
+
+.partie { margin-top: 34px; }
+.partie > h2 {
+  font-size: 1.15rem; font-weight: 900; padding-bottom: 8px;
+  border-bottom: 2px solid var(--ligne);
+}
+.partie > .consigne { font-size: .92rem; margin-top: 8px; font-style: italic; }
+.support {
+  margin-top: 12px; padding: 14px 18px; border-radius: 12px;
+  background: var(--carte); border: 1.5px solid var(--ligne);
+  white-space: pre-line; font-size: .95rem;
+}
+.support h3 { font-size: .95rem; margin-bottom: 6px; }
+
+.liste { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+.q {
+  background: var(--carte); border: 1.5px solid var(--ligne); border-radius: 14px;
+  padding: 16px 18px; scroll-margin-top: 90px;
+}
+.q[data-decision="ok"] { border-left: 5px solid var(--valide); }
+.q[data-decision="corriger"] { border-left: 5px solid var(--corriger); }
+.q-entete { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.numero { font-weight: 900; font-size: 1.05rem; color: var(--encre); }
+.puce {
+  font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .03em;
+  border-radius: 999px; padding: 3px 9px; background: var(--ligne); color: var(--texte);
+}
+.puce.defi { background: color-mix(in srgb, var(--soleil) 45%, transparent); color: var(--encre); }
+.puce.relire { background: color-mix(in srgb, var(--attention) 20%, transparent); color: var(--attention); }
+.points { margin-left: auto; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.enonce { margin-bottom: 12px; }
+.enonce p + p { margin-top: 6px; }
+
+.bloc { margin-top: 12px; }
+.bloc > h4 {
+  font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--texte); margin: 0 0 6px;
+}
+ul.options { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+ul.options li { padding: 4px 10px; border-radius: 8px; font-size: .95rem; }
+ul.options li.juste {
+  background: color-mix(in srgb, var(--valide) 14%, transparent);
+  font-weight: 700; color: var(--encre);
+}
+ul.options li.juste::after { content: " — réponse attendue"; font-weight: 700; font-size: .78rem; color: var(--valide); }
+table.champs { width: 100%; border-collapse: collapse; font-size: .93rem; }
+table.champs th {
+  text-align: left; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--texte); font-weight: 800; padding-bottom: 4px;
+}
+table.champs td { border-top: 1px solid var(--ligne); padding: 5px 10px 5px 0; vertical-align: top; }
+table.champs td.accept { color: var(--encre); font-weight: 700; }
+.rangement { font-weight: 700; color: var(--encre); }
+.explication, .erreur {
+  padding: 10px 14px; border-radius: 10px; font-size: .95rem;
+  background: color-mix(in srgb, var(--primaire) 7%, transparent);
+}
+.erreur { background: color-mix(in srgb, var(--corriger) 9%, transparent); }
+.competences { display: flex; flex-wrap: wrap; gap: 6px; }
+.competences span {
+  font-size: .78rem; border: 1px solid var(--ligne); border-radius: 999px;
+  padding: 2px 9px; color: var(--texte);
+}
+.manque { color: var(--corriger); font-weight: 700; }
+
+.decision { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--ligne); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.choix { font: inherit; font-weight: 800; cursor: pointer; border-radius: 999px; padding: 7px 16px; border: 1.5px solid var(--ligne); background: transparent; color: var(--texte); }
+.choix.ok[aria-pressed="true"] { background: var(--valide); border-color: var(--valide); color: #fff; }
+.choix.ko[aria-pressed="true"] { background: var(--corriger); border-color: var(--corriger); color: #fff; }
+.note { width: 100%; margin-top: 8px; font: inherit; font-size: .95rem; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--ligne); background: var(--fond); color: var(--encre); resize: vertical; min-height: 68px; }
+.note[hidden] { display: none; }
+
+dialog.recap {
+  border: 1.5px solid var(--ligne); border-radius: 16px; background: var(--carte); color: var(--texte);
+  max-width: min(760px, 92vw); padding: 0;
+}
+dialog.recap::backdrop { background: rgba(8, 16, 28, .55); }
+.recap-corps { padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+.recap-corps h2 { font-size: 1.15rem; }
+.recap-texte {
+  width: 100%; min-height: 320px; font-family: ui-monospace, Menlo, monospace; font-size: .82rem;
+  border: 1.5px solid var(--ligne); border-radius: 10px; padding: 12px; background: var(--fond); color: var(--encre);
+}
+.recap-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.bouton.plein { background: var(--primaire); border-color: var(--primaire); color: #fff; }
+
+@media (max-width: 560px) {
+  .avancement { margin-left: 0; width: 100%; }
+  .etat-stockage { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="barre">
+  <div class="barre-interieur">
+    <span class="marque">Relecture<span>.</span></span>
+    <div class="onglets" role="tablist" id="onglets"></div>
+    <div class="avancement">
+      <span class="compteur" id="compteur">—</span>
+      <span class="jauge"><i id="jauge"></i></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <h1 id="titre-diag">Relecture des diagnostics 6ème</h1>
+    <p id="sous-titre">Chaque question telle qu'elle est en base, avec son corrigé, son explication et son erreur révélatrice. Validez-la, ou notez ce qu'il faut changer.</p>
+    <p class="avertissement">Cette page contient tous les corrigés. Ne la transmettez à aucun élève.</p>
+  </section>
+
+  <div class="outils">
+    <label for="filtre" style="font-weight:700;color:var(--encre)">Afficher</label>
+    <select id="filtre">
+      <option value="toutes">toutes les questions</option>
+      <option value="restantes">celles qu'il reste à relire</option>
+      <option value="corriger">celles à corriger</option>
+      <option value="ok">celles validées</option>
+    </select>
+    <button class="bouton" id="ouvrir-recap" type="button">Voir le récapitulatif</button>
+    <span class="etat-stockage" id="etat-stockage">Chargement…</span>
+  </div>
+
+  <div id="contenu"></div>
+</main>
+
+<dialog class="recap" id="recap">
+  <div class="recap-corps">
+    <h2>Récapitulatif de la relecture</h2>
+    <p>À transmettre pour que les corrections soient appliquées au contenu.</p>
+    <textarea class="recap-texte" id="recap-texte" readonly></textarea>
+    <div class="recap-actions">
+      <button class="bouton plein" id="copier" type="button">Copier</button>
+      <button class="bouton" id="fermer-recap" type="button">Fermer</button>
+    </div>
+  </div>
+</dialog>
+
+<script type="application/json" id="donnees">/*DONNEES*/</script>
+<script>
+(function () {
+  "use strict";
+
+  var DIAGS = JSON.parse(document.getElementById("donnees").textContent);
+  var LIBELLE_MATIERE = { mathematiques: "Mathématiques", francais: "Français" };
+  var LIBELLE_TYPE = {
+    choix_unique: "choix unique",
+    choix_multiple: "choix multiple",
+    saisie_courte: "saisie",
+    ordre: "rangement",
+    texte_libre: "rédaction"
+  };
+
+  // --- index des questions, tous diagnostics confondus
+  var QUESTIONS = [];
+  DIAGS.forEach(function (d) {
+    d.parties.forEach(function (p) {
+      p.questions.forEach(function (q) {
+        QUESTIONS.push({ q: q, matiere: d.matiere, partie: p.titre });
+      });
+    });
+  });
+
+  var decisions = Object.create(null);
+  var matiereActive = DIAGS.length ? DIAGS[0].matiere : null;
+  var depot = null;          // namespace db, ou null
+  var cle = "relecture-diagnostic-parkours";
+
+  // ------------------------------------------------------------- outils
+  function el(tag, classe, texte) {
+    var n = document.createElement(tag);
+    if (classe) n.className = classe;
+    if (texte !== undefined && texte !== null && texte !== "") n.textContent = texte;
+    return n;
+  }
+  function paragraphes(parent, texte) {
+    String(texte || "").split(/\n{2,}/).forEach(function (bout) {
+      if (bout.trim() !== "") parent.appendChild(el("p", null, bout.trim()));
+    });
+  }
+  function bloc(parent, titre) {
+    var b = el("div", "bloc");
+    b.appendChild(el("h4", null, titre));
+    parent.appendChild(b);
+    return b;
+  }
+
+  // -------------------------------------------------------- persistance
+  function lireLocal() {
+    try {
+      var brut = window.localStorage.getItem(cle);
+      return brut ? JSON.parse(brut) : {};
+    } catch (e) { return {}; }
+  }
+  function ecrireLocal() {
+    try { window.localStorage.setItem(cle, JSON.stringify(decisions)); } catch (e) { /* tant pis */ }
+  }
+
+  function enregistrer(id, valeur) {
+    decisions[id] = valeur;
+    ecrireLocal();
+    if (!depot) return;
+    depot.doc("relecture/" + id).set(valeur).catch(function (erreur) {
+      signaler("Enregistré sur cet appareil seulement (" + (erreur && erreur.code ? erreur.code : "erreur") + ").");
+    });
+  }
+
+  function signaler(texte) {
+    document.getElementById("etat-stockage").textContent = texte;
+  }
+
+  // ------------------------------------------------------------- rendu
+  function carte(entree) {
+    var q = entree.q;
+    var art = el("article", "q");
+    art.id = "q-" + q.id;
+    art.setAttribute("data-id", q.id);
+    art.setAttribute("data-matiere", entree.matiere);
+
+    var tete = el("div", "q-entete");
+    tete.appendChild(el("span", "numero", q.numero));
+    tete.appendChild(el("span", "puce", LIBELLE_TYPE[q.type] || q.type));
+    if (q.estDefi) tete.appendChild(el("span", "puce defi", "défi"));
+    if (q.statut !== "publie") tete.appendChild(el("span", "puce relire", "en relecture"));
+    tete.appendChild(el("span", "points", q.points + " pt"));
+    art.appendChild(tete);
+
+    if (q.section) art.appendChild(el("p", "puce", q.section));
+
+    var en = el("div", "enonce");
+    paragraphes(en, q.enonce);
+    art.appendChild(en);
+
+    if (q.options && q.options.length) {
+      var b1 = bloc(art, "Réponses proposées");
+      var ul = el("ul", "options");
+      q.options.forEach(function (o) {
+        var li = el("li", o.correcte ? "juste" : null, o.lettre + ". " + o.libelle);
+        ul.appendChild(li);
+      });
+      b1.appendChild(ul);
+    }
+
+    if (q.ordreAttendu && q.ordreAttendu.length) {
+      var b2 = bloc(art, "Ordre attendu");
+      b2.appendChild(el("p", "rangement", q.ordreAttendu.join("  <  ")));
+    }
+
+    if (q.champs && q.champs.length) {
+      var b3 = bloc(art, "Réponses acceptées");
+      var t = el("table", "champs");
+      var thead = el("thead");
+      var trh = el("tr");
+      ["Zone", "Type", "Accepté"].forEach(function (c) { trh.appendChild(el("th", null, c)); });
+      thead.appendChild(trh);
+      t.appendChild(thead);
+      var tb = el("tbody");
+      q.champs.forEach(function (c) {
+        var tr = el("tr");
+        tr.appendChild(el("td", null, c.libelle || "—"));
+        tr.appendChild(el("td", null, c.typeSaisie + (c.unite ? " (" + c.unite + ")" : "")));
+        var td = el("td", "accept");
+        if (c.typeSaisie === "libre") {
+          td.className = "";
+          td.textContent = "non noté, lu par le professeur";
+        } else if (c.acceptees.length === 0) {
+          td.className = "manque";
+          td.textContent = "aucune réponse attendue";
+        } else {
+          td.textContent = c.acceptees.join("  ·  ");
+        }
+        tr.appendChild(td);
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb);
+      b3.appendChild(t);
+    }
+
+    var b4 = bloc(art, "Explication montrée à la famille");
+    if (q.explication) {
+      b4.appendChild(el("p", "explication", q.explication));
+    } else {
+      b4.appendChild(el("p", "manque", "aucune explication"));
+    }
+
+    if (q.erreurRevelatrice) {
+      var b5 = bloc(art, "Erreur révélatrice");
+      b5.appendChild(el("p", "erreur", q.erreurRevelatrice));
+    }
+
+    if (q.competences && q.competences.length) {
+      var b6 = bloc(art, "Compétences évaluées");
+      var cs = el("div", "competences");
+      q.competences.forEach(function (c) {
+        cs.appendChild(el("span", null, c.domaine + " · " + c.libelle));
+      });
+      b6.appendChild(cs);
+    } else if (!q.estDefi) {
+      var b7 = bloc(art, "Compétences évaluées");
+      b7.appendChild(el("p", "manque", "aucune compétence rattachée"));
+    }
+
+    // --- décision
+    var d = el("div", "decision");
+    var bOk = el("button", "choix ok", "Validée");
+    bOk.type = "button";
+    var bKo = el("button", "choix ko", "À corriger");
+    bKo.type = "button";
+    var note = el("textarea", "note");
+    note.placeholder = "Ce qu'il faut changer dans cette question…";
+    note.id = "note-" + q.id;
+    note.setAttribute("aria-label", "Correction à apporter à la question " + q.numero);
+
+    function peindre() {
+      var v = decisions[q.id];
+      var choix = v ? v.decision : null;
+      bOk.setAttribute("aria-pressed", String(choix === "ok"));
+      bKo.setAttribute("aria-pressed", String(choix === "corriger"));
+      art.setAttribute("data-decision", choix || "");
+      note.hidden = choix !== "corriger";
+      if (v && typeof v.note === "string" && note.value !== v.note) note.value = v.note;
+    }
+
+    function poser(choix) {
+      var v = decisions[q.id] || {};
+      enregistrer(q.id, {
+        decision: choix === (v.decision || null) ? null : choix,
+        note: note.value || "",
+        matiere: entree.matiere,
+        numero: q.numero,
+        modifie_le: new Date().toISOString()
+      });
+      peindre();
+      majAvancement();
+      appliquerFiltre();
+    }
+
+    bOk.addEventListener("click", function () { poser("ok"); });
+    bKo.addEventListener("click", function () { poser("corriger"); });
+
+    var minuteur = null;
+    note.addEventListener("input", function () {
+      window.clearTimeout(minuteur);
+      minuteur = window.setTimeout(function () {
+        var v = decisions[q.id] || {};
+        enregistrer(q.id, {
+          decision: v.decision || "corriger",
+          note: note.value,
+          matiere: entree.matiere,
+          numero: q.numero,
+          modifie_le: new Date().toISOString()
+        });
+      }, 600);
+    });
+
+    d.appendChild(bOk);
+    d.appendChild(bKo);
+    d.appendChild(note);
+    art.appendChild(d);
+    art._peindre = peindre;
+    peindre();
+    return art;
+  }
+
+  function dessiner() {
+    var contenu = document.getElementById("contenu");
+    contenu.textContent = "";
+    var diag = DIAGS.filter(function (d) { return d.matiere === matiereActive; })[0];
+    if (!diag) return;
+
+    document.getElementById("titre-diag").textContent =
+      "Relecture — " + (LIBELLE_MATIERE[diag.matiere] || diag.matiere) + ", entrée en 6ème";
+
+    diag.parties.forEach(function (p) {
+      var sec = el("section", "partie");
+      sec.appendChild(el("h2", null, p.ordre + ". " + p.titre));
+      if (p.consigne) sec.appendChild(el("p", "consigne", p.consigne));
+      if (p.texteSupport) {
+        var sup = el("div", "support");
+        if (p.titreSupport) sup.appendChild(el("h3", null, p.titreSupport));
+        sup.appendChild(el("p", null, p.texteSupport));
+        sec.appendChild(sup);
+      }
+      var liste = el("div", "liste");
+      p.questions.forEach(function (q) {
+        liste.appendChild(carte({ q: q, matiere: diag.matiere, partie: p.titre }));
+      });
+      sec.appendChild(liste);
+      contenu.appendChild(sec);
+    });
+    appliquerFiltre();
+  }
+
+  function appliquerFiltre() {
+    var mode = document.getElementById("filtre").value;
+    document.querySelectorAll(".q").forEach(function (art) {
+      var v = decisions[art.getAttribute("data-id")];
+      var choix = v ? v.decision : null;
+      var montrer =
+        mode === "toutes" ? true :
+        mode === "restantes" ? !choix :
+        mode === "corriger" ? choix === "corriger" :
+        choix === "ok";
+      art.style.display = montrer ? "" : "none";
+    });
+    document.querySelectorAll(".partie").forEach(function (sec) {
+      var visibles = Array.prototype.filter.call(sec.querySelectorAll(".q"), function (a) {
+        return a.style.display !== "none";
+      });
+      sec.style.display = visibles.length ? "" : "none";
+    });
+  }
+
+  function majAvancement() {
+    var total = QUESTIONS.length;
+    var faites = QUESTIONS.filter(function (e) {
+      var v = decisions[e.q.id];
+      return v && v.decision;
+    }).length;
+    document.getElementById("compteur").textContent = faites + " / " + total + " relues";
+    document.getElementById("jauge").style.width = total ? (faites / total * 100) + "%" : "0";
+    document.querySelectorAll(".onglet").forEach(function (b) {
+      var m = b.getAttribute("data-matiere");
+      var liste = QUESTIONS.filter(function (e) { return e.matiere === m; });
+      var n = liste.filter(function (e) { var v = decisions[e.q.id]; return v && v.decision; }).length;
+      b.textContent = (LIBELLE_MATIERE[m] || m) + " " + n + "/" + liste.length;
+    });
+  }
+
+  function repeindreTout() {
+    document.querySelectorAll(".q").forEach(function (a) { if (a._peindre) a._peindre(); });
+    majAvancement();
+    appliquerFiltre();
+  }
+
+  // ------------------------------------------------------- récapitulatif
+  function texteRecap() {
+    var lignes = [];
+    DIAGS.forEach(function (d) {
+      var liste = QUESTIONS.filter(function (e) { return e.matiere === d.matiere; });
+      var aCorriger = liste.filter(function (e) {
+        var v = decisions[e.q.id];
+        return v && v.decision === "corriger";
+      });
+      var validees = liste.filter(function (e) {
+        var v = decisions[e.q.id];
+        return v && v.decision === "ok";
+      }).length;
+      lignes.push("## " + (LIBELLE_MATIERE[d.matiere] || d.matiere) + " 6ème");
+      lignes.push(validees + " validées, " + aCorriger.length + " à corriger, " +
+        (liste.length - validees - aCorriger.length) + " non relues (sur " + liste.length + ")");
+      lignes.push("");
+      if (aCorriger.length === 0) {
+        lignes.push("Aucune correction demandée.");
+      } else {
+        aCorriger.forEach(function (e) {
+          var v = decisions[e.q.id];
+          lignes.push("- Question " + e.q.numero + " (" + e.partie + ") : " +
+            ((v.note || "").trim() || "à revoir, sans précision"));
+        });
+      }
+      lignes.push("");
+    });
+    return lignes.join("\n").trim();
+  }
+
+  // ------------------------------------------------------------ montage
+  var onglets = document.getElementById("onglets");
+  DIAGS.forEach(function (d) {
+    var b = el("button", "onglet", LIBELLE_MATIERE[d.matiere] || d.matiere);
+    b.type = "button";
+    b.setAttribute("role", "tab");
+    b.setAttribute("data-matiere", d.matiere);
+    b.setAttribute("aria-selected", String(d.matiere === matiereActive));
+    b.addEventListener("click", function () {
+      matiereActive = d.matiere;
+      document.querySelectorAll(".onglet").forEach(function (x) {
+        x.setAttribute("aria-selected", String(x.getAttribute("data-matiere") === matiereActive));
+      });
+      dessiner();
+      majAvancement();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    onglets.appendChild(b);
+  });
+
+  document.getElementById("filtre").addEventListener("change", appliquerFiltre);
+
+  var dlg = document.getElementById("recap");
+  document.getElementById("ouvrir-recap").addEventListener("click", function () {
+    document.getElementById("recap-texte").value = texteRecap();
+    if (typeof dlg.showModal === "function") dlg.showModal();
+  });
+  document.getElementById("fermer-recap").addEventListener("click", function () { dlg.close(); });
+  document.getElementById("copier").addEventListener("click", function () {
+    var champ = document.getElementById("recap-texte");
+    champ.select();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(champ.value).then(function () {
+        document.getElementById("copier").textContent = "Copié";
+      }, function () {
+        document.getElementById("copier").textContent = "Sélectionné, faites Ctrl+C";
+      });
+    } else {
+      document.getElementById("copier").textContent = "Sélectionné, faites Ctrl+C";
+    }
+  });
+
+  decisions = lireLocal();
+  dessiner();
+  majAvancement();
+  signaler("Enregistré sur cet appareil.");
+
+  // --- le dépôt partagé, s'il est disponible pour ce lecteur
+  if (window.claude && typeof window.claude.use === "function") {
+    var minuteurDepot = window.setTimeout(function () {
+      signaler("Enregistré sur cet appareil seulement — le dépôt partagé ne répond pas.");
+    }, 10000);
+
+    window.claude.use("db").then(function (d) {
+      if (!d) {
+        window.clearTimeout(minuteurDepot);
+        signaler("Enregistré sur cet appareil.");
+        return;
+      }
+      depot = d;
+      depot.collection("relecture").onSnapshot(function (snap) {
+        window.clearTimeout(minuteurDepot);
+        snap.docs.forEach(function (doc) {
+          var corps = doc.data();
+          if (corps) decisions[doc.id] = corps;
+        });
+        ecrireLocal();
+        repeindreTout();
+        signaler(snap.metadata.fromCache
+          ? "Synchronisation en cours…"
+          : "Enregistré et partagé — relecture reprenable depuis n'importe quel appareil.");
+      }, function (erreur) {
+        window.clearTimeout(minuteurDepot);
+        signaler("Enregistré sur cet appareil seulement (" + (erreur && erreur.code ? erreur.code : "erreur") + ").");
+      });
+    }, function () {
+      window.clearTimeout(minuteurDepot);
+      signaler("Enregistré sur cet appareil.");
+    });
+  }
+})();
+</script>
+</body>
+</html>
