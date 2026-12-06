@@ -71,10 +71,13 @@ export default function Accueil() {
       <header className="flex items-center justify-between gap-4 py-5">
         <Marque lien={false} />
         <nav className="flex items-center gap-2">
-          <LienAdmin />
-          <BoutonLien href="/connexion" variante="discret" taille="petite">
-            Se connecter
-          </BoutonLien>
+          <LienAdmin
+            sinon={
+              <BoutonLien href="/connexion" variante="discret" taille="petite">
+                Se connecter
+              </BoutonLien>
+            }
+          />
         </nav>
       </header>
 

@@ -38,7 +38,7 @@ function sessionPresente() {
   }
 }
 
-export function LienAdmin() {
+export function LienAdmin({ sinon = null }: { sinon?: React.ReactNode }) {
   // `useSyncExternalStore` plutôt qu'un effet : le serveur rend « absent », le
   // navigateur rend la vraie valeur, et il n'y a ni écart d'hydratation ni
   // écriture d'état depuis un effet.
@@ -48,7 +48,11 @@ export function LienAdmin() {
     () => false,
   );
 
-  if (!connecte) return null;
+  // `sinon` est ce qu'on montre à qui n'est pas connecté : sur l'accueil, le
+  // bouton « Se connecter », qu'il remplace plutôt que de s'ajouter à côté.
+  // Afficher les deux revenait à proposer de se connecter à quelqu'un qui
+  // l'est déjà.
+  if (!connecte) return <>{sinon}</>;
 
   return (
     <Link
