@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { LienAdmin } from "./lien-admin";
+
 /**
  * Le nom du service. Même traitement typographique qu'admissible — mot en
  * noir d'encre, point en bleu primaire — pour que les deux sites se lisent
@@ -21,12 +23,19 @@ export function Marque({ lien = true }: { lien?: boolean }) {
   );
 }
 
-/** En-tête commun aux pages intérieures. */
+/**
+ * En-tête commun aux pages intérieures.
+ *
+ * Sans contenu à droite — les pages légales, par exemple — il porte le
+ * raccourci vers l'administration, qui ne s'affiche qu'à quelqu'un de
+ * connecté (`LienAdmin`). Les écrans qui ont déjà leur propre navigation
+ * passent `droite` et gardent la main.
+ */
 export function Entete({ droite }: { droite?: React.ReactNode }) {
   return (
     <header className="flex items-center justify-between gap-4 py-5">
       <Marque />
-      {droite}
+      {droite ?? <LienAdmin />}
     </header>
   );
 }

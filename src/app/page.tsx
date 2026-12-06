@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BoutonLien } from "@/components/bouton";
+import { LienAdmin } from "@/components/lien-admin";
 import { Marque } from "@/components/marque";
 import { PiedDePage } from "@/components/pied-de-page";
 import { DIAGNOSTICS_PREVUS, MATIERES, NIVEAUX, estPrevu } from "@/lib/referentiel";
@@ -70,6 +71,7 @@ export default function Accueil() {
       <header className="flex items-center justify-between gap-4 py-5">
         <Marque lien={false} />
         <nav className="flex items-center gap-2">
+          <LienAdmin />
           <BoutonLien href="/connexion" variante="discret" taille="petite">
             Se connecter
           </BoutonLien>

@@ -183,6 +183,23 @@ table.champs td.accept { color: var(--encre); font-weight: 700; }
 .note { width: 100%; margin-top: 8px; font: inherit; font-size: .95rem; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--ligne); background: var(--fond); color: var(--encre); resize: vertical; min-height: 68px; }
 .note[hidden] { display: none; }
 
+/* --- sélection multiple ------------------------------------------------ */
+.coche { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.coche input { width: 18px; height: 18px; accent-color: var(--primaire); cursor: pointer; }
+.coche span { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--texte); }
+.q[data-decision=""] .coche span, .q:not([data-decision]) .coche span { color: var(--attention); }
+.barre-lot {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 18px; z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  background: var(--carte); border: 1.5px solid var(--primaire); border-radius: 999px;
+  padding: 10px 14px 10px 20px; box-shadow: 0 10px 30px rgba(8, 16, 28, .18);
+  max-width: min(640px, calc(100vw - 32px));
+}
+.barre-lot[hidden] { display: none; }
+.barre-lot p { font-weight: 800; color: var(--encre); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.bouton.petit { padding: 7px 14px; font-size: .85rem; }
+.bouton[disabled] { opacity: .55; cursor: progress; }
+
 dialog.recap {
   border: 1.5px solid var(--ligne); border-radius: 16px; background: var(--carte); color: var(--texte);
   max-width: min(760px, 92vw); padding: 0;
@@ -232,12 +249,30 @@ dialog.recap::backdrop { background: rgba(8, 16, 28, .55); }
       <option value="corriger">celles à corriger</option>
       <option value="ok">celles validées</option>
     </select>
+    <button class="bouton" id="valider-restantes" type="button">Valider toutes les questions à vérifier</button>
     <button class="bouton" id="ouvrir-recap" type="button">Voir le récapitulatif</button>
     <span class="etat-stockage" id="etat-stockage">Chargement…</span>
   </div>
 
   <div id="contenu"></div>
 </main>
+
+<div class="barre-lot" id="barre-lot" hidden>
+  <p id="lot-compte">0 question cochée</p>
+  <button class="bouton plein petit" id="lot-valider" type="button">Valider la sélection</button>
+  <button class="bouton petit" id="lot-vider" type="button">Tout décocher</button>
+</div>
+
+<dialog class="recap" id="confirmer">
+  <div class="recap-corps">
+    <h2>Valider en bloc</h2>
+    <p id="confirmer-texte"></p>
+    <div class="recap-actions">
+      <button class="bouton plein" id="confirmer-oui" type="button">Valider</button>
+      <button class="bouton" id="confirmer-non" type="button">Annuler</button>
+    </div>
+  </div>
+</dialog>
 
 <dialog class="recap" id="recap">
   <div class="recap-corps">
@@ -277,6 +312,8 @@ dialog.recap::backdrop { background: rgba(8, 16, 28, .55); }
   });
 
   var decisions = Object.create(null);
+  var selection = new Set();
+  var enAttente = [];
   var matiereActive = DIAGS.length ? DIAGS[0].matiere : null;
   var depot = null;          // namespace db, ou null
   var cle = "relecture-diagnostic-parkours";
@@ -333,6 +370,20 @@ dialog.recap::backdrop { background: rgba(8, 16, 28, .55); }
     art.setAttribute("data-matiere", entree.matiere);
 
     var tete = el("div", "q-entete");
+
+    var coche = el("label", "coche");
+    var caseACocher = document.createElement("input");
+    caseACocher.type = "checkbox";
+    caseACocher.setAttribute("aria-label", "Sélectionner la question " + q.numero);
+    caseACocher.checked = selection.has(q.id);
+    caseACocher.addEventListener("change", function () {
+      if (caseACocher.checked) selection.add(q.id); else selection.delete(q.id);
+      majSelection();
+    });
+    coche.appendChild(caseACocher);
+    art._case = caseACocher;
+    tete.appendChild(coche);
+
     tete.appendChild(el("span", "numero", q.numero));
     tete.appendChild(el("span", "puce", LIBELLE_TYPE[q.type] || q.type));
     if (q.estDefi) tete.appendChild(el("span", "puce defi", "défi"));
@@ -546,6 +597,90 @@ dialog.recap::backdrop { background: rgba(8, 16, 28, .55); }
     document.querySelectorAll(".q").forEach(function (a) { if (a._peindre) a._peindre(); });
     majAvancement();
     appliquerFiltre();
+    majSelection();
+  }
+
+  // ---------------------------------------------------- validation en lot
+  function majSelection() {
+    var n = selection.size;
+    var barre = document.getElementById("barre-lot");
+    barre.hidden = n === 0;
+    document.getElementById("lot-compte").textContent =
+      n + (n > 1 ? " questions cochées" : " question cochée");
+
+    var restantes = aVerifier().length;
+    var bouton = document.getElementById("valider-restantes");
+    bouton.textContent = restantes === 0
+      ? "Tout est relu dans cette matière"
+      : "Valider les " + restantes + (restantes > 1 ? " questions à vérifier" : " question à vérifier");
+    bouton.disabled = restantes === 0;
+  }
+
+  /** Les questions de la matière affichée qui n'ont encore aucune décision. */
+  function aVerifier() {
+    return QUESTIONS.filter(function (e) {
+      if (e.matiere !== matiereActive) return false;
+      var v = decisions[e.q.id];
+      return !(v && v.decision);
+    });
+  }
+
+  /**
+   * Valide une liste de questions d'un coup.
+   *
+   * Les écritures partent par paquets de cinq : une par une, quarante-quatre
+   * allers-retours se feraient attendre ; toutes ensemble, le dépôt refuserait
+   * pour trop d'écritures simultanées. Les décisions sont posées localement
+   * d'abord, pour que l'écran réponde tout de suite.
+   */
+  async function validerLot(entrees) {
+    if (entrees.length === 0) return;
+
+    var boutons = [
+      document.getElementById("lot-valider"),
+      document.getElementById("valider-restantes"),
+    ];
+    boutons.forEach(function (b) { b.disabled = true; });
+
+    var horodatage = new Date().toISOString();
+    entrees.forEach(function (e) {
+      decisions[e.q.id] = {
+        decision: "ok",
+        note: (decisions[e.q.id] && decisions[e.q.id].note) || "",
+        matiere: e.matiere,
+        numero: e.q.numero,
+        modifie_le: horodatage
+      };
+    });
+    ecrireLocal();
+    selection.clear();
+    repeindreTout();
+
+    if (!depot) {
+      signaler(entrees.length + " question(s) validée(s), sur cet appareil.");
+      boutons.forEach(function (b) { b.disabled = false; });
+      return;
+    }
+
+    var faites = 0;
+    var echecs = 0;
+    for (var i = 0; i < entrees.length; i += 5) {
+      var paquet = entrees.slice(i, i + 5);
+      // eslint-disable-next-line no-await-in-loop
+      await Promise.all(paquet.map(function (e) {
+        return depot.doc("relecture/" + e.q.id).set(decisions[e.q.id]).then(
+          function () { faites += 1; },
+          function () { echecs += 1; }
+        );
+      }));
+      signaler("Enregistrement… " + faites + " / " + entrees.length);
+    }
+
+    boutons.forEach(function (b) { b.disabled = false; });
+    majSelection();
+    signaler(echecs === 0
+      ? faites + " question(s) validée(s) et partagée(s)."
+      : faites + " enregistrée(s), " + echecs + " en échec — gardées sur cet appareil.");
   }
 
   // ------------------------------------------------------- récapitulatif
@@ -589,17 +724,62 @@ dialog.recap::backdrop { background: rgba(8, 16, 28, .55); }
     b.setAttribute("aria-selected", String(d.matiere === matiereActive));
     b.addEventListener("click", function () {
       matiereActive = d.matiere;
+      // La sélection ne traverse pas les matières : cocher dix questions de
+      // maths puis valider depuis l'onglet français serait une surprise.
+      selection.clear();
       document.querySelectorAll(".onglet").forEach(function (x) {
         x.setAttribute("aria-selected", String(x.getAttribute("data-matiere") === matiereActive));
       });
       dessiner();
       majAvancement();
+      majSelection();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
     onglets.appendChild(b);
   });
 
   document.getElementById("filtre").addEventListener("change", appliquerFiltre);
+
+  document.getElementById("lot-valider").addEventListener("click", function () {
+    var choisies = QUESTIONS.filter(function (e) { return selection.has(e.q.id); });
+    void validerLot(choisies);
+  });
+
+  document.getElementById("lot-vider").addEventListener("click", function () {
+    selection.clear();
+    document.querySelectorAll(".q").forEach(function (a) {
+      if (a._case) a._case.checked = false;
+    });
+    majSelection();
+  });
+
+  document.getElementById("valider-restantes").addEventListener("click", function () {
+    var restantes = aVerifier();
+    if (restantes.length === 0) return;
+    // Une validation en masse ne se rattrape pas d'un clic : on la fait
+    // confirmer, en disant exactement combien de questions sont concernées.
+    // Pas de `window.confirm` : le cadre d'un artefact le refuse, et le clic
+    // partirait sans que rien ne s'affiche.
+    document.getElementById("confirmer-texte").textContent =
+      "Valider " + restantes.length + " question" + (restantes.length > 1 ? "s" : "") +
+      " encore à vérifier en " + (LIBELLE_MATIERE[matiereActive] || matiereActive) +
+      " ? Elles passeront toutes en « validée ». Vous pourrez revenir sur chacune ensuite.";
+    enAttente = restantes;
+    var d = document.getElementById("confirmer");
+    if (typeof d.showModal === "function") d.showModal();
+  });
+
+  document.getElementById("confirmer-oui").addEventListener("click", function () {
+    document.getElementById("confirmer").close();
+    var liste = enAttente;
+    enAttente = [];
+    void validerLot(liste);
+  });
+
+  document.getElementById("confirmer-non").addEventListener("click", function () {
+    enAttente = [];
+    document.getElementById("confirmer").close();
+  });
 
   var dlg = document.getElementById("recap");
   document.getElementById("ouvrir-recap").addEventListener("click", function () {
@@ -624,6 +804,7 @@ dialog.recap::backdrop { background: rgba(8, 16, 28, .55); }
   decisions = lireLocal();
   dessiner();
   majAvancement();
+  majSelection();
   signaler("Enregistré sur cet appareil.");
 
   // --- le dépôt partagé, s'il est disponible pour ce lecteur
