@@ -7,21 +7,16 @@ export const metadata: Metadata = {
 
 export default function PageMentionsLegales() {
   return (
-    <PageLegale titre="Mentions légales" maj="2 décembre 2026">
+    <PageLegale titre="Mentions légales" maj="6 décembre 2026">
       <h2>Éditeur du site</h2>
       <p>
         Le site <strong>diagnostic.parkours.fr</strong> est édité par{" "}
-        <ACompleter>dénomination sociale de Parkours</ACompleter>,{" "}
-        <ACompleter>forme juridique</ACompleter> au capital de{" "}
-        <ACompleter>montant</ACompleter> euros, immatriculée au RCS de{" "}
-        <ACompleter>ville</ACompleter> sous le numéro{" "}
-        <ACompleter>SIREN</ACompleter>, dont le siège social est situé{" "}
-        <ACompleter>adresse complète</ACompleter>.
+        <strong>Parkours</strong>, société par actions simplifiée au capital de
+        6 285 euros, immatriculée au RCS de Paris sous le numéro 813 720 133,
+        dont le siège social est situé 14 place Étienne Pernet, 75015 Paris.
       </p>
       <ul>
-        <li>
-          Numéro de TVA intracommunautaire : <ACompleter>n° TVA</ACompleter>
-        </li>
+        <li>Numéro de TVA intracommunautaire : FR 17 813 720 133</li>
         <li>
           Directeur de la publication : <ACompleter>nom du dirigeant</ACompleter>
         </li>

@@ -36,9 +36,9 @@ export function PageLegale({
             <strong className="block text-encre">
               Trame non validée juridiquement
             </strong>
-            Les passages entre crochets doivent être complétés, et
-            l&apos;ensemble relu par un conseil avant mise en ligne. Ce texte
-            n&apos;est pas un avis juridique.
+            Ce texte n&apos;est pas un avis juridique : il doit être relu par un
+            conseil. Les passages affichés entre crochets, s&apos;il en reste,
+            attendent encore une information.
           </div>
         )}
 

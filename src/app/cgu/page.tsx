@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ACompleter, PageLegale } from "@/components/page-legale";
+import { PageLegale } from "@/components/page-legale";
 
 export const metadata: Metadata = {
   title: "Conditions générales d'utilisation — Diagnostic Parkours",
@@ -9,7 +9,7 @@ export default function PageCGU() {
   return (
     <PageLegale
       titre="Conditions générales d'utilisation"
-      maj="2 décembre 2026"
+      maj="6 décembre 2026"
     >
       <h2>1. Objet</h2>
       <p>
@@ -109,8 +109,16 @@ export default function PageCGU() {
       <h2>9. Droit applicable</h2>
       <p>
         Les présentes conditions sont soumises au droit français. En cas de
-        litige, et à défaut de résolution amiable, les tribunaux compétents
-        seront ceux de <ACompleter>ressort retenu</ACompleter>.
+        litige, et à défaut de résolution amiable, vous pouvez saisir à votre
+        choix l&apos;une des juridictions territorialement compétentes au sens
+        du code de procédure civile, ou la juridiction du lieu où vous demeuriez
+        lors de la conclusion du contrat ou de la survenance du fait
+        dommageable.
+      </p>
+      <p>
+        Nous n&apos;imposons volontairement aucun tribunal : une clause
+        désignant par avance le ressort du siège de Parkours serait réputée
+        non écrite à l&apos;égard d&apos;un particulier.
       </p>
     </PageLegale>
   );

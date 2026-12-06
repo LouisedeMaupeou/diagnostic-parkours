@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ACompleter, PageLegale } from "@/components/page-legale";
+import { PageLegale } from "@/components/page-legale";
 
 export const metadata: Metadata = {
   title: "Politique de confidentialité — Diagnostic Parkours",
@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function PageConfidentialite() {
   return (
-    <PageLegale titre="Politique de confidentialité" maj="2 décembre 2026">
+    <PageLegale titre="Politique de confidentialité" maj="6 décembre 2026">
       <p>
         Ce service traite les données d&apos;<strong>enfants mineurs</strong>.
         Nous n&apos;en collectons que ce dont le bilan a besoin, et rien de
@@ -17,10 +17,9 @@ export default function PageConfidentialite() {
 
       <h2>Qui est responsable</h2>
       <p>
-        Le responsable du traitement est{" "}
-        <ACompleter>dénomination sociale de Parkours</ACompleter>,{" "}
-        <ACompleter>adresse du siège</ACompleter>. Pour toute question ou pour
-        exercer vos droits :{" "}
+        Le responsable du traitement est <strong>Parkours</strong>, société par
+        actions simplifiée dont le siège est situé 14 place Étienne Pernet,
+        75015 Paris. Pour toute question ou pour exercer vos droits :{" "}
         <a href="mailto:stages@parkours.fr">stages@parkours.fr</a>.
       </p>
 
