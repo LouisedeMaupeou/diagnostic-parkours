@@ -240,3 +240,76 @@ export function messageReinitialisation(c: {
     html,
   };
 }
+
+/**
+ * Invitation d'un professeur à créer son compte (§10, §11.4).
+ *
+ * Le message dit **ce que le compte ouvre** : les réponses de tous les élèves,
+ * et le fait que chaque consultation est enregistrée. Un professeur à qui on
+ * annonce « les résultats de vos élèves » et qui découvre ensuite la base
+ * entière n'a pas été informé ; et le journal ne vaut que s'il est connu de
+ * celui qu'il consigne.
+ *
+ * Aucun mot de passe ne figure ici : c'est tout l'intérêt de l'invitation. Le
+ * destinataire choisit le sien, derrière le lien.
+ */
+export function messageInvitationProfesseur(c: {
+  destinataire: string;
+  prenom?: string | null;
+  url: string;
+  jours: number;
+  /** Un compte existe déjà avec cette adresse : il sera promu, pas recréé. */
+  compteExistant?: boolean;
+  relance?: boolean;
+}): Message {
+  const bonjour = c.prenom?.trim() ? `Bonjour ${c.prenom.trim()},` : "Bonjour,";
+
+  const ouverture = c.relance
+    ? "Voici à nouveau votre lien d'accès à Diagnostic Parkours : il n'avait pas encore servi."
+    : "L'équipe Parkours vous ouvre un accès enseignant à Diagnostic Parkours, pour consulter les diagnostics passés par vos élèves.";
+
+  const suite = c.compteExistant
+    ? "Un compte existe déjà avec cette adresse : connectez-vous avec votre mot de passe habituel, puis ouvrez ce lien pour activer l'accès enseignant."
+    : "Le lien ci-dessous vous permet de créer votre compte et de choisir votre mot de passe. Nous ne vous en envoyons aucun : vous seul le connaîtrez.";
+
+  const cadre =
+    "Cet accès porte sur des données d'enfants : il donne la lecture des diagnostics passés sur la plateforme, sans possibilité d'en modifier ni d'en supprimer. Chaque consultation d'un dossier est enregistrée avec votre nom et la date.";
+
+  const texte = [
+    bonjour,
+    "",
+    ouverture,
+    "",
+    suite,
+    "",
+    c.url,
+    "",
+    `Ce lien est valable ${c.jours} jours et ne sert qu'une fois.`,
+    "",
+    cadre,
+    "",
+    "L'équipe Parkours",
+  ].join("\n");
+
+  const html = gabarit(
+    c.relance ? "Votre accès enseignant, à nouveau" : "Votre accès enseignant",
+    `<p style="margin:0 0 14px">${bonjour}</p>
+     <p style="margin:0 0 14px">${ouverture}</p>
+     <p style="margin:0 0 14px">${suite}</p>
+     <p style="margin:0">Ce lien est valable <strong>${c.jours} jours</strong> et ne sert qu'une fois.</p>
+     <p style="margin:18px 0 0;font-size:14px;color:#64748b">${cadre}</p>`,
+    {
+      url: c.url,
+      libelle: c.compteExistant ? "Activer mon accès" : "Créer mon compte",
+    },
+  );
+
+  return {
+    destinataire: c.destinataire,
+    sujet: c.relance
+      ? "Rappel : votre accès enseignant — Diagnostic Parkours"
+      : "Votre accès enseignant — Diagnostic Parkours",
+    texte,
+    html,
+  };
+}

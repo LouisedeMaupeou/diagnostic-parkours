@@ -119,6 +119,23 @@ fonction PL/pgSQL. (Les corps de fonction de ce dépôt sont délimités par
   relancer une famille avec **le même** lien, et le premier email reçu
   deviendrait un lien mort. Changer `CLE_JETONS` invalide tous les liens
   envoyés.
+- **Les liens de diagnostic dérivent de l'identifiant nu, les invitations du
+  personnel d'un identifiant préfixé** (`personnel:<id>`), et la clé ne se lit
+  que dans `src/lib/jetons.ts`. Ne jamais préfixer les liens de diagnostic
+  après coup : tous ceux déjà envoyés aux familles mourraient. Tout nouvel
+  usage prend un domaine à lui, pour qu'un jeton émis pour une chose ne vaille
+  jamais pour une autre.
+- **Une invitation de professeur est bornée plus court qu'une invitation de
+  famille** (quatorze jours contre soixante), **une seule vivante par adresse**
+  (index unique partiel, pas seulement du code), et **révocable sans
+  suppression de la ligne**. Un compte professeur lit les réponses de tous les
+  enfants (§10) : ces trois bornes sont ce qui rend l'envoi en masse
+  acceptable, et l'écran rappelle l'étendue de l'accès **à l'endroit où l'on
+  confirme**.
+- **Un lien d'invitation ne promeut jamais un compte existant sans sa
+  session.** Si l'adresse porte déjà un compte, `/professeur/inscription`
+  exige la connexion avant d'ajouter le rôle : sans cela, un lien intercepté
+  élèverait le compte de quelqu'un d'autre.
 - **Les jetons de lien sont stockés hachés (§8.2).** Un dump de la base ne
   doit pas donner accès aux bilans. Même chose pour le jeton de navigateur
   d'une passation, déposé en cookie `httpOnly` : l'identifiant d'une passation

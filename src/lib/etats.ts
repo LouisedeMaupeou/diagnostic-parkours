@@ -22,3 +22,25 @@ export const LIBELLE_ETAT: Record<EtatInvitation, string> = {
   soumise: "terminée",
   expiree: "expirée",
 };
+
+/**
+ * Les états d'une invitation de professeur (§10, §11.4).
+ *
+ * Ici pour la même raison que ci-dessus : le suivi des invitations est un
+ * composant client, et `invitations-personnel.ts` ne franchit pas la frontière du
+ * client — il écrit avec la clé de service.
+ */
+export type EtatInvitationPersonnel =
+  | "creee"
+  | "envoyee"
+  | "acceptee"
+  | "expiree"
+  | "revoquee";
+
+export const LIBELLE_ETAT_PERSONNEL: Record<EtatInvitationPersonnel, string> = {
+  creee: "créée, pas envoyée",
+  envoyee: "envoyée",
+  acceptee: "compte créé",
+  expiree: "expirée",
+  revoquee: "révoquée",
+};

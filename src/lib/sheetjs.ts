@@ -91,3 +91,11 @@ export const COLONNES_IMPORT = [
   "matière",
   "niveau",
 ] as const;
+
+/** Les colonnes du modèle d'invitation des professeurs (§10, §11.4). */
+export const COLONNES_IMPORT_PERSONNEL = [
+  "email",
+  "prénom",
+  "nom",
+  "établissement",
+] as const;

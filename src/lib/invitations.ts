@@ -1,7 +1,8 @@
 import "server-only";
 
-import { createHash, createHmac, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 
+import { empreinte, jetonBienForme, jetonHmac } from "@/lib/jetons.ts";
 import { createAdminClient } from "@/lib/supabase/admin.ts";
 import type { EtatInvitation } from "@/lib/etats.ts";
 import { messageInvitation, messageRelance, envoyer } from "@/lib/emails.ts";
@@ -11,43 +12,16 @@ import { urlSite } from "@/lib/site.ts";
 /**
  * Invitations et campagnes (specs §8, §11.1).
  *
- * ## Comment le jeton d'un lien est fabriqué
- *
- * Le jeton n'est **pas** tiré au hasard puis stocké : il est **dérivé** de
- * l'identifiant de l'invitation par un HMAC, avec une clé qui ne vit que dans
- * l'environnement du serveur.
- *
- *     jeton = HMAC-SHA256(CLE_JETONS, invitation_id)
- *
- * La base ne conserve que l'empreinte du jeton, pour la recherche (§8.2) : un
- * dump de la base ne donne donc ni le jeton, ni le moyen de le recalculer.
- *
- * Ce détour résout un problème que le tirage au hasard ne sait pas résoudre :
- * **relancer une famille sans casser son premier lien**. Avec un jeton tiré
- * puis haché, on ne peut plus le reproduire ; il faudrait en générer un
- * nouveau, et le lien déjà reçu mourrait dans la boîte mail d'un parent qui
- * s'y fierait. Ici, la relance renvoie exactement le même lien.
+ * Le jeton d'un lien est **dérivé** de l'identifiant de l'invitation, et la
+ * base n'en garde que l'empreinte : le procédé et ses raisons sont exposés
+ * dans `src/lib/jetons.ts`, que partagent les invitations de familles et
+ * celles du personnel. Ce qui compte ici : **relancer une famille ne casse
+ * pas son premier lien**, puisque le même jeton se recalcule à volonté.
  */
 
-const CLE_DEV = "cle-de-developpement-a-ne-jamais-utiliser-en-production";
-
-function cleJetons(): string {
-  const cle = process.env.CLE_JETONS?.trim();
-  if (cle) return cle;
-  if (process.env.VERCEL_ENV === "production") {
-    throw new Error("CLE_JETONS absente : les liens de diagnostic seraient devinables.");
-  }
-  return CLE_DEV;
-}
-
 /** Le jeton public d'une invitation, reproductible à volonté. */
-export function jetonPour(invitationId: string): string {
-  return createHmac("sha256", cleJetons()).update(invitationId).digest("hex");
-}
-
-/** L'empreinte stockée en base, qui sert de clé de recherche. */
-const empreinte = (jeton: string) =>
-  createHash("sha256").update(jeton).digest("hex");
+export const jetonPour = (invitationId: string): string =>
+  jetonHmac(invitationId);
 
 export const lienDiagnostic = (jeton: string) => `${urlSite()}/d/${jeton}`;
 
@@ -535,7 +509,7 @@ export type EtatLien =
  * renseignerait celui qui en essaie.
  */
 export async function resoudreJeton(jeton: string): Promise<EtatLien> {
-  if (!/^[0-9a-f]{64}$/.test(jeton)) return { etat: "inconnu" };
+  if (!jetonBienForme(jeton)) return { etat: "inconnu" };
 
   const db = createAdminClient();
   const { data } = await db

@@ -353,6 +353,48 @@ compte du personnel créé avec un mot de passe provisoire (§11.4) n'avait
 jusqu'ici aucun moyen d'en sortir. Elle est accessible depuis l'espace famille
 et depuis la barre d'administration.
 
+### Invitation des professeurs
+
+`/admin/professeurs` : on dépose un classeur `.xlsx` aux colonnes **email**,
+**prénom**, **nom**, **établissement**, et chaque professeur reçoit un lien
+pour **créer son compte et choisir son mot de passe**. Aucun mot de passe ne
+circule donc par email, à la différence de la création à la main (§11.4), où
+un mot de passe provisoire s'affiche une fois et se transmet de vive voix —
+ce chemin reste en place pour un professeur seul.
+
+Le lien part sur `/professeur/inscription?jeton=…`. Le jeton est dérivé de
+l'identifiant de l'invitation (`src/lib/jetons.ts`), dans un **domaine
+distinct** de celui des liens de diagnostic : seule l'empreinte est stockée, et
+un jeton de diagnostic ne vaut jamais pour une inscription.
+
+Les bornes, et pourquoi elles sont là — un compte professeur lit **toutes** les
+passations (§10) :
+
+- **quatorze jours** de validité, contre soixante pour une famille ;
+- **une seule invitation vivante par adresse**, tenue par un index unique
+  partiel et pas seulement par le code : deux imports coup sur coup
+  donneraient deux liens, et le premier reçu mourrait sans prévenir ;
+- **révocation** à tout moment, sans supprimer la ligne : qui a été invité,
+  par qui et quand reste lisible ;
+- **cinquante** invitations par dépôt, contre cinq cents destinataires pour
+  les familles ;
+- la simulation d'abord, l'écriture ensuite, et l'écran rappelle à l'endroit
+  où l'on confirme ce que l'accès ouvre.
+
+Une invitation expirée se **prolonge sur la même ligne** : le jeton étant
+dérivé, le lien ne change pas et celui que le professeur a déjà reçu continue
+de marcher.
+
+Si un compte existe déjà avec l'adresse — un professeur qui est aussi parent —
+le lien ne crée rien : il **promeut** le compte existant, et la connexion est
+exigée avant la promotion. Un lien intercepté ne donne donc aucun accès à qui
+ne détient pas le mot de passe.
+
+Le tri des lignes est isolé dans `src/lib/tri-personnel.ts`, sans aucune
+dépendance : c'est lui qui décide qui reçoit un accès aux réponses de tous les
+enfants, et c'est la seule partie du mécanisme qu'un test couvre sans base
+(neuf tests).
+
 ### Ce qu'il reste à faire avant une vraie mise en production
 
 - faire relire les trois pages légales et compléter les mentions entre

@@ -29,7 +29,7 @@ const TABLES_ATTENDUES = [
   "champs", "elements_ordre", "competences", "questions_competences",
   "profils", "eleves", "administrateurs_autorises", "campagnes",
   "invitations", "passations", "reponses", "resultats_competences",
-  "objectifs", "journal_consultations",
+  "objectifs", "journal_consultations", "invitations_personnel",
 ];
 
 /** Le contenu et le corrigé : aucun rôle public ne doit y toucher (§4.2). */
@@ -37,7 +37,7 @@ const TABLES_FERMEES = [
   "matieres", "niveaux", "diagnostics", "competences", "parties", "questions",
   "options", "champs", "elements_ordre", "questions_competences",
   "administrateurs_autorises", "campagnes", "invitations", "reponses",
-  "journal_consultations",
+  "journal_consultations", "invitations_personnel",
 ];
 
 /** Les seules colonnes de `profils` qu'un utilisateur peut modifier (§12). */

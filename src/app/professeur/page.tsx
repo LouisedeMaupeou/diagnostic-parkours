@@ -41,13 +41,18 @@ const dateCourte = (iso: string) =>
 export default async function PageProfesseur({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; supprime?: string; motdepasse?: string }>;
+  searchParams: Promise<{
+    q?: string;
+    supprime?: string;
+    motdepasse?: string;
+    bienvenue?: string;
+  }>;
 }) {
   // Pas de porte dérobée de développement : la fiche d'un élève contient les
   // réponses d'un enfant (§10, §13).
   if (!(await estPersonnel())) notFound();
 
-  const { q, supprime, motdepasse } = await searchParams;
+  const { q, supprime, motdepasse, bienvenue } = await searchParams;
   const terme = (q ?? "").trim();
   const chercheVraiment = terme.length >= LONGUEUR_MINIMALE_RECHERCHE;
   const resultats = await rechercherPassations(terme);
@@ -79,6 +84,17 @@ export default async function PageProfesseur({
       />
 
       <main className="flex-1 py-6">
+        {bienvenue && (
+          <div className="rounded-carte mb-6 border-2 border-[color:var(--color-maitrise)] bg-[color:var(--color-maitrise)]/10 p-5 text-sm text-encre">
+            <p className="mb-1 font-extrabold">Votre accès est ouvert.</p>
+            <p>
+              Cherchez un élève par son prénom, son nom, son établissement ou
+              l&apos;adresse email de son parent. Les dossiers sont en lecture
+              seule et chaque consultation est enregistrée à votre nom.
+            </p>
+          </div>
+        )}
+
         {motdepasse === "change" && (
           <p className="rounded-carte mb-6 border-2 border-[color:var(--color-maitrise)] bg-[color:var(--color-maitrise)]/10 p-4 text-sm font-bold text-encre">
             Votre mot de passe est enregistré.

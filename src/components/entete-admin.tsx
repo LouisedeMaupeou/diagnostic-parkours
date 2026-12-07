@@ -6,14 +6,14 @@ import { Entete } from "@/components/marque";
 /**
  * L'en-tête des écrans d'administration (§11).
  *
- * Quatre destinations, et la recherche d'élève en fait partie : un
- * administrateur a tout ce qu'a un professeur, et il n'a pas à se souvenir
- * d'une adresse pour y accéder.
+ * La recherche d'élève en fait partie : un administrateur a tout ce qu'a un
+ * professeur, et il n'a pas à se souvenir d'une adresse pour y accéder.
  */
 
 const LIENS = [
   { href: "/admin/campagnes", libelle: "Campagnes" },
   { href: "/admin/comptes", libelle: "Comptes" },
+  { href: "/admin/professeurs", libelle: "Professeurs" },
   { href: "/admin/contenu", libelle: "Contenu" },
   { href: "/professeur", libelle: "Élèves" },
   { href: "/health", libelle: "Santé" },

@@ -20,8 +20,14 @@ export const metadata: Metadata = {
   title: "Se connecter — Diagnostic Parkours",
 };
 
-export default async function PageConnexion() {
+export default async function PageConnexion({
+  searchParams,
+}: {
+  searchParams: Promise<{ compte?: string }>;
+}) {
   if (await utilisateurCourant()) redirect("/mes-diagnostics");
+
+  const { compte } = await searchParams;
 
   return (
     <div className="mx-auto flex w-full max-w-[460px] flex-1 flex-col px-[22px]">
@@ -31,6 +37,13 @@ export default async function PageConnexion() {
         <h1 className="mb-6 text-[clamp(1.7rem,4vw,2.3rem)] font-black">
           Se connecter
         </h1>
+
+        {compte === "cree" && (
+          <p className="rounded-carte mb-6 border-2 border-[color:var(--color-maitrise)] bg-[color:var(--color-maitrise)]/10 p-4 text-sm font-bold text-encre">
+            Votre compte est créé. Connectez-vous avec le mot de passe que
+            vous venez de choisir.
+          </p>
+        )}
 
         <FormulaireConnexion />
 
