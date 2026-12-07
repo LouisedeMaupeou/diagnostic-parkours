@@ -23,30 +23,44 @@ export const metadata: Metadata = {
 export default async function PageMesDiagnostics({
   searchParams,
 }: {
-  searchParams: Promise<{ confirmation?: string }>;
+  searchParams: Promise<{ confirmation?: string; motdepasse?: string }>;
 }) {
   const utilisateur = await utilisateurCourant();
   if (!utilisateur) redirect("/connexion");
 
-  const { confirmation } = await searchParams;
+  const { confirmation, motdepasse } = await searchParams;
   const diagnostics = await mesDiagnostics();
 
   return (
     <div className="mx-auto flex w-full max-w-[820px] flex-1 flex-col px-[22px]">
       <Entete
         droite={
-          <form action={seDeconnecter}>
-            <button
-              type="submit"
-              className="cursor-pointer rounded-full border-2 border-ligne px-5 py-2.5 text-sm font-bold text-encre transition hover:bg-fond-doux"
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/nouveau-mot-de-passe"
+              className="text-sm font-bold text-primaire no-underline hover:underline"
             >
-              Se déconnecter
-            </button>
-          </form>
+              Mot de passe
+            </Link>
+            <form action={seDeconnecter}>
+              <button
+                type="submit"
+                className="cursor-pointer rounded-full border-2 border-ligne px-5 py-2.5 text-sm font-bold text-encre transition hover:bg-fond-doux"
+              >
+                Se déconnecter
+              </button>
+            </form>
+          </div>
         }
       />
 
       <main className="flex-1 py-6">
+        {motdepasse === "change" && (
+          <p className="rounded-carte mb-6 border-2 border-[color:var(--color-maitrise)] bg-[color:var(--color-maitrise)]/10 p-4 text-sm font-bold text-encre">
+            Votre mot de passe est enregistré.
+          </p>
+        )}
+
         {confirmation === "ok" && (
           <p className="rounded-carte mb-6 border-2 border-[color:var(--color-maitrise)] bg-[color:var(--color-maitrise)]/10 p-4 text-sm font-bold text-encre">
             Votre adresse est confirmée. Vous pourrez vous reconnecter quand

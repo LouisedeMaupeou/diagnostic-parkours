@@ -29,6 +29,8 @@ export default function robots(): MetadataRoute.Robots {
           "/admin", // administration
           "/mes-diagnostics", // espace famille
           "/connexion",
+          "/mot-de-passe-oublie",
+          "/nouveau-mot-de-passe",
           "/auth/",
           "/health",
         ],

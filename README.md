@@ -333,6 +333,26 @@ plutôt que glissée dans un déploiement.
 Ce qui reste exige les comptes : `gh auth login`, `vercel login`, et la
 publication des enregistrements DNS.
 
+### Mot de passe oublié
+
+`/mot-de-passe-oublie` envoie un lien, `/nouveau-mot-de-passe` le reçoit.
+Un seul parcours pour les trois rôles — famille, professeur, administrateur :
+ce sont les mêmes comptes.
+
+Le lien est produit par `generateLink` **sans que Supabase envoie quoi que ce
+soit**, puis acheminé par Resend : le service d'email intégré est plafonné à
+deux envois par heure (§9.4), et il porterait le nom de domaine de Supabase
+plutôt que le nôtre — un lien qu'on apprend aux familles à ne pas ouvrir.
+
+Le formulaire répond la **même chose** que l'adresse existe ou non. Sinon il
+dirait à n'importe qui quelles familles ont un compte, et donc quels enfants
+ont passé un diagnostic.
+
+La page du nouveau mot de passe sert aussi à qui est simplement connecté : un
+compte du personnel créé avec un mot de passe provisoire (§11.4) n'avait
+jusqu'ici aucun moyen d'en sortir. Elle est accessible depuis l'espace famille
+et depuis la barre d'administration.
+
 ### Ce qu'il reste à faire avant une vraie mise en production
 
 - faire relire les trois pages légales et compléter les mentions entre

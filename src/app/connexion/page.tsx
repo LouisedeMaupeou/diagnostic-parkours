@@ -34,6 +34,12 @@ export default async function PageConnexion() {
 
         <FormulaireConnexion />
 
+        <p className="mt-4 text-sm">
+          <Link href="/mot-de-passe-oublie" className="underline">
+            Mot de passe oublié&nbsp;?
+          </Link>
+        </p>
+
         <div className="mt-8 border-t border-ligne pt-6 text-sm text-texte">
           <p className="mb-2">
             <strong className="text-encre">Pas encore de compte&nbsp;?</strong>{" "}

@@ -17,6 +17,9 @@ const LIENS = [
   { href: "/admin/contenu", libelle: "Contenu" },
   { href: "/professeur", libelle: "Élèves" },
   { href: "/health", libelle: "Santé" },
+  // Un compte du personnel naît avec un mot de passe provisoire (§11.4) : il
+  // lui faut un chemin pour en sortir, visible là où il travaille.
+  { href: "/nouveau-mot-de-passe", libelle: "Mot de passe" },
 ] as const;
 
 export function EnteteAdmin({ actif }: { actif?: string }) {

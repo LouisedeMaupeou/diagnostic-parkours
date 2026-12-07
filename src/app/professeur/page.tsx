@@ -41,13 +41,13 @@ const dateCourte = (iso: string) =>
 export default async function PageProfesseur({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; supprime?: string }>;
+  searchParams: Promise<{ q?: string; supprime?: string; motdepasse?: string }>;
 }) {
   // Pas de porte dérobée de développement : la fiche d'un élève contient les
   // réponses d'un enfant (§10, §13).
   if (!(await estPersonnel())) notFound();
 
-  const { q, supprime } = await searchParams;
+  const { q, supprime, motdepasse } = await searchParams;
   const terme = (q ?? "").trim();
   const chercheVraiment = terme.length >= LONGUEUR_MINIMALE_RECHERCHE;
   const resultats = await rechercherPassations(terme);
@@ -79,6 +79,12 @@ export default async function PageProfesseur({
       />
 
       <main className="flex-1 py-6">
+        {motdepasse === "change" && (
+          <p className="rounded-carte mb-6 border-2 border-[color:var(--color-maitrise)] bg-[color:var(--color-maitrise)]/10 p-4 text-sm font-bold text-encre">
+            Votre mot de passe est enregistré.
+          </p>
+        )}
+
         {supprime && (
           <p className="rounded-carte mb-6 border-2 border-ligne bg-fond-doux p-4 text-sm font-bold text-encre">
             {supprime === "eleve"

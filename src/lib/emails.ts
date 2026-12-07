@@ -193,3 +193,50 @@ export function messageRelance(c: ContexteInvitation): Message {
     html,
   };
 }
+
+/**
+ * Lien de réinitialisation du mot de passe (§9.5, §12).
+ *
+ * Le même message pour une famille, un professeur ou un administrateur : tous
+ * trois sont des comptes au même sens, et distinguer leur formulation
+ * n'apprendrait rien d'utile à celui qui le reçoit — mais révélerait son rôle
+ * à qui lirait sa boîte.
+ *
+ * Il ne dit **pas** « votre compte » mais « un compte » : ce message peut
+ * arriver à quelqu'un qui n'a rien demandé, parce qu'un tiers a saisi son
+ * adresse. Il doit alors se lire comme une information, pas comme une alerte.
+ */
+export function messageReinitialisation(c: {
+  destinataire: string;
+  url: string;
+  heures: number;
+}): Message {
+  const texte = [
+    "Bonjour,",
+    "",
+    "Une réinitialisation du mot de passe a été demandée pour un compte Diagnostic Parkours associé à cette adresse. Pour en choisir un nouveau :",
+    "",
+    c.url,
+    "",
+    `Ce lien est valable ${c.heures} heures et ne sert qu'une fois.`,
+    "",
+    "Si vous n'avez rien demandé, il n'y a rien à faire : votre mot de passe actuel reste valable et personne n'a eu accès à votre compte.",
+    "",
+    "L'équipe Parkours",
+  ].join("\n");
+
+  const html = gabarit(
+    "Choisir un nouveau mot de passe",
+    `<p style="margin:0 0 14px">Bonjour,</p>
+     <p style="margin:0 0 14px">Une réinitialisation du mot de passe a été demandée pour un compte Diagnostic Parkours associé à cette adresse.</p>
+     <p style="margin:0">Ce lien est valable <strong>${c.heures} heures</strong> et ne sert qu'une fois. Si vous n'avez rien demandé, il n'y a rien à faire : votre mot de passe actuel reste valable, et personne n'a eu accès à votre compte.</p>`,
+    { url: c.url, libelle: "Choisir un nouveau mot de passe" },
+  );
+
+  return {
+    destinataire: c.destinataire,
+    sujet: "Réinitialiser votre mot de passe — Diagnostic Parkours",
+    texte,
+    html,
+  };
+}
