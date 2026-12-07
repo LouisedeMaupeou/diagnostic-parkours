@@ -17,6 +17,7 @@ charte graphique et les briques techniques sont reprises.
 | [`docs/specifications-diagnostic-v1.0.md`](docs/specifications-diagnostic-v1.0.md) | **source de vérité fonctionnelle**. Les références `§x.y` du code et des commits y renvoient |
 | [`CLAUDE.md`](CLAUDE.md) | repères de travail : emplacement, commandes, invariants à ne pas casser, conventions |
 | [`docs/mise-en-ligne.md`](docs/mise-en-ligne.md) | la marche à suivre pour déployer : variables, domaine, DNS Resend, recette |
+| [`docs/passation-du-projet.md`](docs/passation-du-projet.md) | pour qui reprend le projet : accès à demander, secrets à ne pas recréer, ce qui n'a pas de filet, dossiers ouverts |
 
 Les specs primeront toujours sur l'habitude ou sur un souvenir de
 conversation : pour une règle produit, aller les lire.

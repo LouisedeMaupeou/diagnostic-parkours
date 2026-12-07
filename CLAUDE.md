@@ -15,6 +15,7 @@ dépôts séparés, projets Vercel séparés, **projets Supabase séparés**.
 |---|---|
 | [`docs/specifications-diagnostic-v1.0.md`](docs/specifications-diagnostic-v1.0.md) | **source de vérité fonctionnelle**. Les références `§x.y` du code et des commits y renvoient |
 | [`README.md`](README.md) | stack, démarrage local, variables d'environnement, état d'avancement des neuf étapes |
+| [`docs/passation-du-projet.md`](docs/passation-du-projet.md) | à lire **en premier** si vous arrivez sur ce projet : accès, secrets qui ne se recréent pas, ce qui n'a pas de filet, dossiers ouverts |
 
 Les specs primeront toujours sur l'habitude ou sur un souvenir de
 conversation : pour une règle produit, aller les lire.
