@@ -377,6 +377,42 @@ async function main() {
     );
   }
 
+  // 11 — supprimer un compte ne doit pas buter sur une invitation acceptée
+  {
+    const { rows } = await client.query(
+      `select conname, pg_get_constraintdef(oid) as def
+         from pg_constraint
+        where conrelid = 'public.invitations_personnel'::regclass
+          and contype = 'c'
+          and pg_get_constraintdef(oid) ilike '%compte_id%'`,
+    );
+
+    const soucis = [];
+    if (rows.length === 0) {
+      soucis.push("aucune contrainte ne relie compte_id à acceptee_le");
+    } else {
+      for (const r of rows) {
+        // Une contrainte symétrique `(acceptee_le is null) = (compte_id is
+        // null)` fait échouer la suppression du compte : la clé étrangère met
+        // compte_id à null, et la ligne acceptée devient invalide (§13).
+        const plat = r.def.replace(/[\s()]/g, "").toUpperCase();
+        if (plat.includes("ACCEPTEE_LEISNULL=COMPTE_IDISNULL")) {
+          soucis.push(
+            `${r.conname} est symétrique : supprimer un compte de professeur échouera`,
+          );
+        }
+      }
+    }
+
+    noter(
+      soucis.length === 0,
+      "Suppression d'un compte invité",
+      soucis.length === 0
+        ? "Une invitation acceptée survit à la suppression de son compte."
+        : soucis.join(" ; "),
+    );
+  }
+
   await client.end();
 
   const echecs = resultats.filter((r) => !r.ok);
