@@ -13,7 +13,7 @@ Statut : **à valider**. Les points encore ouverts sont listés au §17.
 
 Faire passer à un élève, en ligne, un **diagnostic** — un test de
 positionnement d'une trentaine de minutes — en **mathématiques** et/ou en
-**français**, du CM2 à la Terminale, et en restituer à la famille comme au
+**français**, de la 6ème à la Terminale, et en restituer à la famille comme au
 professeur :
 
 - un score global et par partie ;
@@ -39,11 +39,15 @@ Hors périmètre v1 : la correction par un professeur des réponses rédigées
 
 ## §3. Niveaux et matières
 
-Niveaux, dans cet ordre : **CM2, 6ème, 5ème, 4ème, 3ème, 2nde, 1ère,
+Niveaux, dans cet ordre : **6ème, 5ème, 4ème, 3ème, 2nde, 1ère,
 Terminale**. Matières : **mathématiques**, **français**.
 
-Soit 16 diagnostics possibles. En v1, **deux** sont intégrés : mathématiques
-et français entrée en 6ème (sujets fournis le 02/12/2026). Les quatorze autres
+Le niveau « entrée en CM2 », prévu à l'origine, a été retiré le 08/12/2026 :
+la plateforme commence à l'entrée en 6ème (migration
+`retrait_niveau_cm2`).
+
+Soit 14 diagnostics possibles. En v1, **deux** sont intégrés : mathématiques
+et français entrée en 6ème (sujets fournis le 02/12/2026). Les douze autres
 s'affichent « bientôt disponible » et ne sont pas sélectionnables ; ils
 s'ajouteront par import (§4.3) sans redéploiement de code.
 
@@ -58,7 +62,7 @@ Tout en français, comme sur admissible.
 
 ```
 matieres(code, libelle)                       -- mathematiques, francais
-niveaux(code, libelle, ordre)                 -- cm2 … terminale
+niveaux(code, libelle, ordre)                 -- 6e … terminale
 
 diagnostics(id, matiere, niveau, version, titre, duree_indicative_min,
             consigne_generale, materiel, publie, cree_le)
@@ -558,7 +562,7 @@ puis **arrêt et accord explicite** avant la suivante.
    installée (§15). Le projet Supabase, lui, existe depuis le 02/12/2026 et le
    schéma y est appliqué ; il reste à renseigner ses deux clés API dans
    `.env.local` pour que l'application puisse le joindre.
-3. **Les 14 autres diagnostics** : format d'arrivée des sujets (docx comme
+3. **Les 12 autres diagnostics** : format d'arrivée des sujets (docx comme
    ceux du 6ème, ou saisie dans un modèle xlsx), et qui rédige.
 4. **Seuil de maîtrise à 75 %** (§7.1) : à confirmer sur les deux sujets du
    6ème, où la plupart des compétences ne portent qu'une ou deux questions.

@@ -17,7 +17,7 @@ const nunito = Nunito({
 export const metadata: Metadata = {
   title: "Diagnostic Parkours — où en est votre enfant en maths et en français ?",
   description:
-    "Un test de positionnement de 30 minutes, du CM2 à la Terminale, corrigé automatiquement : la maîtrise compétence par compétence et les cinq chapitres à revoir en priorité.",
+    "Un test de positionnement de 30 minutes, de la 6ème à la Terminale, corrigé automatiquement : la maîtrise compétence par compétence et les cinq chapitres à revoir en priorité.",
 };
 
 export default function RootLayout({

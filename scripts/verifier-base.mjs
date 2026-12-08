@@ -44,7 +44,7 @@ const TABLES_FERMEES = [
 const COLONNES_PROFIL_MODIFIABLES = ["parent_prenom", "parent_nom", "telephone"];
 
 const MATIERES = ["mathematiques", "francais"];
-const NIVEAUX = ["cm2", "6e", "5e", "4e", "3e", "2nde", "1ere", "terminale"];
+const NIVEAUX = ["6e", "5e", "4e", "3e", "2nde", "1ere", "terminale"];
 
 function urlBase() {
   const argument = process.argv[2];

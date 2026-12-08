@@ -1,6 +1,6 @@
 # Diagnostic Parkours
 
-Tests de positionnement en mathématiques et en français, du CM2 à la
+Tests de positionnement en mathématiques et en français, de la 6ème à la
 Terminale. Un élève passe un **diagnostic** d'une trentaine de minutes ; la
 famille et le professeur reçoivent la maîtrise compétence par compétence, les
 cinq chapitres à revoir en priorité, et la correction expliquée de chaque
@@ -404,4 +404,4 @@ enfants, et c'est la seule partie du mécanisme qu'un test couvre sans base
   DNS (§14, §17.1) ;
 - créer le projet Vercel, poser le CNAME `diagnostic` et les variables
   d'environnement (§15) ;
-- intégrer les quatorze diagnostics manquants (§17.3).
+- intégrer les douze diagnostics manquants (§17.3).

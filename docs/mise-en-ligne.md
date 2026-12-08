@@ -203,7 +203,7 @@ Deux pièges rencontrés, notés pour la prochaine fois :
 
 À refaire, dans l'ordre, sur le site en ligne :
 
-- [ ] `/` s'affiche, la grille des 16 diagnostics est là, deux sont ouverts ;
+- [ ] `/` s'affiche, la grille des 14 diagnostics est là, deux sont ouverts ;
 - [ ] `/health` répond **404** à un visiteur anonyme, et s'ouvre pour
       `stages@parkours.fr` — tous les voyants au vert ;
 - [ ] `/robots.txt` interdit `/d/`, `/passation/`, `/professeur`, `/admin`,
@@ -241,7 +241,7 @@ Deux pièges rencontrés, notés pour la prochaine fois :
 - **Arbitrer « De magnifiques fleurs rouges » / « Des magnifiques fleurs
   rouges »** : le corrigé d'origine donne la seconde, la première est plus
   correcte. Les deux sont acceptées aujourd'hui.
-- **Intégrer les quatorze diagnostics manquants** (§17.3).
+- **Intégrer les douze diagnostics manquants** (§17.3).
 
 ---
 

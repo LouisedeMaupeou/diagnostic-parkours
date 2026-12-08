@@ -20,7 +20,6 @@ export const MATIERES = [
 export type CodeMatiere = (typeof MATIERES)[number]["code"];
 
 export const NIVEAUX = [
-  { code: "cm2", libelle: "CM2", libelleLong: "Entrée en CM2", ordre: 1 },
   { code: "6e", libelle: "6ème", libelleLong: "Entrée en 6ème", ordre: 2 },
   { code: "5e", libelle: "5ème", libelleLong: "Entrée en 5ème", ordre: 3 },
   { code: "4e", libelle: "4ème", libelleLong: "Entrée en 4ème", ordre: 4 },
@@ -46,7 +45,7 @@ export function niveau(code: string) {
 }
 
 /**
- * Les diagnostics intégrés en v1 (§3). Les quatorze autres combinaisons
+ * Les diagnostics intégrés en v1 (§3). Les douze autres combinaisons
  * s'affichent « bientôt disponible ».
  *
  * Cette liste n'est pas la vérité — la vérité est la table `diagnostics` et

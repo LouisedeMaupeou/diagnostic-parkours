@@ -1,6 +1,6 @@
 # Diagnostic Parkours — repères pour Claude Code
 
-Tests de positionnement en mathématiques et en français, du CM2 à la
+Tests de positionnement en mathématiques et en français, de la 6ème à la
 Terminale, pour la prépa Parkours. Destination :
 <https://diagnostic.parkours.fr> (Vercel + Supabase).
 

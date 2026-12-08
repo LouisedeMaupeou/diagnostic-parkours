@@ -52,7 +52,6 @@ function codeMatiere(valeur: string): string {
 function codeNiveau(valeur: string): string {
   const v = plier(valeur).replace(/[\s.]/g, "");
   const table: Record<string, string> = {
-    cm2: "cm2",
     "6e": "6e", "6eme": "6e", "6": "6e",
     "5e": "5e", "5eme": "5e", "5": "5e",
     "4e": "4e", "4eme": "4e", "4": "4e",

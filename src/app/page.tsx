@@ -9,7 +9,7 @@ const ETAPES = [
   {
     titre: "Choisissez la matière et le niveau",
     detail:
-      "Mathématiques, français, ou les deux — du CM2 à la Terminale. Le diagnostic porte sur les notions attendues à l'entrée dans la classe.",
+      "Mathématiques, français, ou les deux — de la 6ème à la Terminale. Le diagnostic porte sur les notions attendues à l'entrée dans la classe.",
   },
   {
     titre: "Votre enfant répond, seul, 30 minutes",
@@ -23,7 +23,7 @@ const ETAPES = [
   },
 ] as const;
 
-/** Une case de la grille des 16 diagnostics (§3). */
+/** Une case de la grille des 14 diagnostics (§3). */
 function CaseDiagnostic({
   codeMatiere,
   codeNiveau,
@@ -91,8 +91,8 @@ export default function Accueil() {
             Où en est votre enfant, vraiment&nbsp;?
           </h1>
           <p className="mb-8 max-w-[62ch] text-lg">
-            Un diagnostic de trente minutes en mathématiques ou en français, du
-            CM2 à la Terminale. À la fin, pas une note de plus : la liste des
+            Un diagnostic de trente minutes en mathématiques ou en français, de
+            la 6ème à la Terminale. À la fin, pas une note de plus : la liste des
             notions acquises, de celles qui vacillent, et des cinq chapitres à
             reprendre en premier.
           </p>

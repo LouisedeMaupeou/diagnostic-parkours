@@ -237,5 +237,5 @@ Trois dossiers restent ouverts, par ordre d'importance :
 3. **La relecture juridique** des trois pages légales n'est pas faite ; elles
    portent un bandeau qui le dit, et il reste tant que ce n'est pas fait.
 
-Enfin, les quatorze autres diagnostics (§17.3) restent à intégrer : c'est le
+Enfin, les douze autres diagnostics (§17.3) restent à intégrer : c'est le
 gros du travail de contenu à venir.
