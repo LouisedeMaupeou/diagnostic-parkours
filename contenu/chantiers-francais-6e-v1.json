@@ -1,6 +1,9 @@
 {
-  "diagnostic": "francais-6e-v1",
-  "source": "pages fournies le 10/12/2026 (livret Parkours 6ème – entrée en 5ème)",
+  "matiere": "francais",
+  "niveau": "6e",
+  "version": 1,
+  "livret": "Livret Parkours 6ème – entrée en 5ème",
+  "source": "pages fournies le 10/12/2026",
   "chantiers": [
     {
       "code": "fr-lecture",

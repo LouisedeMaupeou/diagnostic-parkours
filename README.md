@@ -58,6 +58,8 @@ npm run dev                          # http://localhost:3000
 | `npm run verifier-prod` | contrôle que `.env.local` suffirait à un déploiement de production (§15) |
 | `npm run importer-diagnostic -- contenu/x.json --simulation` | contrôle un sujet sans rien écrire |
 | `npm run importer-diagnostic -- contenu/x.json` | importe le sujet (idempotent, §4.3) |
+| `npm run importer-chantiers -- contenu/chantiers-x.json --simulation` | contrôle les chantiers et les pages du livret d'un sujet, sans rien écrire |
+| `npm run importer-chantiers -- contenu/chantiers-x.json` | rattache les compétences aux chantiers (idempotent, §7.3) ; ne touche ni aux questions ni aux réponses |
 | `npm run exporter-relecture` | régénère les documents de relecture dans `relecture/` |
 
 ### Base de données

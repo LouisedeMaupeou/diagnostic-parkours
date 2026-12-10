@@ -3,7 +3,12 @@ import "server-only";
 import { createHash, randomBytes } from "node:crypto";
 
 import { createAdminClient } from "@/lib/supabase/admin.ts";
-import { calculerCompetences, choisirObjectifs } from "@/lib/bilan.ts";
+import { schemaPasEncoreMigre } from "@/lib/supabase/schema.ts";
+import {
+  calculerChantiers,
+  calculerCompetences,
+  choisirObjectifs,
+} from "@/lib/bilan.ts";
 import {
   noterQuestion,
   totaliser,
@@ -480,6 +485,50 @@ export async function enregistrerReponse(
 // ---------------------------------------------------------------------------
 
 /**
+ * Les chantiers d'un diagnostic et le rattachement de ses compétences (§7.3).
+ *
+ * Une base où la migration `chantiers` n'est pas encore appliquée répond
+ * « table ou colonne inconnue » : on rend alors un diagnostic sans chantiers,
+ * qui garde les cinq objectifs. Sans cela, un déploiement du code arrivé avant
+ * la migration ferait échouer la soumission de chaque élève — et c'est un
+ * enfant, devant son écran, qui le découvrirait. Toute autre erreur remonte.
+ */
+async function chantiersDuDiagnostic(
+  db: ReturnType<typeof createAdminClient>,
+  diagnosticId: string,
+): Promise<{
+  chantiers: { id: string; ordre: number; prioritaire: boolean }[];
+  chantierParCompetence: Map<string, string>;
+}> {
+  const vide = { chantiers: [], chantierParCompetence: new Map<string, string>() };
+
+  const { data: chantiers, error } = await db
+    .from("chantiers")
+    .select("id, ordre, prioritaire")
+    .eq("diagnostic_id", diagnosticId);
+  if (error) {
+    if (schemaPasEncoreMigre(error)) return vide;
+    throw new Error(`chantiers : ${error.message}`);
+  }
+  if (!chantiers || chantiers.length === 0) return vide;
+
+  const { data: rattachements, error: erreurRattachements } = await db
+    .from("competences")
+    .select("id, chantier_id")
+    .eq("diagnostic_id", diagnosticId)
+    .not("chantier_id", "is", null);
+  if (erreurRattachements)
+    throw new Error(`rattachement aux chantiers : ${erreurRattachements.message}`);
+
+  return {
+    chantiers,
+    chantierParCompetence: new Map(
+      (rattachements ?? []).map((c) => [c.id, c.chantier_id as string]),
+    ),
+  };
+}
+
+/**
  * Note la passation et fige le bilan (§6.4).
  *
  * supabase-js ne sait pas ouvrir une transaction : l'écriture est donc
@@ -596,6 +645,19 @@ export async function soumettre(passationId: string): Promise<void> {
     .eq("diagnostic_id", passation.diagnostic_id)
     .order("ordre");
 
+  // Un diagnostic qui a des chantiers est restitué par chantiers (§7.3) ; les
+  // autres gardent les cinq objectifs (§7.3 bis). Jamais les deux : une
+  // famille ne doit pas lire deux listes de priorités qui se contredisent.
+  const { chantiers, chantierParCompetence } = await chantiersDuDiagnostic(
+    db,
+    passation.diagnostic_id,
+  );
+  const parChantiers = chantiers.length > 0 && chantierParCompetence.size > 0;
+
+  const resultatsChantiers = parChantiers
+    ? calculerChantiers(notations, liens, chantierParCompetence, chantiers)
+    : [];
+
   // Les erreurs révélatrices des questions effectivement ratées, par
   // compétence : c'est ce qui donne le « pourquoi » d'un objectif (§7.3).
   //
@@ -623,7 +685,9 @@ export async function soumettre(passationId: string): Promise<void> {
     }
   }
 
-  const objectifs = choisirObjectifs(
+  const objectifs = parChantiers
+    ? []
+    : choisirObjectifs(
     resultats,
     (competences ?? []).map((c) => ({
       id: c.id,
@@ -694,6 +758,25 @@ export async function soumettre(passationId: string): Promise<void> {
       })),
     );
     if (error) throw new Error(`objectifs : ${error.message}`);
+  }
+
+  if (parChantiers) {
+    await db.from("resultats_chantiers").delete().eq("passation_id", passationId);
+  }
+  if (resultatsChantiers.length > 0) {
+    const { error } = await db.from("resultats_chantiers").insert(
+      resultatsChantiers.map((r) => ({
+        passation_id: passationId,
+        chantier_id: r.chantierId,
+        points: r.points,
+        points_max: r.pointsMax,
+        questions_evaluees: r.questionsEvaluees,
+        questions_ratees: r.questionsRatees.length,
+        statut: r.statut,
+        rang: r.rang,
+      })),
+    );
+    if (error) throw new Error(`résultats par chantier : ${error.message}`);
   }
 
   const secondes = Math.max(

@@ -4,13 +4,15 @@ import { createHash } from "node:crypto";
 
 import { estPersonnel } from "@/lib/acces.ts";
 import { createAdminClient } from "@/lib/supabase/admin.ts";
+import { schemaPasEncoreMigre } from "@/lib/supabase/schema.ts";
 import { utilisateurCourant } from "@/lib/comptes.ts";
 import type { TypeSaisie } from "@/lib/normalisation.ts";
 import { journaliserConsultation } from "@/lib/personnel.ts";
 
 /**
  * Le bilan complet d'une passation soumise : scores figés, grille de maîtrise,
- * cinq objectifs, et la correction question par question (specs §7.2).
+ * chantiers (ou cinq objectifs pour un bilan d'avant les chantiers), et la
+ * correction question par question (specs §7.2).
  *
  * Une seule source de données pour l'écran et pour le PDF. Les deux
  * présentations évoluent ensemble ; ce qui est dupliqué, c'est la mise en
@@ -71,6 +73,38 @@ export type PartieCorrigee = {
   questions: QuestionCorrigee[];
 };
 
+export type StatutChantier = "priorite" | "a_surveiller" | "acquis";
+
+/**
+ * Ce que seul le personnel voit d'un chantier (§7.3) : d'où vient le constat,
+ * et où faire travailler l'élève. Pour une famille, ce champ vaut `null` — il
+ * n'est pas masqué à l'affichage, il n'est **pas chargé** : ce qui n'est pas
+ * dans l'objet ne peut pas fuiter par une page qui l'aurait oublié.
+ */
+export type DetailChantierPersonnel = {
+  questionsRatees: {
+    /** « P2 3 » : la partie au sujet, puis le numéro de la question. */
+    reference: string;
+    erreurRevelatrice: string | null;
+  }[];
+  /** Les pages du livret Parkours, chaque plage une seule fois. */
+  livretPages: string[];
+};
+
+export type ChantierBilan = {
+  libelle: string;
+  ordre: number;
+  points: number;
+  pointsMax: number;
+  /** En pourcentage entier, comme il s'affiche. */
+  pourcentage: number;
+  statut: StatutChantier;
+  rang: number | null;
+  questionsEvaluees: number;
+  questionsRatees: number;
+  personnel: DetailChantierPersonnel | null;
+};
+
 export type BilanComplet = {
   passationId: string;
   elevePrenom: string;
@@ -97,6 +131,10 @@ export type BilanComplet = {
     ordre: number;
   }[];
   objectifs: { rang: number; intitule: string; pourquoi: string | null }[];
+  /** Vide pour un bilan d'avant les chantiers : on affiche alors `objectifs`. */
+  chantiers: ChantierBilan[];
+  /** Le bilan a été ouvert par le personnel, par son rôle (§10). */
+  vuePersonnel: boolean;
   parties: PartieCorrigee[];
 };
 
@@ -128,6 +166,11 @@ const texteSaisi = (ligne: LigneReponse | undefined) =>
  * trois par cette porte, et une journalisation posée dans chaque page est une
  * journalisation qu'on oublie à la quatrième. Seul le chemin du personnel est
  * tracé — une famille qui relit le bilan de son enfant n'a pas à être suivie.
+ *
+ * La fonction dit aussi **par quel chemin** l'accès est accordé : c'est ce qui
+ * décide si les pages du livret sortent (§7.3). Un membre du personnel qui
+ * ouvre le bilan de son propre enfant, par le cookie ou par son compte
+ * parent, le lit comme une famille.
  */
 async function accesAutorise(
   passation: {
@@ -136,19 +179,19 @@ async function accesAutorise(
     compte_id: string | null;
   },
   jeton: string | undefined,
-): Promise<boolean> {
-  if (jeton && passation.jeton_navigateur === hacher(jeton)) return true;
+): Promise<"famille" | "personnel" | null> {
+  if (jeton && passation.jeton_navigateur === hacher(jeton)) return "famille";
 
   const user = await utilisateurCourant();
-  if (!user) return false;
-  if (passation.compte_id && user.id === passation.compte_id) return true;
+  if (!user) return null;
+  if (passation.compte_id && user.id === passation.compte_id) return "famille";
 
   if (await estPersonnel()) {
     await journaliserConsultation(user.id, passation.id);
-    return true;
+    return "personnel";
   }
 
-  return false;
+  return null;
 }
 
 export async function chargerBilanComplet(
@@ -165,7 +208,9 @@ export async function chargerBilanComplet(
     .eq("id", passationId)
     .maybeSingle();
 
-  if (!p || !(await accesAutorise(p, jeton))) return null;
+  if (!p) return null;
+  const acces = await accesAutorise(p, jeton);
+  if (!acces) return null;
   if (p.statut !== "soumise") return null;
 
   const diagnostic = p.diagnostics as unknown as {
@@ -364,6 +409,13 @@ export async function chargerBilanComplet(
     .eq("passation_id", passationId)
     .order("rang");
 
+  const chantiers = await chargerChantiers(
+    db,
+    passationId,
+    acces === "personnel",
+    parties,
+  );
+
   return {
     passationId: p.id,
     elevePrenom: p.eleve_prenom,
@@ -398,8 +450,178 @@ export async function chargerBilanComplet(
       })
       .sort((a, b) => a.ordre - b.ordre),
     objectifs: objectifs ?? [],
+    chantiers,
+    vuePersonnel: acces === "personnel",
     parties,
   };
+}
+
+/**
+ * Les chantiers figés d'une passation (§7.3), et pour le personnel seulement,
+ * le détail : questions ratées et pages du livret.
+ *
+ * Le statut, le rang et les pourcentages viennent de `resultats_chantiers`,
+ * figée à la soumission. Le détail, lui, se reconstitue à partir des réponses
+ * notées — figées aussi — et du rattachement actuel des questions aux
+ * chantiers. Les pages du livret sont lues telles qu'elles sont aujourd'hui,
+ * et c'est voulu : le tuteur a besoin de la pagination du livret qu'il a en
+ * main.
+ */
+async function chargerChantiers(
+  db: ReturnType<typeof createAdminClient>,
+  passationId: string,
+  pourPersonnel: boolean,
+  parties: PartieCorrigee[],
+): Promise<ChantierBilan[]> {
+  const { data: lignes, error } = await db
+    .from("resultats_chantiers")
+    .select(
+      "chantier_id, points, points_max, questions_evaluees, questions_ratees, statut, rang, chantiers(libelle, ordre)",
+    )
+    .eq("passation_id", passationId);
+  if (error) {
+    // Migration pas encore appliquée : le bilan reste celui d'avant (§7.3 bis).
+    if (schemaPasEncoreMigre(error)) return [];
+    throw new Error(`résultats par chantier : ${error.message}`);
+  }
+  if (!lignes || lignes.length === 0) return [];
+
+  const details = pourPersonnel
+    ? await detailsPersonnel(db, parties, new Set(lignes.map((l) => l.chantier_id)))
+    : new Map<string, DetailChantierPersonnel>();
+
+  return lignes
+    .map((l) => {
+      const ch = l.chantiers as unknown as { libelle: string; ordre: number };
+      const points = Number(l.points);
+      const pointsMax = Number(l.points_max);
+      return {
+        libelle: ch.libelle,
+        ordre: ch.ordre,
+        points,
+        pointsMax,
+        pourcentage: Math.round((points / pointsMax) * 100),
+        statut: l.statut as StatutChantier,
+        rang: l.rang,
+        questionsEvaluees: l.questions_evaluees,
+        questionsRatees: l.questions_ratees,
+        personnel: pourPersonnel
+          ? (details.get(l.chantier_id) ?? { questionsRatees: [], livretPages: [] })
+          : null,
+      };
+    })
+    .sort((a, b) => a.ordre - b.ordre);
+}
+
+async function detailsPersonnel(
+  db: ReturnType<typeof createAdminClient>,
+  parties: PartieCorrigee[],
+  chantierIds: Set<string>,
+): Promise<Map<string, DetailChantierPersonnel>> {
+  // Les questions ratées, selon la même règle que le calcul (§7.3) : ni défi,
+  // ni rédaction non notée, et pas tous les points.
+  const ratees = parties.flatMap((partie) =>
+    partie.questions
+      .filter((q) => !q.estDefi && q.pointsMax > 0 && q.points < q.pointsMax)
+      .map((q) => ({
+        id: q.id,
+        reference: `P${partie.ordre} ${q.numeroAffiche}`,
+        erreurRevelatrice: q.erreurRevelatrice,
+      })),
+  );
+  const details = new Map<string, DetailChantierPersonnel>();
+  if (ratees.length === 0) return details;
+
+  const { data: liens, error } = await db
+    .from("questions_competences")
+    .select("question_id, competences(chantier_id, livret_pages, ordre)")
+    .in(
+      "question_id",
+      ratees.map((q) => q.id),
+    );
+  if (error) throw new Error(`rattachement des questions : ${error.message}`);
+
+  const parQuestion = new Map<string, { chantierId: string; pages: string | null; ordre: number }[]>();
+  for (const lien of liens ?? []) {
+    const c = lien.competences as unknown as {
+      chantier_id: string | null;
+      livret_pages: string | null;
+      ordre: number;
+    } | null;
+    if (!c?.chantier_id || !chantierIds.has(c.chantier_id)) continue;
+    const liste = parQuestion.get(lien.question_id) ?? [];
+    liste.push({ chantierId: c.chantier_id, pages: c.livret_pages, ordre: c.ordre });
+    parQuestion.set(lien.question_id, liste);
+  }
+
+  const pagesParChantier = new Map<string, { pages: string; ordre: number }[]>();
+  for (const q of ratees) {
+    for (const lien of parQuestion.get(q.id) ?? []) {
+      const detail = details.get(lien.chantierId) ?? {
+        questionsRatees: [],
+        livretPages: [],
+      };
+      if (!detail.questionsRatees.some((r) => r.reference === q.reference)) {
+        detail.questionsRatees.push({
+          reference: q.reference,
+          erreurRevelatrice: q.erreurRevelatrice,
+        });
+      }
+      details.set(lien.chantierId, detail);
+      if (lien.pages?.trim()) {
+        const pages = pagesParChantier.get(lien.chantierId) ?? [];
+        pages.push({ pages: lien.pages.trim(), ordre: lien.ordre });
+        pagesParChantier.set(lien.chantierId, pages);
+      }
+    }
+  }
+
+  // Dans l'ordre de la grille, chaque plage une seule fois : cinq notions de
+  // conjugaison renvoyant aux pages 63 à 76 ne s'écrivent qu'une fois.
+  for (const [chantierId, pages] of pagesParChantier) {
+    const detail = details.get(chantierId)!;
+    detail.livretPages = [
+      ...new Set(pages.sort((a, b) => a.ordre - b.ordre).map((p) => p.pages)),
+    ];
+  }
+  return details;
+}
+
+/**
+ * Les trois statuts d'un chantier (§7.3), avec leur libellé et leur couleur —
+ * partagés écran/PDF. Le libellé est toujours écrit : la couleur n'est jamais
+ * seule à porter le sens.
+ */
+export const STATUTS_CHANTIER: Record<
+  StatutChantier,
+  { libelle: string; couleur: string }
+> = {
+  acquis: { libelle: "Acquis", couleur: "#15713c" },
+  a_surveiller: { libelle: "À surveiller", couleur: "#b06a00" },
+  priorite: { libelle: "À travailler en priorité", couleur: "#c43d2f" },
+};
+
+/** Les priorités par rang, puis les autres chantiers dans l'ordre du sujet. */
+export function chantiersDansLOrdre(chantiers: readonly ChantierBilan[]) {
+  return [...chantiers].sort((a, b) => {
+    if ((a.rang === null) !== (b.rang === null)) return a.rang === null ? 1 : -1;
+    if (a.rang !== null && b.rang !== null) return a.rang - b.rang;
+    return a.ordre - b.ordre;
+  });
+}
+
+/**
+ * « Exercez-vous dans le livret Parkours, pages 30 à 42. » — la consigne du
+ * tuteur (§7.3), écrite une fois pour l'écran et le PDF.
+ */
+export function phraseLivret(pages: readonly string[]): string | null {
+  if (pages.length === 0) return null;
+  const uneSeulePage = pages.length === 1 && /^\d+$/.test(pages[0]);
+  const liste =
+    pages.length === 1
+      ? pages[0]
+      : `${pages.slice(0, -1).join(", ")} et ${pages[pages.length - 1]}`;
+  return `Exercez-vous dans le livret Parkours, ${uneSeulePage ? "page" : "pages"} ${liste}.`;
 }
 
 /** Les trois niveaux, avec leur libellé et leur couleur — partagés écran/PDF. */

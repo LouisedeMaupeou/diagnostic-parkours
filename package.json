@@ -10,6 +10,7 @@
     "test": "node --test --experimental-strip-types \"src/**/*.test.ts\"",
     "verifier-base": "node --env-file=.env.local scripts/verifier-base.mjs",
     "importer-diagnostic": "node --env-file=.env.local scripts/importer-diagnostic.mjs",
+    "importer-chantiers": "node --env-file=.env.local scripts/importer-chantiers.mjs",
     "exporter-relecture": "node --env-file=.env.local scripts/exporter-relecture.mjs",
     "definir-role": "node --env-file=.env.local scripts/definir-role.mjs",
     "verifier-prod": "node --env-file=.env.local --experimental-strip-types scripts/verifier-prod.mjs",

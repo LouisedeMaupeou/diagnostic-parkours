@@ -115,8 +115,9 @@ export default async function PageMesDiagnostics({
                           {pourcentage} %
                         </p>
                         <p className="text-xs text-texte">
-                          {d.objectifs} chapitre{d.objectifs > 1 ? "s" : ""} à
-                          revoir
+                          {d.aTravailler.unite === "chantier"
+                            ? `${d.aTravailler.nombre} chantier${d.aTravailler.nombre > 1 ? "s" : ""} à travailler en priorité`
+                            : `${d.aTravailler.nombre} chapitre${d.aTravailler.nombre > 1 ? "s" : ""} à revoir`}
                         </p>
                       </div>
                     )}

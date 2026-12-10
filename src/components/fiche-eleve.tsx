@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { NIVEAUX_MAITRISE, type BilanComplet } from "@/lib/correction.ts";
 import type { PassationTrouvee } from "@/lib/personnel.ts";
+import { Chantiers } from "@/components/chantiers";
 import {
   dureeLisible,
   redactionsNonNotees,
@@ -18,8 +19,10 @@ import {
  * Elle ne reprend pas le bilan de la famille : celui-ci explique chaque
  * question à l'élève, ce qui est le bon registre pour lui et un mauvais pour
  * préparer un cours. La fiche répond à une autre question — **par où
- * commencer** : la partie du sujet qui a décroché, les compétences à
- * reprendre, les cinq objectifs, et ce que l'enfant a écrit de sa main.
+ * commencer** : la partie du sujet qui a décroché, les chantiers à
+ * travailler avec les pages du livret Parkours (ou, pour un bilan d'avant les
+ * chantiers, les cinq objectifs), les compétences à reprendre, et ce que
+ * l'enfant a écrit de sa main.
  *
  * La correction question par question reste à un clic, par le même écran que
  * celui de la famille : deux présentations d'un même bilan suffisent, une
@@ -160,35 +163,39 @@ export function FicheEleve({
         </ul>
       </section>
 
-      {/* ----------------------------------------------- les cinq objectifs */}
-      <section className="mb-10">
-        <h2 className="mb-1 text-xl font-extrabold text-encre">
-          Les {bilan.objectifs.length} objectifs
-        </h2>
-        <p className="mb-4 max-w-[62ch] text-sm text-texte">
-          Dans l&apos;ordre de priorité, tels qu&apos;ils ont été figés à la
-          soumission. C&apos;est ce que la famille a lu.
-        </p>
+      {/* ------------------------------- chantiers, ou les cinq objectifs */}
+      {bilan.chantiers.length > 0 ? (
+        <Chantiers chantiers={bilan.chantiers} />
+      ) : (
+        <section className="mb-10">
+          <h2 className="mb-1 text-xl font-extrabold text-encre">
+            Les {bilan.objectifs.length} objectifs
+          </h2>
+          <p className="mb-4 max-w-[62ch] text-sm text-texte">
+            Dans l&apos;ordre de priorité, tels qu&apos;ils ont été figés à la
+            soumission. C&apos;est ce que la famille a lu.
+          </p>
 
-        <ol className="flex flex-col gap-3">
-          {bilan.objectifs.map((o) => (
-            <li
-              key={o.rang}
-              className="rounded-carte flex gap-4 border-2 border-ligne bg-white/80 p-4"
-            >
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primaire text-sm font-black text-white">
-                {o.rang}
-              </span>
-              <div>
-                <p className="font-extrabold text-encre">{o.intitule}</p>
-                {o.pourquoi && (
-                  <p className="mt-1 text-sm text-texte">{o.pourquoi}</p>
-                )}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
+          <ol className="flex flex-col gap-3">
+            {bilan.objectifs.map((o) => (
+              <li
+                key={o.rang}
+                className="rounded-carte flex gap-4 border-2 border-ligne bg-white/80 p-4"
+              >
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primaire text-sm font-black text-white">
+                  {o.rang}
+                </span>
+                <div>
+                  <p className="font-extrabold text-encre">{o.intitule}</p>
+                  {o.pourquoi && (
+                    <p className="mt-1 text-sm text-texte">{o.pourquoi}</p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       {/* --------------------------------------------- grille par compétence */}
       <section className="mb-10">

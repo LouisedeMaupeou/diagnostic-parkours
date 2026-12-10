@@ -8,7 +8,11 @@ import {
 
 import {
   NIVEAUX_MAITRISE,
+  STATUTS_CHANTIER,
+  chantiersDansLOrdre,
+  phraseLivret,
   type BilanComplet,
+  type ChantierBilan,
   type QuestionCorrigee,
 } from "@/lib/correction.ts";
 
@@ -304,6 +308,69 @@ function QuestionPdf({ question }: { question: QuestionCorrigee }) {
   );
 }
 
+/**
+ * Les chantiers (§7.3), comme à l'écran (`chantiers.tsx`). Le détail du
+ * tuteur n'est écrit que s'il est dans l'objet, c'est-à-dire si le PDF a été
+ * demandé par le personnel : le PDF d'une famille ne porte pas les pages du
+ * livret.
+ *
+ * Une boîte par chantier, comme les objectifs : des lignes de `Text` dans une
+ * seule `View` intérieure, rien de plus imbriqué (cf. `QuestionPdf`).
+ */
+function ChantiersPdf({ chantiers }: { chantiers: ChantierBilan[] }) {
+  const priorites = chantiers.filter((c) => c.statut === "priorite").length;
+  return (
+    <>
+      <Text style={s.h2}>
+        {priorites > 0
+          ? `${priorites} chantier${priorites > 1 ? "s" : ""} à travailler en priorité`
+          : "Aucun chantier à travailler en priorité"}
+      </Text>
+      {chantiersDansLOrdre(chantiers).map((c) => {
+        const statut = STATUTS_CHANTIER[c.statut];
+        const livret = c.personnel ? phraseLivret(c.personnel.livretPages) : null;
+        const detail = c.personnel && c.statut !== "acquis";
+        return (
+          <View key={c.libelle} style={s.objectif} wrap={false}>
+            <Text style={s.rang}>{c.rang ?? ""}</Text>
+            <View style={{ flex: 1 }}>
+              <Text style={{ color: ENCRE, fontFamily: "Helvetica-Bold" }}>
+                {c.libelle} — {c.pourcentage} %
+              </Text>
+              <Text style={{ fontSize: 8.5, color: statut.couleur }}>
+                {statut.libelle} · {c.questionsEvaluees - c.questionsRatees} question
+                {c.questionsEvaluees - c.questionsRatees > 1 ? "s" : ""} réussie
+                {c.questionsEvaluees - c.questionsRatees > 1 ? "s" : ""} sur{" "}
+                {c.questionsEvaluees}
+              </Text>
+              {detail && c.personnel!.questionsRatees.length > 0 ? (
+                <Text style={{ fontSize: 8.5 }}>
+                  Questions ratées :{" "}
+                  {c.personnel!.questionsRatees.map((q) => q.reference).join(", ")}
+                </Text>
+              ) : null}
+              {detail
+                ? c.personnel!.questionsRatees
+                    .filter((q) => q.erreurRevelatrice)
+                    .map((q) => (
+                      <Text key={q.reference} style={{ fontSize: 8 }}>
+                        {q.reference} — {q.erreurRevelatrice}
+                      </Text>
+                    ))
+                : null}
+              {detail && livret ? (
+                <Text style={{ fontSize: 8.5, color: ENCRE, fontFamily: "Helvetica-Bold" }}>
+                  {livret}
+                </Text>
+              ) : null}
+            </View>
+          </View>
+        );
+      })}
+    </>
+  );
+}
+
 export function BilanPdf({ bilan: brut }: { bilan: BilanComplet }) {
   const bilan = assainir(brut);
   const pourcentage =
@@ -376,30 +443,36 @@ export function BilanPdf({ bilan: brut }: { bilan: BilanComplet }) {
           compétence qui dit où en est l&apos;élève.
         </Text>
 
-        <Text style={s.h2}>
-          {bilan.objectifs.length > 0
-            ? `${bilan.objectifs.length} chapitre${bilan.objectifs.length > 1 ? "s" : ""} à revoir en priorité`
-            : "Aucun chapitre prioritaire"}
-        </Text>
-        {bilan.objectifs.length === 0 ? (
-          <Text>
-            Toutes les compétences évaluées sont maîtrisées. Les questions Défi
-            sont une bonne piste pour aller plus loin.
-          </Text>
+        {bilan.chantiers.length > 0 ? (
+          <ChantiersPdf chantiers={bilan.chantiers} />
         ) : (
-          bilan.objectifs.map((o) => (
-            <View key={o.rang} style={s.objectif} wrap={false}>
-              <Text style={s.rang}>{o.rang}</Text>
-              <View style={{ flex: 1 }}>
-                <Text style={{ color: ENCRE, fontFamily: "Helvetica-Bold" }}>
-                  {o.intitule}
-                </Text>
-                {o.pourquoi ? (
-                  <Text style={{ fontSize: 8.5 }}>{o.pourquoi}</Text>
-                ) : null}
-              </View>
-            </View>
-          ))
+          <>
+            <Text style={s.h2}>
+              {bilan.objectifs.length > 0
+                ? `${bilan.objectifs.length} chapitre${bilan.objectifs.length > 1 ? "s" : ""} à revoir en priorité`
+                : "Aucun chapitre prioritaire"}
+            </Text>
+            {bilan.objectifs.length === 0 ? (
+              <Text>
+                Toutes les compétences évaluées sont maîtrisées. Les questions Défi
+                sont une bonne piste pour aller plus loin.
+              </Text>
+            ) : (
+              bilan.objectifs.map((o) => (
+                <View key={o.rang} style={s.objectif} wrap={false}>
+                  <Text style={s.rang}>{o.rang}</Text>
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ color: ENCRE, fontFamily: "Helvetica-Bold" }}>
+                      {o.intitule}
+                    </Text>
+                    {o.pourquoi ? (
+                      <Text style={{ fontSize: 8.5 }}>{o.pourquoi}</Text>
+                    ) : null}
+                  </View>
+                </View>
+              ))
+            )}
+          </>
         )}
 
         <Text style={s.h2}>Compétence par compétence</Text>

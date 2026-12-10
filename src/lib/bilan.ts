@@ -160,3 +160,125 @@ export function choisirObjectifs(
 
   return objectifs;
 }
+
+// ---------------------------------------------------------------------------
+// Les chantiers (§7.3)
+// ---------------------------------------------------------------------------
+
+export type StatutChantier = "priorite" | "a_surveiller" | "acquis";
+
+/** Au plus trois priorités : au-delà, une famille ne sait plus par où commencer. */
+export const PRIORITES_MAX = 3;
+
+/** Deux questions ratées au moins : une seule peut être une étourderie. */
+export const RATEES_POUR_PRIORITE = 2;
+
+export type ChantierRef = {
+  id: string;
+  ordre: number;
+  prioritaire: boolean;
+};
+
+export type ResultatChantier = {
+  chantierId: string;
+  points: number;
+  pointsMax: number;
+  taux: number;
+  questionsEvaluees: number;
+  /** Les identifiants des questions ratées, pour le personnel (§7.3). */
+  questionsRatees: string[];
+  statut: StatutChantier;
+  /** 1 à 3 pour une priorité, `null` sinon. */
+  rang: number | null;
+};
+
+/**
+ * Les chantiers d'une passation, et leurs priorités (§7.3).
+ *
+ * Mêmes règles d'agrégation que `calculerCompetences` : les défis sont
+ * écartés, et une question sans point possible (rédaction non notée) ne
+ * compte pas. Une question est « ratée » dès qu'elle n'a pas tous ses points,
+ * qu'elle ait été répondue ou non : ne pas répondre est une information.
+ *
+ * Le statut est décidé en deux temps. D'abord chaque chantier pour lui-même :
+ * acquis au seuil du §7.1, priorité possible s'il a au moins deux questions
+ * ratées, à surveiller sinon. Ensuite on classe les priorités possibles — les
+ * chantiers désignés prioritaires par Parkours d'abord, puis le plus faible,
+ * puis l'ordre du diagnostic — et seules les trois premières le restent.
+ */
+export function calculerChantiers(
+  notations: readonly NotationQuestion[],
+  liens: readonly LienCompetence[],
+  chantierParCompetence: ReadonlyMap<string, string>,
+  chantiers: readonly ChantierRef[],
+): ResultatChantier[] {
+  const parQuestion = new Map(notations.map((n) => [n.questionId, n]));
+  const cumul = new Map<
+    string,
+    { points: number; pointsMax: number; questions: Set<string>; ratees: Set<string> }
+  >();
+
+  for (const lien of liens) {
+    const notation = parQuestion.get(lien.questionId);
+    if (!notation || notation.estDefi || notation.pointsMax <= 0) continue;
+    const chantierId = chantierParCompetence.get(lien.competenceId);
+    if (!chantierId) continue;
+
+    const courant = cumul.get(chantierId) ?? {
+      points: 0,
+      pointsMax: 0,
+      questions: new Set<string>(),
+      ratees: new Set<string>(),
+    };
+    courant.points += notation.points * lien.poids;
+    courant.pointsMax += notation.pointsMax * lien.poids;
+    courant.questions.add(notation.questionId);
+    if (notation.points < notation.pointsMax) courant.ratees.add(notation.questionId);
+    cumul.set(chantierId, courant);
+  }
+
+  const resultats: ResultatChantier[] = chantiers
+    .filter((ch) => (cumul.get(ch.id)?.pointsMax ?? 0) > 0)
+    .map((ch) => {
+      const c = cumul.get(ch.id)!;
+      const points = arrondir(c.points);
+      const pointsMax = arrondir(c.pointsMax);
+      const taux = points / pointsMax;
+      const statut: StatutChantier =
+        taux >= SEUIL_MAITRISE
+          ? "acquis"
+          : c.ratees.size >= RATEES_POUR_PRIORITE
+            ? "priorite"
+            : "a_surveiller";
+      return {
+        chantierId: ch.id,
+        points,
+        pointsMax,
+        taux,
+        questionsEvaluees: c.questions.size,
+        questionsRatees: [...c.ratees],
+        statut,
+        rang: null,
+      };
+    });
+
+  const refs = new Map(chantiers.map((ch) => [ch.id, ch]));
+  const candidates = resultats
+    .filter((r) => r.statut === "priorite")
+    .sort((a, b) => {
+      const pa = refs.get(a.chantierId)!;
+      const pb = refs.get(b.chantierId)!;
+      if (pa.prioritaire !== pb.prioritaire) return pa.prioritaire ? -1 : 1;
+      if (a.taux !== b.taux) return a.taux - b.taux;
+      return pa.ordre - pb.ordre;
+    });
+
+  candidates.forEach((r, i) => {
+    if (i < PRIORITES_MAX) r.rang = i + 1;
+    else r.statut = "a_surveiller";
+  });
+
+  return resultats.sort(
+    (a, b) => refs.get(a.chantierId)!.ordre - refs.get(b.chantierId)!.ordre,
+  );
+}

@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { createAdminClient } from "@/lib/supabase/admin.ts";
 import { createClient } from "@/lib/supabase/server.ts";
+import { schemaPasEncoreMigre } from "@/lib/supabase/schema.ts";
 
 /**
  * Comptes famille (specs §9, §12).
@@ -172,7 +173,11 @@ export type DiagnosticFamille = {
   soumiseLe: string | null;
   score: number | null;
   scoreMax: number | null;
-  objectifs: number;
+  /**
+   * Ce qu'il reste à travailler : les priorités d'un bilan par chantiers
+   * (§7.3), ou les objectifs d'un bilan d'avant (§7.3 bis).
+   */
+  aTravailler: { nombre: number; unite: "chantier" | "chapitre" };
 };
 
 /**
@@ -215,6 +220,32 @@ export async function mesDiagnostics(): Promise<DiagnosticFamille[]> {
     .in("id", idsDiagnostics.length > 0 ? idsDiagnostics : ["00000000-0000-0000-0000-000000000000"]);
   const parId = new Map((catalogue ?? []).map((d) => [d.id, d]));
 
+  // Les priorités par chantier, dans une requête à part et non embarquées
+  // dans celle des passations : si la migration des chantiers n'est pas
+  // encore appliquée, l'embarquement ferait échouer toute la requête, et
+  // l'espace famille s'afficherait vide — le symptôme déjà vécu avec le
+  // catalogue.
+  const idsPassations = (data ?? []).map((p) => p.id);
+  const prioritesParPassation = new Map<string, number>();
+  if (idsPassations.length > 0) {
+    const { data: chantiers, error: erreurChantiers } = await db
+      .from("resultats_chantiers")
+      .select("passation_id, statut")
+      .in("passation_id", idsPassations);
+    if (erreurChantiers && !schemaPasEncoreMigre(erreurChantiers)) {
+      console.error(
+        `[espace famille] lecture des chantiers : ${erreurChantiers.message}`,
+      );
+    }
+    for (const c of chantiers ?? []) {
+      prioritesParPassation.set(
+        c.passation_id,
+        (prioritesParPassation.get(c.passation_id) ?? 0) +
+          (c.statut === "priorite" ? 1 : 0),
+      );
+    }
+  }
+
   return (data ?? []).map((p) => {
     const d = parId.get(p.diagnostic_id);
     return {
@@ -228,7 +259,12 @@ export async function mesDiagnostics(): Promise<DiagnosticFamille[]> {
       soumiseLe: p.soumise_le,
       score: p.score === null ? null : Number(p.score),
       scoreMax: p.score_max === null ? null : Number(p.score_max),
-      objectifs: (p.objectifs as unknown as unknown[])?.length ?? 0,
+      aTravailler: prioritesParPassation.has(p.id)
+        ? { nombre: prioritesParPassation.get(p.id)!, unite: "chantier" }
+        : {
+            nombre: (p.objectifs as unknown as unknown[])?.length ?? 0,
+            unite: "chapitre",
+          },
     };
   });
 }

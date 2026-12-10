@@ -104,6 +104,18 @@ fonction PL/pgSQL. (Les corps de fonction de ce dépôt sont délimités par
 - **Le rôle vit dans `profils`, pas dans les métadonnées du jeton (§12).** Le
   privilège d'`update` sur `profils` est accordé colonne par colonne et exclut
   `role` : on ne devient pas professeur en modifiant son profil.
+- **Les pages du livret Parkours ne sortent que pour le personnel (§7.3).**
+  `correction.ts` ne charge le détail d'un chantier (questions ratées,
+  `competences.livret_pages`) que si l'accès a été accordé par le rôle du
+  personnel ; pour une famille, `ChantierBilan.personnel` vaut `null`. Ne
+  jamais remplacer cela par un masquage dans l'écran ou le PDF : une donnée
+  qui n'est pas dans l'objet ne peut pas fuiter par la page qui l'oublierait.
+- **Une passation porte des chantiers ou des objectifs, jamais les deux.**
+  Un diagnostic qui a des chantiers est restitué par chantiers (§7.3) ; les
+  autres, et les bilans d'avant le 10/12/2026, gardent les cinq objectifs
+  (§7.3 bis). Les deux lectures tolèrent une base où la migration
+  `chantiers` n'est pas encore appliquée (`schemaPasEncoreMigre`) : un code
+  déployé avant sa migration ne doit pas empêcher un élève de soumettre.
 - **L'écran du bilan et le PDF évoluent ensemble.** `src/lib/correction.ts`
   est leur unique source de données ; `bilan.tsx` et `bilan-pdf.tsx` ne font
   que présenter. Jamais un calcul dans l'un des deux.

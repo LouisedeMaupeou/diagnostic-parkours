@@ -42,6 +42,8 @@ const TABLES_CLES = [
   "resultats_competences",
   "objectifs",
   "journal_consultations",
+  "chantiers",
+  "resultats_chantiers",
 ] as const;
 
 /** Compte les lignes d'une table sans les rapatrier (head + count exact). */

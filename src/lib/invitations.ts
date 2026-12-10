@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 
 import { empreinte, jetonBienForme, jetonHmac } from "@/lib/jetons.ts";
 import { createAdminClient } from "@/lib/supabase/admin.ts";
+import { schemaPasEncoreMigre } from "@/lib/supabase/schema.ts";
 import type { EtatInvitation } from "@/lib/etats.ts";
 import { messageInvitation, messageRelance, envoyer } from "@/lib/emails.ts";
 import { matiere as trouverMatiere, niveau as trouverNiveau } from "@/lib/referentiel.ts";
@@ -373,7 +374,11 @@ export type LigneSuivi = {
   score: number | null;
   scoreMax: number | null;
   passationId: string | null;
-  /** Les cinq objectifs en clair, pour préparer un rendez-vous (§11.3). */
+  /**
+   * Les priorités en clair, pour préparer un rendez-vous (§11.3) : les
+   * chantiers à travailler avec leur taux (§7.3), ou les cinq objectifs d'un
+   * bilan d'avant les chantiers.
+   */
   objectifs: string[];
 };
 
@@ -438,6 +443,26 @@ export async function suivi(campagneId?: string): Promise<LigneSuivi[]> {
     const liste = parPassation.get(o.passation_id) ?? [];
     liste.push(o.intitule);
     parPassation.set(o.passation_id, liste);
+  }
+
+  const idsPassations = (passations ?? []).map((p) => p.id);
+  if (idsPassations.length > 0) {
+    const { data: priorites, error: erreurPriorites } = await db
+      .from("resultats_chantiers")
+      .select("passation_id, rang, points, points_max, chantiers(libelle)")
+      .in("passation_id", idsPassations)
+      .eq("statut", "priorite")
+      .order("rang");
+    if (erreurPriorites && !schemaPasEncoreMigre(erreurPriorites)) {
+      throw new Error(`priorités par chantier : ${erreurPriorites.message}`);
+    }
+    for (const r of priorites ?? []) {
+      const ch = r.chantiers as unknown as { libelle: string };
+      const taux = Math.round((Number(r.points) / Number(r.points_max)) * 100);
+      const liste = parPassation.get(r.passation_id) ?? [];
+      liste.push(`${ch.libelle} (${taux} %)`);
+      parPassation.set(r.passation_id, liste);
+    }
   }
 
   return (invitations ?? []).map((i) => {

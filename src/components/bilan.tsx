@@ -3,6 +3,7 @@ import {
   type BilanComplet,
   type QuestionCorrigee,
 } from "@/lib/correction.ts";
+import { Chantiers } from "@/components/chantiers";
 
 /**
  * Le bilan à l'écran (§7.2).
@@ -251,43 +252,49 @@ export function Bilan({ bilan }: { bilan: BilanComplet }) {
       </section>
 
       {/* ---------------------------------------------------------------- */}
-      <section className="mb-10">
-        <h2 className="mb-1 text-xl font-extrabold">
-          {bilan.objectifs.length > 0
-            ? `${bilan.objectifs.length} chapitre${bilan.objectifs.length > 1 ? "s" : ""} à revoir en priorité`
-            : "Aucun chapitre prioritaire"}
-        </h2>
-        {bilan.objectifs.length === 0 ? (
-          <p className="text-sm">
-            Toutes les compétences évaluées sont maîtrisées. Les questions Défi
-            sont une bonne piste pour aller plus loin.
-          </p>
-        ) : (
-          <>
-            <p className="mb-4 text-sm text-texte">
-              Classés du plus urgent au moins urgent.
+      {bilan.chantiers.length > 0 ? (
+        <Chantiers chantiers={bilan.chantiers} />
+      ) : (
+        // Bilan d'avant les chantiers, ou diagnostic qui n'en a pas encore :
+        // les cinq objectifs, tels qu'ils ont été figés (§7.3 bis).
+        <section className="mb-10">
+          <h2 className="mb-1 text-xl font-extrabold">
+            {bilan.objectifs.length > 0
+              ? `${bilan.objectifs.length} chapitre${bilan.objectifs.length > 1 ? "s" : ""} à revoir en priorité`
+              : "Aucun chapitre prioritaire"}
+          </h2>
+          {bilan.objectifs.length === 0 ? (
+            <p className="text-sm">
+              Toutes les compétences évaluées sont maîtrisées. Les questions Défi
+              sont une bonne piste pour aller plus loin.
             </p>
-            <ol className="flex flex-col gap-3">
-              {bilan.objectifs.map((o) => (
-                <li
-                  key={o.rang}
-                  className="rounded-carte flex gap-4 border-2 border-ligne bg-white/80 p-4"
-                >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primaire text-sm font-black text-white">
-                    {o.rang}
-                  </span>
-                  <div>
-                    <p className="font-extrabold text-encre">{o.intitule}</p>
-                    {o.pourquoi && (
-                      <p className="mt-1 text-sm text-texte">{o.pourquoi}</p>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </>
-        )}
-      </section>
+          ) : (
+            <>
+              <p className="mb-4 text-sm text-texte">
+                Classés du plus urgent au moins urgent.
+              </p>
+              <ol className="flex flex-col gap-3">
+                {bilan.objectifs.map((o) => (
+                  <li
+                    key={o.rang}
+                    className="rounded-carte flex gap-4 border-2 border-ligne bg-white/80 p-4"
+                  >
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primaire text-sm font-black text-white">
+                      {o.rang}
+                    </span>
+                    <div>
+                      <p className="font-extrabold text-encre">{o.intitule}</p>
+                      {o.pourquoi && (
+                        <p className="mt-1 text-sm text-texte">{o.pourquoi}</p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+        </section>
+      )}
 
       {/* ---------------------------------------------------------------- */}
       <section className="mb-10">

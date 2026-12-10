@@ -33,11 +33,11 @@ const ENTETES = [
   "Score",
   "Score max",
   "Réussite",
-  "Objectif 1",
-  "Objectif 2",
-  "Objectif 3",
-  "Objectif 4",
-  "Objectif 5",
+  "Priorité 1",
+  "Priorité 2",
+  "Priorité 3",
+  "Priorité 4",
+  "Priorité 5",
 ];
 
 /** Date lisible par un tableur français, et par un humain. */
