@@ -105,11 +105,27 @@ competences(id, diagnostic_id, code, domaine, libelle, objectif, chapitre, ordre
      insérer une compétence au milieu de la grille décalerait tout le reste et
      réécrirait les libellés de bilans déjà figés.
   -- objectif : l'objectif de travail rédigé, réutilisé tel quel dans les
-     cinq grands objectifs (§7.3).
-  -- chapitre : le chapitre à revoir ; sert à dédoublonner les objectifs.
+     cinq grands objectifs (§7.3 bis, ancien calcul).
+  -- chapitre : le chapitre à revoir ; sert à dédoublonner les objectifs de
+     l'ancien calcul.
 
 questions_competences(question_id, competence_id, poids)
   -- une question peut évaluer plusieurs compétences.
+
+chantiers(id, diagnostic_id, code, libelle, ordre, prioritaire)
+  -- les grands thèmes du bilan (§7.3), cinq à sept par diagnostic.
+  -- code : clé métier stable (« fr-mots-role »), unique dans le diagnostic,
+     même rôle que competences.code pour l'idempotence de l'import.
+  -- prioritaire : décision pédagogique de Parkours. Un chantier prioritaire
+     passe devant les autres dans le choix des priorités (§7.3). En français
+     6ème : la grammaire et la conjugaison (décision du 10/12/2026).
+
+competences.chantier_id  -- le chantier auquel la compétence appartient ;
+                            nullable tant qu'un diagnostic n'a pas de chantiers
+competences.livret_pages -- les pages du livret Parkours où travailler la
+                            notion (« 30 à 42 »), en texte libre ; nullable.
+                            Réservé au personnel (§7.3), jamais montré à une
+                            famille.
 ```
 
 ### §4.2 Invariant : le corrigé ne sort jamais avant la soumission
@@ -239,7 +255,15 @@ reponses(id, passation_id, question_id, champ_id, valeur, correcte,
 resultats_competences(passation_id, competence_id, points, points_max,
                       niveau_maitrise)
 objectifs(passation_id, rang, competence_id, intitule, pourquoi)
+resultats_chantiers(passation_id, chantier_id, points, points_max,
+                    questions_evaluees, questions_ratees, statut, rang)
+  -- statut : priorite | a_surveiller | acquis ; rang : 1 à 3 pour les
+     priorités, null sinon (§7.3).
 ```
+
+Une passation porte soit des `objectifs` (diagnostic sans chantiers, ou
+passation soumise avant le 10/12/2026), soit des `resultats_chantiers`,
+jamais les deux. Les bilans déjà rendus ne sont pas recalculés.
 
 Figer les résultats est volontaire : une correction du corrigé ne doit pas
 réécrire, six mois plus tard, le bilan déjà envoyé à une famille.
@@ -262,7 +286,9 @@ niveau franc qu'une fausse précision.
 ### §7.2 Restitution
 - score global (hors défis) et par partie, en points et en pourcentage ;
 - la grille complète par **domaine** puis par **compétence**, avec le niveau ;
-- les cinq grands objectifs (§7.3) ;
+- les **chantiers** du diagnostic et leurs priorités (§7.3), ou, pour un
+  diagnostic qui n'a pas encore de chantiers, les cinq grands objectifs
+  (§7.3 bis) ;
 - la **correction personnalisée** : pour chaque question, la réponse de
   l'élève, la réponse attendue, l'explication, et — seulement si l'élève a
   commis précisément cette erreur — l'erreur révélatrice (« 3,5 placé en
@@ -273,7 +299,68 @@ niveau franc qu'une fausse précision.
   même source de données, seule la présentation est dupliquée, jamais un
   calcul.
 
-### §7.3 Les cinq grands objectifs
+### §7.3 Les chantiers et les priorités
+
+Décidé le 10/12/2026, d'abord pour le français 6ème. Les cinq grands
+objectifs (§7.3 bis) manquaient de pertinence : 35 compétences sur 51 ne
+portent qu'une question, si bien qu'une étourderie suffisait à placer un
+chapitre en tête, et l'égalité se départageait par l'ordre du programme. Une
+même confusion se retrouvait éclatée en deux ou trois objectifs, et le texte,
+identique pour tous les enfants, ne disait pas quoi faire.
+
+**Les chantiers.** Les compétences d'un diagnostic sont regroupées en cinq à
+sept chantiers (`chantiers`, §4.1). Un chantier porte plusieurs questions,
+ce qui rend son constat plus fiable que celui d'une compétence isolée.
+
+**Calcul, à la soumission, figé (§6.4).** Pour chaque chantier, sur les
+questions non-défi qui évaluent au moins une de ses compétences :
+
+1. `points` / `points_max` : la somme des points des compétences du chantier,
+   avec leurs poids, comme au §7.1 ; le **taux de réussite** en découle ;
+2. `questions_evaluees` et `questions_ratees` : une question est ratée si
+   elle n'a pas obtenu tous ses points, qu'elle ait été répondue ou non ;
+3. **statut** :
+   - `acquis` si le taux est d'au moins 75 % (seuil du §7.1) ;
+   - sinon `priorite` si **au moins deux questions** du chantier sont
+     ratées ;
+   - sinon `a_surveiller` : une seule question ratée peut être une
+     étourderie, et ne justifie pas d'alerter la famille.
+4. **rang des priorités** : les chantiers prioritaires (§4.1) d'abord, puis
+   le taux de réussite croissant, puis l'ordre du chantier. On ne garde que
+   les **trois** premiers ; les priorités suivantes deviennent
+   `a_surveiller`.
+
+**Ce que voit la famille** : chaque chantier, son taux de réussite et son
+statut écrit en toutes lettres (« acquis », « à surveiller », « à travailler
+en priorité ») — jamais la seule couleur. Rien de plus sur ce point : ni
+pages du livret, ni consigne de travail.
+
+**Ce que voit le personnel** (tuteur, professeur, administrateur — fiche
+élève §10, et PDF du personnel) : la même liste, et pour chaque chantier en
+priorité ou à surveiller :
+
+- les questions ratées, par leur numéro au sujet (« P2 3, P2 4 »), et
+  l'erreur révélatrice de chacune quand l'élève a répondu (même règle que la
+  correction : une case vide ne prouve aucune confusion) ;
+- **« Exercez-vous dans le livret Parkours, pages … »** : les pages
+  (`competences.livret_pages`) des compétences du chantier qui ont une
+  question ratée, chaque plage citée une seule fois. Plus tard : un lien vers
+  le PDF du livret.
+
+Les pages du livret ne sont **pas figées** : elles sont lues au moment de
+l'affichage. C'est le seul élément du bilan dans ce cas, et c'est voulu : un
+tuteur a besoin de la pagination du livret qu'il a entre les mains, pas de
+celle de l'édition en vigueur le jour du diagnostic.
+
+Aucun chantier en priorité : on le dit (« aucun chantier à travailler en
+priorité »), et l'on garde la liste des chantiers à surveiller s'il y en a.
+
+### §7.3 bis Les cinq grands objectifs — ancien calcul
+
+S'applique aux diagnostics qui n'ont pas encore de chantiers (les
+mathématiques 6ème au 10/12/2026), et reste affiché pour les passations
+soumises avant le passage aux chantiers.
+
 Dérivés à la soumission, jamais saisis à la main :
 
 1. candidats = les compétences dont le niveau n'est pas « maîtrisé » ;
@@ -370,7 +457,8 @@ Compte à rôle `professeur`, créé par l'admin (§11.4). Écran unique :
   casse et aux accents, qui cherche aussi sur l'établissement et l'email du
   parent ; résultats triés par date de passation décroissante ;
 - la **fiche élève** : ses passations, et pour chacune le score global, le
-  score par partie, la grille par compétence, les cinq objectifs, les réponses
+  score par partie, la grille par compétence, les chantiers avec les pages du
+  livret Parkours (§7.3) — ou les cinq objectifs (§7.3 bis) —, les réponses
   rédigées non notées (§5.6), le temps passé, et le PDF.
 
 Le professeur a un accès **en lecture** à toutes les passations. Il ne peut ni
@@ -572,3 +660,8 @@ puis **arrêt et accord explicite** avant la suivante.
    colonne « erreur révélatrice » (le sujet de maths en a une). Les
    explications de correction seront rédigées à l'import et entreront en
    `a_verifier` pour relecture (§4.4).
+7. **Chantiers des mathématiques 6ème** (§7.3) : regroupement à valider,
+   pages du livret Parkours à fournir, chantiers prioritaires à désigner.
+8. **Ce que la famille voit encore du bilan** une fois les chantiers en
+   place : la grille par compétence et la correction question par question
+   restent-elles ? (§7.2)

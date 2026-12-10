@@ -1,0 +1,140 @@
+{
+  "diagnostic": "francais-6e-v1",
+  "source": "pages fournies le 10/12/2026 (livret Parkours 6ème – entrée en 5ème)",
+  "chantiers": [
+    {
+      "code": "fr-lecture",
+      "libelle": "Lecture et compréhension",
+      "ordre": 1,
+      "prioritaire": false
+    },
+    {
+      "code": "fr-mots-role",
+      "libelle": "Les mots et leur rôle dans la phrase",
+      "ordre": 2,
+      "prioritaire": true
+    },
+    {
+      "code": "fr-phrase-complexe",
+      "libelle": "La phrase complexe et les liens logiques",
+      "ordre": 3,
+      "prioritaire": true
+    },
+    {
+      "code": "fr-conjugaison",
+      "libelle": "Conjugaison",
+      "ordre": 4,
+      "prioritaire": true
+    },
+    {
+      "code": "fr-orthographe",
+      "libelle": "Orthographe grammaticale",
+      "ordre": 5,
+      "prioritaire": false
+    },
+    {
+      "code": "fr-vocabulaire",
+      "libelle": "Vocabulaire",
+      "ordre": 6,
+      "prioritaire": false
+    }
+  ],
+  "competences": {
+    "comp-explicites": {
+      "chantier": "fr-lecture",
+      "livretPages": "101"
+    },
+    "comp-inferences": {
+      "chantier": "fr-lecture",
+      "livretPages": "101"
+    },
+    "comp-vocabulaire-contexte": {
+      "chantier": "fr-lecture",
+      "livretPages": "88"
+    },
+    "comp-personnification": {
+      "chantier": "fr-lecture",
+      "livretPages": "98"
+    },
+    "gr-classes": {
+      "chantier": "fr-mots-role",
+      "livretPages": "13 à 29"
+    },
+    "gr-sujet-verbe-cod": {
+      "chantier": "fr-mots-role",
+      "livretPages": "30 à 42"
+    },
+    "gr-complements-circ": {
+      "chantier": "fr-mots-role",
+      "livretPages": "30 à 42"
+    },
+    "gr-phrase-simple-complexe": {
+      "chantier": "fr-phrase-complexe",
+      "livretPages": "43"
+    },
+    "gr-conjonctions": {
+      "chantier": "fr-phrase-complexe",
+      "livretPages": "43 à 58"
+    },
+    "gr-juxta-coord": {
+      "chantier": "fr-phrase-complexe",
+      "livretPages": "43 à 58"
+    },
+    "gr-connecteurs": {
+      "chantier": "fr-phrase-complexe",
+      "livretPages": "43 à 58"
+    },
+    "cj-imparfait": {
+      "chantier": "fr-conjugaison",
+      "livretPages": "63 à 76"
+    },
+    "cj-imparfait-passe-simple": {
+      "chantier": "fr-conjugaison",
+      "livretPages": "63 à 76"
+    },
+    "cj-futur": {
+      "chantier": "fr-conjugaison",
+      "livretPages": "63 à 76"
+    },
+    "cj-passe-compose": {
+      "chantier": "fr-conjugaison",
+      "livretPages": "63 à 76"
+    },
+    "cj-conditionnel": {
+      "chantier": "fr-conjugaison",
+      "livretPages": "63 à 76"
+    },
+    "or-groupe-nominal": {
+      "chantier": "fr-orthographe",
+      "livretPages": "76 à 87"
+    },
+    "or-sujet-verbe": {
+      "chantier": "fr-orthographe",
+      "livretPages": "76 à 87"
+    },
+    "or-participe-passe": {
+      "chantier": "fr-orthographe",
+      "livretPages": "76 à 87"
+    },
+    "or-homophones": {
+      "chantier": "fr-orthographe",
+      "livretPages": "89 à 95"
+    },
+    "vo-prefixes": {
+      "chantier": "fr-vocabulaire",
+      "livretPages": "89 à 95"
+    },
+    "vo-familles": {
+      "chantier": "fr-vocabulaire",
+      "livretPages": "89 à 95"
+    },
+    "vo-synonymes": {
+      "chantier": "fr-vocabulaire",
+      "livretPages": "89 à 95"
+    },
+    "vo-polysemie": {
+      "chantier": "fr-vocabulaire",
+      "livretPages": "89 à 95"
+    }
+  }
+}
