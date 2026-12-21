@@ -1,0 +1,1665 @@
+{
+ "matiere": "francais",
+ "niveau": "5e",
+ "version": 1,
+ "titre": "Diagnostic de français — Entrée en 5ème",
+ "dureeIndicativeMin": 40,
+ "consigneGenerale": "Réponds seul aux questions, sans utiliser ton cahier ni demander d'aide. Lis attentivement chaque consigne. Pour les questions à choix, une seule réponse est attendue, sauf indication contraire. Les questions « Défi » sont plus difficiles : fais-les si tu as le temps, elles sont comptées à part.",
+ "competences": [
+  {
+   "code": "comp-genre-forme",
+   "domaine": "Compréhension",
+   "libelle": "Identifier le genre et la forme d'un texte",
+   "objectif": "Revoir ce qui caractérise un poème : vers, strophes et disposition des rimes",
+   "chapitre": "Le texte poétique"
+  },
+  {
+   "code": "comp-sens",
+   "domaine": "Compréhension",
+   "libelle": "Comprendre le thème et la position du locuteur",
+   "objectif": "S'entraîner à dégager le thème d'un texte et l'attitude de celui qui parle, en lisant les négations et les mots de liaison",
+   "chapitre": "Lecture et compréhension"
+  },
+  {
+   "code": "comp-figures",
+   "domaine": "Compréhension",
+   "libelle": "Reconnaître une figure de style",
+   "objectif": "Revoir la comparaison, la métaphore et la personnification, et ce qu'elles apportent au texte",
+   "chapitre": "Les figures de style"
+  },
+  {
+   "code": "gr-ponctuation",
+   "domaine": "Grammaire",
+   "libelle": "Ponctuer une phrase complexe",
+   "objectif": "Revoir le rôle de la virgule, du point-virgule et des deux-points",
+   "chapitre": "La ponctuation"
+  },
+  {
+   "code": "gr-phrase-verbale",
+   "domaine": "Grammaire",
+   "libelle": "Distinguer phrase verbale et phrase non verbale",
+   "objectif": "Revoir ce qui fait une phrase verbale : la présence d'un verbe conjugué",
+   "chapitre": "Phrase verbale et non verbale"
+  },
+  {
+   "code": "gr-types-phrases",
+   "domaine": "Grammaire",
+   "libelle": "Transformer une phrase selon son type",
+   "objectif": "Revoir les types de phrases : déclarative, interrogative, injonctive",
+   "chapitre": "Les types de phrases"
+  },
+  {
+   "code": "gr-phrase-complexe",
+   "domaine": "Grammaire",
+   "libelle": "Analyser une phrase complexe",
+   "objectif": "S'entraîner à compter les propositions et à dire comment elles sont reliées",
+   "chapitre": "Phrase simple et phrase complexe"
+  },
+  {
+   "code": "gr-classes",
+   "domaine": "Grammaire",
+   "libelle": "Identifier les classes grammaticales",
+   "objectif": "Revoir les classes de mots, en particulier l'adverbe, l'adjectif et la conjonction",
+   "chapitre": "Les classes grammaticales"
+  },
+  {
+   "code": "gr-fonctions",
+   "domaine": "Grammaire",
+   "libelle": "Identifier les fonctions dans la phrase",
+   "objectif": "S'entraîner à distinguer le COD, l'attribut du sujet et les compléments circonstanciels",
+   "chapitre": "Les fonctions grammaticales"
+  },
+  {
+   "code": "cj-imparfait-ps",
+   "domaine": "Conjugaison",
+   "libelle": "Employer l'imparfait et le passé simple dans un récit",
+   "objectif": "Revoir l'emploi des temps du récit : l'imparfait pour le décor, le passé simple pour les actions",
+   "chapitre": "Les temps du récit"
+  },
+  {
+   "code": "cj-futur",
+   "domaine": "Conjugaison",
+   "libelle": "Conjuguer au futur simple",
+   "objectif": "Revoir les terminaisons du futur simple et le radical des verbes du 3e groupe",
+   "chapitre": "Le futur simple"
+  },
+  {
+   "code": "cj-conditionnel",
+   "domaine": "Conjugaison",
+   "libelle": "Conjuguer au conditionnel présent",
+   "objectif": "Revoir la formation du conditionnel : radical du futur et terminaisons de l'imparfait",
+   "chapitre": "Le conditionnel présent"
+  },
+  {
+   "code": "cj-imperatif",
+   "domaine": "Conjugaison",
+   "libelle": "Conjuguer à l'impératif présent",
+   "objectif": "Revoir l'impératif des verbes du 3e groupe, sans -s à confondre avec le présent",
+   "chapitre": "L'impératif présent"
+  },
+  {
+   "code": "cj-temps-composes",
+   "domaine": "Conjugaison",
+   "libelle": "Identifier les temps composés",
+   "objectif": "Revoir la formation des temps composés : le temps de l'auxiliaire donne le nom du temps",
+   "chapitre": "Les temps composés"
+  },
+  {
+   "code": "cj-modes",
+   "domaine": "Conjugaison",
+   "libelle": "Identifier les modes non personnels",
+   "objectif": "Revoir l'infinitif, le participe présent et le gérondif",
+   "chapitre": "Les modes non personnels"
+  },
+  {
+   "code": "or-accords-gn",
+   "domaine": "Orthographe",
+   "libelle": "Accorder dans le groupe nominal",
+   "objectif": "S'entraîner à trouver le genre et le nombre du nom pour accorder déterminant et adjectifs",
+   "chapitre": "Les accords dans le groupe nominal"
+  },
+  {
+   "code": "or-participe-passe",
+   "domaine": "Orthographe",
+   "libelle": "Accorder le participe passé employé avec être",
+   "objectif": "Revoir l'accord du participe passé avec le sujet quand l'auxiliaire est être",
+   "chapitre": "L'accord du participe passé"
+  },
+  {
+   "code": "or-homophones",
+   "domaine": "Orthographe",
+   "libelle": "Distinguer les homophones grammaticaux",
+   "objectif": "Revoir son/sont, a/à, et/est et le remplacement qui permet de les distinguer",
+   "chapitre": "Les homophones grammaticaux"
+  },
+  {
+   "code": "vo-formation",
+   "domaine": "Vocabulaire",
+   "libelle": "Distinguer mot dérivé et mot composé",
+   "objectif": "Revoir la formation des mots : dérivation (préfixe, suffixe) et composition",
+   "chapitre": "La formation des mots"
+  },
+  {
+   "code": "vo-synonymes-antonymes",
+   "domaine": "Vocabulaire",
+   "libelle": "Trouver un synonyme et un antonyme",
+   "objectif": "S'entraîner à chercher un synonyme ou un antonyme de la même classe grammaticale",
+   "chapitre": "Synonymes et antonymes"
+  }
+ ],
+ "parties": [
+  {
+   "titre": "Compréhension et analyse de texte",
+   "dureeMin": 7,
+   "consigne": "Lis attentivement le poème, puis réponds aux questions. Tu peux revenir au texte autant de fois que tu veux.",
+   "titreSupport": "Le départ",
+   "texteSupport": "Je regarde au loin la route qui s'étire,\nDerrière moi, les murs de la maison.\nUn vent léger vient doucement me dire\nQu'il est temps de partir à l'horizon.\n\nJe n'ai pas peur des chemins inconnus,\nNi des nuits froides, ni des jours sans lumière.\nJe garderai les souvenirs que j'ai eus,\nMais je veux découvrir d'autres terres.",
+   "questions": [
+    {
+     "numeroExterne": "p1q1",
+     "numeroAffiche": "1",
+     "type": "choix_unique",
+     "enonce": "Quel est le genre de ce texte ?",
+     "competences": [
+      "comp-genre-forme"
+     ],
+     "explication": "Le texte est écrit en vers, regroupés en strophes, avec des rimes : c'est un poème. Une fable est aussi écrite en vers, mais elle raconte une histoire, souvent avec des animaux, et se termine par une morale.",
+     "erreurRevelatrice": "Choisir « une fable » : tout texte en vers est rangé parmi les fables, sans vérifier s'il raconte une histoire et s'il donne une morale.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Un roman"
+      },
+      {
+       "lettre": "B",
+       "libelle": "Un poème",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "C",
+       "libelle": "Une pièce de théâtre"
+      },
+      {
+       "lettre": "D",
+       "libelle": "Une fable"
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p1q2",
+     "numeroAffiche": "2",
+     "type": "choix_unique",
+     "enonce": "Comment ce texte est-il construit ?",
+     "competences": [
+      "comp-genre-forme"
+     ],
+     "explication": "Le texte compte deux strophes de quatre vers : deux quatrains. Les rimes alternent : « s'étire » rime avec « dire », « maison » avec « horizon » (ABAB). Ce sont des rimes croisées. Des rimes suivies se suivraient deux à deux (AABB).",
+     "erreurRevelatrice": "Choisir « rimes suivies » : les rimes sont repérées, mais leur disposition (ABAB ou AABB) n'est pas vérifiée.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Deux quatrains aux rimes croisées",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "B",
+       "libelle": "Deux quatrains aux rimes suivies"
+      },
+      {
+       "lettre": "C",
+       "libelle": "Un sonnet"
+      },
+      {
+       "lettre": "D",
+       "libelle": "Deux paragraphes en prose"
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p1q3",
+     "numeroAffiche": "3",
+     "type": "choix_unique",
+     "enonce": "Quel est le thème principal du poème ?",
+     "competences": [
+      "comp-sens"
+     ],
+     "explication": "Le locuteur regarde « la route qui s'étire », sent qu'« il est temps de partir » et veut « découvrir d'autres terres » : le poème parle d'un départ vers l'inconnu. La maison est derrière lui : il la quitte, il n'y revient pas.",
+     "erreurRevelatrice": "Choisir « le retour à la maison » : un mot du texte (« la maison ») est retenu sans tenir compte de ce qu'on en dit (« derrière moi »).",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "La peur de la nuit"
+      },
+      {
+       "lettre": "B",
+       "libelle": "Le départ vers l'inconnu",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "C",
+       "libelle": "Le retour à la maison"
+      },
+      {
+       "lettre": "D",
+       "libelle": "Une tempête en mer"
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p1q4",
+     "numeroAffiche": "4",
+     "type": "choix_unique",
+     "enonce": "Quelle est l'attitude du locuteur face au départ ?",
+     "competences": [
+      "comp-sens"
+     ],
+     "explication": "Il affirme : « Je n'ai pas peur des chemins inconnus » et « je veux découvrir d'autres terres » : il part avec confiance. Mais il « garder[a] les souvenirs » : il n'oublie pas ce qu'il quitte.",
+     "erreurRevelatrice": "Choisir « il a peur » : le mot « peur » est repéré, mais la négation « je n'ai pas peur » n'est pas prise en compte.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Il a peur et voudrait rester."
+      },
+      {
+       "lettre": "B",
+       "libelle": "Il part avec confiance, sans oublier son passé.",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "C",
+       "libelle": "Il regrette déjà sa décision."
+      },
+      {
+       "lettre": "D",
+       "libelle": "Le départ lui est indifférent."
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p1q5",
+     "numeroAffiche": "5",
+     "type": "saisie_courte",
+     "enonce": "Dans la dernière strophe, quel mot marque l'opposition entre ce que le locuteur garde et ce qu'il cherche ? Écris ce seul mot.",
+     "competences": [
+      "comp-sens"
+     ],
+     "explication": "« Je garderai les souvenirs que j'ai eus, / Mais je veux découvrir d'autres terres. » La conjonction de coordination « mais » oppose le passé que l'on garde et l'avenir que l'on cherche.",
+     "erreurRevelatrice": "Écrire « ni » : la conjonction de la strophe est repérée, mais « ni » ajoute des éléments à une liste, il n'oppose rien.",
+     "champs": [
+      {
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "mais"
+       ]
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p1q6",
+     "numeroAffiche": "6",
+     "type": "choix_unique",
+     "enonce": "« Un vent léger vient doucement me dire / Qu'il est temps de partir à l'horizon. » Quelle figure de style l'auteur utilise-t-il ?",
+     "competences": [
+      "comp-figures"
+     ],
+     "explication": "Le vent « vient [...] me dire » : on lui prête une action humaine, la parole. C'est une personnification. Une comparaison rapprocherait deux éléments avec un outil (comme, tel, pareil à), absent ici.",
+     "erreurRevelatrice": "Choisir « une comparaison » : toute image est appelée comparaison, sans vérifier la présence d'un outil de comparaison.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Une comparaison"
+      },
+      {
+       "lettre": "B",
+       "libelle": "Une personnification",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "C",
+       "libelle": "Une énumération"
+      },
+      {
+       "lettre": "D",
+       "libelle": "Une répétition"
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p1q7",
+     "numeroAffiche": "7",
+     "type": "texte_libre",
+     "enonce": "Explique en une ou deux phrases ce que cette personnification apporte au poème.",
+     "competences": [
+      "comp-figures"
+     ],
+     "explication": "Exemple de réponse : en faisant parler le vent, le poète transforme un simple souffle en messager. Le départ semble encouragé par la nature elle-même : ce n'est plus seulement une décision, c'est un appel. Cette question n'est pas notée : ton professeur la lira.",
+     "champs": [
+      {
+       "libelle": "Ta réponse",
+       "typeSaisie": "libre",
+       "points": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Grammaire",
+   "dureeMin": 13,
+   "questions": [
+    {
+     "numeroExterne": "p2q1",
+     "numeroAffiche": "1",
+     "section": "A. La ponctuation",
+     "type": "choix_unique",
+     "enonce": "« Le vent soufflait depuis le matin ; les arbres pliaient sous les rafales, quelques passants pressaient le pas, mais Julien avançait tranquillement ▢ il savait que la tempête ne durerait pas. » Quel signe faut-il placer à la place du carré ? La fin de la phrase explique pourquoi Julien reste tranquille.",
+     "competences": [
+      "gr-ponctuation"
+     ],
+     "explication": "Les deux-points annoncent une explication ou une cause : « il savait que la tempête ne durerait pas » explique pourquoi Julien avance tranquillement.",
+     "erreurRevelatrice": "Choisir la virgule : les deux propositions sont simplement juxtaposées, sans voir que la seconde explique la première.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Une virgule"
+      },
+      {
+       "lettre": "B",
+       "libelle": "Un point-virgule"
+      },
+      {
+       "lettre": "C",
+       "libelle": "Les deux-points",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "D",
+       "libelle": "Un point d'exclamation"
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p2q2",
+     "numeroAffiche": "2",
+     "section": "A. La ponctuation",
+     "type": "choix_unique",
+     "enonce": "Quelle phrase est correctement ponctuée ?",
+     "competences": [
+      "gr-ponctuation"
+     ],
+     "explication": "Le point-virgule sépare deux propositions liées par le sens (le vent, puis ses effets). Les virgules séparent les propositions juxtaposées et se placent devant « mais », jamais après. On ne coupe jamais un sujet de son verbe (« quelques passants ; pressaient »).",
+     "erreurRevelatrice": "Placer la virgule après « mais » au lieu d'avant : la conjonction est séparée de la proposition qu'elle introduit.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Le vent soufflait, depuis le matin les arbres pliaient sous les rafales quelques passants pressaient le pas mais, Julien avançait tranquillement."
+      },
+      {
+       "lettre": "B",
+       "libelle": "Le vent soufflait depuis le matin ; les arbres pliaient sous les rafales, quelques passants pressaient le pas, mais Julien avançait tranquillement.",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "C",
+       "libelle": "Le vent soufflait depuis le matin les arbres pliaient sous les rafales ; quelques passants ; pressaient le pas mais Julien avançait tranquillement."
+      },
+      {
+       "lettre": "D",
+       "libelle": "Le vent soufflait depuis le matin : les arbres : pliaient sous les rafales, quelques passants pressaient le pas, mais : Julien avançait tranquillement."
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p2q3",
+     "numeroAffiche": "3",
+     "section": "B. Les classes grammaticales",
+     "type": "saisie_courte",
+     "enonce": "Indique la classe grammaticale du mot entre crochets.",
+     "competences": [
+      "gr-classes"
+     ],
+     "explication": "« oiseaux » est un nom commun. « rapidement » est un adverbe : il précise le verbe « court » et ne s'accorde pas. « Demain » est aussi un adverbe (de temps) : il est invariable et situe l'action dans le temps.",
+     "erreurRevelatrice": "Classer « Demain » parmi les noms : le mot désigne un moment, et il est rangé d'après ce qu'il évoque plutôt que d'après son fonctionnement (il est invariable et complète la phrase).",
+     "champs": [
+      {
+       "libelle": "Les [oiseaux] chantent au lever du soleil.",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "nom",
+        "nom commun"
+       ]
+      },
+      {
+       "libelle": "Elle court [rapidement] pour attraper le bus.",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "adverbe",
+        "adverbe de maniere"
+       ]
+      },
+      {
+       "libelle": "[Demain], nous partirons en vacances.",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "adverbe",
+        "adverbe de temps"
+       ]
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p2q4",
+     "numeroAffiche": "4",
+     "section": "B. Les classes grammaticales",
+     "type": "saisie_courte",
+     "enonce": "Indique la classe grammaticale du mot entre crochets.",
+     "competences": [
+      "gr-classes"
+     ],
+     "explication": "« magnifique » est un adjectif qualificatif : il complète le nom « château » et s'accorde avec lui. « mais » est une conjonction de coordination : il relie deux propositions en marquant une opposition.",
+     "erreurRevelatrice": "Classer « mais » parmi les adverbes : tout mot invariable est rangé dans la même catégorie, sans voir que « mais » relie deux propositions.",
+     "champs": [
+      {
+       "libelle": "Le [magnifique] château dominait la vallée.",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "adjectif",
+        "adjectif qualificatif"
+       ]
+      },
+      {
+       "libelle": "Il voulait sortir, [mais] il pleuvait.",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "conjonction de coordination",
+        "conjonction"
+       ]
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p2q5",
+     "numeroAffiche": "5",
+     "section": "C. Les fonctions grammaticales",
+     "type": "choix_unique",
+     "enonce": "« Chaque matin, le boulanger prépare de délicieux croissants dans sa boutique. » Quelle est la fonction de « Chaque matin » ?",
+     "competences": [
+      "gr-fonctions"
+     ],
+     "explication": "« Chaque matin » indique quand le boulanger prépare les croissants. On peut le déplacer ou le supprimer : c'est un complément circonstanciel de temps.",
+     "erreurRevelatrice": "Répondre « sujet » : le groupe placé en tête de phrase est pris pour le sujet, sans chercher qui fait l'action (« le boulanger »).",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Sujet"
+      },
+      {
+       "lettre": "B",
+       "libelle": "Complément d'objet direct"
+      },
+      {
+       "lettre": "C",
+       "libelle": "Complément circonstanciel de temps",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "D",
+       "libelle": "Attribut du sujet"
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p2q6",
+     "numeroAffiche": "6",
+     "section": "C. Les fonctions grammaticales",
+     "type": "choix_unique",
+     "enonce": "« Chaque matin, le boulanger prépare de délicieux croissants dans sa boutique. » Quelle est la fonction de « de délicieux croissants » ?",
+     "competences": [
+      "gr-fonctions"
+     ],
+     "explication": "Le boulanger prépare quoi ? « de délicieux croissants » : le groupe répond à la question « quoi ? » sans préposition. C'est le complément d'objet direct.",
+     "erreurRevelatrice": "Répondre « complément d'objet indirect » : le « de » du déterminant (« de délicieux ») est pris pour une préposition.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Complément d'objet direct",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "B",
+       "libelle": "Complément circonstanciel de lieu"
+      },
+      {
+       "lettre": "C",
+       "libelle": "Sujet"
+      },
+      {
+       "lettre": "D",
+       "libelle": "Complément d'objet indirect"
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p2q7",
+     "numeroAffiche": "7",
+     "section": "C. Les fonctions grammaticales",
+     "type": "choix_unique",
+     "enonce": "« Les jeunes musiciens semblaient heureux après le concert et saluaient leur professeur avec enthousiasme. » Quelle est la fonction de « heureux » ?",
+     "competences": [
+      "gr-fonctions"
+     ],
+     "explication": "« semblaient » est un verbe d'état : ce qui le suit donne une qualité au sujet « Les jeunes musiciens ». « heureux » est attribut du sujet, et s'accorde avec lui.",
+     "erreurRevelatrice": "Répondre « complément d'objet direct » : tout mot placé après le verbe est pris pour un COD, sans remarquer que « sembler » est un verbe d'état.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Complément d'objet direct"
+      },
+      {
+       "lettre": "B",
+       "libelle": "Épithète"
+      },
+      {
+       "lettre": "C",
+       "libelle": "Attribut du sujet",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "D",
+       "libelle": "Complément circonstanciel de manière"
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p2q8",
+     "numeroAffiche": "8",
+     "section": "C. Les fonctions grammaticales",
+     "type": "choix_unique",
+     "enonce": "« Les jeunes musiciens semblaient heureux après le concert et saluaient leur professeur avec enthousiasme. » Quelle est la fonction de « avec enthousiasme » ?",
+     "competences": [
+      "gr-fonctions"
+     ],
+     "explication": "« avec enthousiasme » dit comment les musiciens saluent leur professeur. On peut le supprimer : c'est un complément circonstanciel de manière.",
+     "erreurRevelatrice": "Répondre « complément d'objet indirect » : le groupe commence par une préposition, et toute préposition est prise pour la marque d'un COI.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Complément d'objet indirect"
+      },
+      {
+       "lettre": "B",
+       "libelle": "Complément circonstanciel de manière",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "C",
+       "libelle": "Complément circonstanciel de lieu"
+      },
+      {
+       "lettre": "D",
+       "libelle": "Attribut du sujet"
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p2q9",
+     "numeroAffiche": "9",
+     "section": "D. Phrases verbales et non verbales",
+     "type": "choix_unique",
+     "enonce": "Laquelle de ces phrases est une phrase verbale ?",
+     "competences": [
+      "gr-phrase-verbale"
+     ],
+     "explication": "Une phrase verbale est construite autour d'un verbe conjugué. Seule « L'équipe locale a subi une défaite surprenante » en contient un : « a subi ». Les autres, comme les titres de journaux, n'en ont pas.",
+     "erreurRevelatrice": "Choisir une phrase non verbale parce qu'elle décrit une action (« incendie », « disparition ») : un nom d'action est confondu avec un verbe.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Incendie spectaculaire dans la forêt."
+      },
+      {
+       "lettre": "B",
+       "libelle": "Une nouvelle bibliothèque au centre-ville."
+      },
+      {
+       "lettre": "C",
+       "libelle": "L'équipe locale a subi une défaite surprenante.",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "D",
+       "libelle": "Disparition inquiétante d'un randonneur."
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p2q10",
+     "numeroAffiche": "10",
+     "section": "D. Phrases verbales et non verbales",
+     "type": "choix_unique",
+     "enonce": "Quelle phrase verbale reprend le sens de « Disparition inquiétante d'un randonneur » ?",
+     "competences": [
+      "gr-phrase-verbale"
+     ],
+     "explication": "Il faut un verbe conjugué : « a disparu », « inquiète ». Ajouter un déterminant ne suffit pas : « La disparition inquiétante d'un randonneur » reste une phrase non verbale.",
+     "erreurRevelatrice": "Choisir « La disparition inquiétante d'un randonneur » : on pense qu'il suffit d'ajouter un déterminant pour faire une phrase verbale.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "La disparition inquiétante d'un randonneur."
+      },
+      {
+       "lettre": "B",
+       "libelle": "Un randonneur a disparu, et sa disparition inquiète.",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "C",
+       "libelle": "Un randonneur inquiétant disparu."
+      },
+      {
+       "lettre": "D",
+       "libelle": "Disparu, un randonneur inquiétant."
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p2q11",
+     "numeroAffiche": "11",
+     "section": "E. Les types de phrases",
+     "type": "choix_unique",
+     "enonce": "« Vous fermez la porte. » Quelle est la version interrogative de cette phrase ?",
+     "competences": [
+      "gr-types-phrases"
+     ],
+     "explication": "La phrase interrogative pose une question : sujet inversé et trait d'union (« Fermez-vous »), point d'interrogation. « Fermez la porte. » est injonctive ; « Vous ne fermez pas la porte. » est une phrase négative, toujours déclarative.",
+     "erreurRevelatrice": "Choisir la phrase négative : le type de phrase (déclaratif, interrogatif, injonctif) est confondu avec la forme (affirmative, négative).",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Fermez la porte."
+      },
+      {
+       "lettre": "B",
+       "libelle": "Fermez-vous la porte ?",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "C",
+       "libelle": "Vous fermez la porte !"
+      },
+      {
+       "lettre": "D",
+       "libelle": "Vous ne fermez pas la porte."
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p2q12",
+     "numeroAffiche": "12",
+     "section": "E. Les types de phrases",
+     "type": "choix_unique",
+     "enonce": "« Les enfants ont terminé leur repas. » Quelle est la version injonctive de cette phrase ?",
+     "competences": [
+      "gr-types-phrases"
+     ],
+     "explication": "La phrase injonctive donne un ordre ou un conseil : le verbe est à l'impératif (« terminez »), et on s'adresse aux enfants.",
+     "erreurRevelatrice": "Choisir la phrase interrogative : la transformation est faite, mais vers le mauvais type.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Les enfants, terminez votre repas.",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "B",
+       "libelle": "Les enfants ont-ils terminé leur repas ?"
+      },
+      {
+       "lettre": "C",
+       "libelle": "Les enfants n'ont pas terminé leur repas."
+      },
+      {
+       "lettre": "D",
+       "libelle": "Les enfants terminent leur repas."
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p2q13",
+     "numeroAffiche": "13",
+     "type": "saisie_courte",
+     "enonce": "« Le train entre en gare et les voyageurs se lèvent. » Combien cette phrase contient-elle de propositions ?",
+     "competences": [
+      "gr-phrase-complexe"
+     ],
+     "explication": "Il y a autant de propositions que de verbes conjugués : « entre » et « se lèvent ». La phrase contient deux propositions : c'est une phrase complexe.",
+     "erreurRevelatrice": "Répondre 1 : la phrase est vue comme un seul bloc, sans compter les verbes conjugués.",
+     "champs": [
+      {
+       "typeSaisie": "nombre",
+       "reponsesAcceptees": [
+        "2"
+       ]
+      }
+     ],
+     "section": "F. Phrases simples et phrases complexes"
+    },
+    {
+     "numeroExterne": "p2q14",
+     "numeroAffiche": "14",
+     "section": "F. Phrases simples et phrases complexes",
+     "type": "choix_unique",
+     "enonce": "« Les élèves rangèrent leurs affaires, la cloche sonna. » Comment les deux propositions sont-elles reliées ?",
+     "competences": [
+      "gr-phrase-complexe"
+     ],
+     "explication": "Les deux propositions sont séparées par une virgule, sans mot de liaison : elles sont juxtaposées. Avec « et », « mais », « car »... elles seraient coordonnées.",
+     "erreurRevelatrice": "Répondre « coordonnées » : la virgule est prise pour un mot de liaison.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Elles sont juxtaposées.",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "B",
+       "libelle": "Elles sont coordonnées."
+      },
+      {
+       "lettre": "C",
+       "libelle": "Elles sont subordonnées."
+      },
+      {
+       "lettre": "D",
+       "libelle": "Ce n'est pas une phrase complexe."
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p2q15",
+     "numeroAffiche": "15",
+     "section": "F. Phrases simples et phrases complexes",
+     "type": "choix_unique",
+     "enonce": "« Les élèves rangèrent leurs affaires quand la cloche sonna. » Comment les deux propositions sont-elles reliées ?",
+     "competences": [
+      "gr-phrase-complexe"
+     ],
+     "explication": "« quand » introduit une proposition qui dépend de l'autre et ne peut pas rester seule : « quand la cloche sonna » est subordonnée à « Les élèves rangèrent leurs affaires ».",
+     "erreurRevelatrice": "Répondre « coordonnées » : « quand » est pris pour une conjonction de coordination, alors qu'il introduit une proposition subordonnée.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Elles sont juxtaposées."
+      },
+      {
+       "lettre": "B",
+       "libelle": "Elles sont coordonnées."
+      },
+      {
+       "lettre": "C",
+       "libelle": "Elles sont subordonnées.",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "D",
+       "libelle": "Ce n'est pas une phrase complexe."
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p2q16",
+     "numeroAffiche": "16",
+     "section": "F. Phrases simples et phrases complexes",
+     "type": "texte_libre",
+     "enonce": "Transforme la phrase simple « Le train entre en gare. » en phrase complexe, en lui ajoutant une proposition. Puis précise si ta nouvelle proposition est juxtaposée, coordonnée ou subordonnée.",
+     "competences": [
+      "gr-phrase-complexe"
+     ],
+     "explication": "Exemples : « Le train entre en gare, les voyageurs se lèvent. » (juxtaposée) ; « Le train entre en gare et les voyageurs se lèvent. » (coordonnée) ; « Le train entre en gare alors que la nuit tombe. » (subordonnée). Plusieurs réponses sont possibles : cette question n'est pas notée, ton professeur la lira.",
+     "champs": [
+      {
+       "libelle": "Ta phrase et ta précision",
+       "typeSaisie": "libre",
+       "points": 0
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p2defi1",
+     "numeroAffiche": "Défi",
+     "section": "G. Pour aller plus loin",
+     "type": "choix_unique",
+     "estDefi": true,
+     "enonce": "« Les élèves organisent une collecte de vêtements. » Quelle phrase est la même phrase à la voix passive, au même temps ?",
+     "explication": "À la voix passive, le COD devient sujet, et le verbe se construit avec l'auxiliaire être conjugué au temps de départ : « organisent » (présent) donne « est organisée ». « a été organisée » serait du passé composé.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Une collecte de vêtements a été organisée par les élèves."
+      },
+      {
+       "lettre": "B",
+       "libelle": "Une collecte de vêtements est organisée par les élèves.",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "C",
+       "libelle": "Une collecte de vêtements était organisée par les élèves."
+      },
+      {
+       "lettre": "D",
+       "libelle": "Les élèves sont organisés par une collecte de vêtements."
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p2defi2",
+     "numeroAffiche": "Défi",
+     "section": "G. Pour aller plus loin",
+     "type": "choix_unique",
+     "estDefi": true,
+     "enonce": "Paul m'a demandé : « Pourquoi n'es-tu pas venu hier ? » Quelle est la bonne transposition au discours indirect ?",
+     "explication": "Au discours indirect, la question devient une proposition sans point d'interrogation ni inversion ; « tu » devient « je » ; le passé composé devient plus-que-parfait (« n'étais pas venu ») parce que le verbe introducteur est au passé ; « hier » devient « la veille ».",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Paul m'a demandé pourquoi n'es-tu pas venu hier."
+      },
+      {
+       "lettre": "B",
+       "libelle": "Paul m'a demandé pourquoi je n'étais pas venu la veille.",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "C",
+       "libelle": "Paul m'a demandé pourquoi je ne suis pas venu hier ?"
+      },
+      {
+       "lettre": "D",
+       "libelle": "Paul m'a demandé : pourquoi je n'étais pas venu la veille."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Conjugaison",
+   "dureeMin": 10,
+   "questions": [
+    {
+     "numeroExterne": "p3q1",
+     "numeroAffiche": "1",
+     "section": "A. L'imparfait et le passé simple",
+     "type": "saisie_courte",
+     "enonce": "« Le soleil (briller) ... au-dessus des champs. Les voyageurs (marcher) ... depuis plusieurs heures lorsqu'ils (apercevoir) ... une petite maison. Ils (s'approcher) ... et (frapper) ... à la porte. » Conjugue les deux premiers verbes. Ils décrivent le décor et une action qui dure : choisis entre l'imparfait et le passé simple.",
+     "competences": [
+      "cj-imparfait-ps"
+     ],
+     "explication": "Le décor et les actions qui durent, en arrière-plan, sont à l'imparfait : « brillait », « marchaient ».",
+     "erreurRevelatrice": "Écrire « brilla » ou « marchèrent » : le passé simple est employé pour tout le récit, sans distinguer le décor des actions de premier plan.",
+     "champs": [
+      {
+       "libelle": "Le soleil (briller)",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "brillait",
+        "le soleil brillait"
+       ]
+      },
+      {
+       "libelle": "Les voyageurs (marcher)",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "marchaient",
+        "les voyageurs marchaient"
+       ]
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p3q2",
+     "numeroAffiche": "2",
+     "section": "A. L'imparfait et le passé simple",
+     "type": "saisie_courte",
+     "enonce": "« Le soleil (briller) ... au-dessus des champs. Les voyageurs (marcher) ... depuis plusieurs heures lorsqu'ils (apercevoir) ... une petite maison. Ils (s'approcher) ... et (frapper) ... à la porte. » Conjugue maintenant les trois derniers verbes. Ce sont des actions brèves qui font avancer le récit.",
+     "competences": [
+      "cj-imparfait-ps"
+     ],
+     "explication": "Les actions de premier plan, soudaines ou qui se succèdent, sont au passé simple : « aperçurent », « s'approchèrent », « frappèrent ». Au passé simple, les verbes en -er font -èrent à la 3e personne du pluriel ; « apercevoir » fait « aperçurent ».",
+     "erreurRevelatrice": "Écrire « apercevèrent » : la terminaison des verbes en -er est appliquée à un verbe du 3e groupe.",
+     "champs": [
+      {
+       "libelle": "ils (apercevoir)",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "aperçurent",
+        "ils aperçurent"
+       ]
+      },
+      {
+       "libelle": "Ils (s'approcher)",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "s'approchèrent",
+        "ils s'approchèrent"
+       ]
+      },
+      {
+       "libelle": "et (frapper)",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "frappèrent"
+       ]
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p3q3",
+     "numeroAffiche": "3",
+     "section": "B. Le futur simple",
+     "type": "saisie_courte",
+     "enonce": "« La semaine prochaine, nous (visiter) ... le musée. Notre guide nous (expliquer) ... l'histoire des œuvres et nous (découvrir) ... de nombreux artistes. À la fin de la journée, chacun (repartir) ... avec de nouvelles connaissances. » Conjugue les verbes au futur simple.",
+     "competences": [
+      "cj-futur"
+     ],
+     "explication": "Le futur simple se forme sur l'infinitif + -ai, -as, -a, -ons, -ez, -ont : visiterons, expliquera, découvrirons, repartira. « chacun » est un sujet singulier : « repartira ».",
+     "erreurRevelatrice": "Écrire « repartiront » : « chacun » est compris comme un pluriel, parce qu'il désigne plusieurs personnes.",
+     "champs": [
+      {
+       "libelle": "nous (visiter)",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "visiterons",
+        "nous visiterons"
+       ]
+      },
+      {
+       "libelle": "Notre guide nous (expliquer)",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "expliquera"
+       ]
+      },
+      {
+       "libelle": "nous (découvrir)",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "découvrirons",
+        "nous découvrirons"
+       ]
+      },
+      {
+       "libelle": "chacun (repartir)",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "repartira",
+        "chacun repartira"
+       ]
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p3q4",
+     "numeroAffiche": "4",
+     "section": "C. Les temps composés",
+     "type": "choix_unique",
+     "enonce": "« Ils avaient déjà quitté la maison. » À quel temps est le verbe ?",
+     "competences": [
+      "cj-temps-composes"
+     ],
+     "explication": "Auxiliaire « avoir » à l'imparfait (« avaient ») + participe passé (« quitté ») : c'est le plus-que-parfait.",
+     "erreurRevelatrice": "Répondre « passé composé » : le participe passé est repéré, mais le temps de l'auxiliaire (imparfait) n'est pas regardé.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Passé composé"
+      },
+      {
+       "lettre": "B",
+       "libelle": "Plus-que-parfait",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "C",
+       "libelle": "Futur antérieur"
+      },
+      {
+       "lettre": "D",
+       "libelle": "Passé antérieur"
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p3q5",
+     "numeroAffiche": "5",
+     "section": "C. Les temps composés",
+     "type": "choix_unique",
+     "enonce": "« Nous avons découvert un nouveau chemin. » À quel temps est le verbe ?",
+     "competences": [
+      "cj-temps-composes"
+     ],
+     "explication": "Auxiliaire « avoir » au présent (« avons ») + participe passé (« découvert ») : c'est le passé composé.",
+     "erreurRevelatrice": "Répondre « plus-que-parfait » : tous les temps composés du passé sont confondus.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Passé composé",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "B",
+       "libelle": "Plus-que-parfait"
+      },
+      {
+       "lettre": "C",
+       "libelle": "Futur antérieur"
+      },
+      {
+       "lettre": "D",
+       "libelle": "Passé antérieur"
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p3q6",
+     "numeroAffiche": "6",
+     "section": "C. Les temps composés",
+     "type": "choix_unique",
+     "enonce": "« Dès que vous aurez fini, vous pourrez sortir. » À quel temps est le verbe « aurez fini » ?",
+     "competences": [
+      "cj-temps-composes"
+     ],
+     "explication": "Auxiliaire « avoir » au futur (« aurez ») + participe passé (« fini ») : c'est le futur antérieur. Il présente une action qui sera terminée avant une autre action future (« vous pourrez sortir »).",
+     "erreurRevelatrice": "Répondre « passé composé » : la présence d'un participe passé fait penser à une action passée, alors que l'auxiliaire est au futur.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Passé composé"
+      },
+      {
+       "lettre": "B",
+       "libelle": "Plus-que-parfait"
+      },
+      {
+       "lettre": "C",
+       "libelle": "Futur antérieur",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "D",
+       "libelle": "Passé antérieur"
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p3q7",
+     "numeroAffiche": "7",
+     "section": "D. Le conditionnel et l'impératif",
+     "type": "saisie_courte",
+     "enonce": "Conjugue au présent du conditionnel, à la personne indiquée.",
+     "competences": [
+      "cj-conditionnel"
+     ],
+     "explication": "Le conditionnel présent se forme sur le radical du futur + les terminaisons de l'imparfait : je recevr-ais, nous découvrir-ions.",
+     "erreurRevelatrice": "Écrire « je recevrai » : le conditionnel est confondu avec le futur, qui se prononce presque de la même façon.",
+     "champs": [
+      {
+       "libelle": "recevoir, 1re personne du singulier (je)",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "recevrais",
+        "je recevrais"
+       ]
+      },
+      {
+       "libelle": "découvrir, 1re personne du pluriel (nous)",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "découvririons",
+        "nous découvririons"
+       ]
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p3q8",
+     "numeroAffiche": "8",
+     "section": "D. Le conditionnel et l'impératif",
+     "type": "saisie_courte",
+     "enonce": "Conjugue ces verbes du 3e groupe à l'impératif présent, 2e personne du singulier.",
+     "competences": [
+      "cj-imperatif"
+     ],
+     "explication": "À l'impératif, la 2e personne du singulier des verbes du 3e groupe garde la forme du présent, sans pronom : pars, fais, mets.",
+     "erreurRevelatrice": "Écrire « fait » ou « met » : la terminaison de la 3e personne (il fait, il met) est employée à la place de celle de la 2e personne.",
+     "champs": [
+      {
+       "libelle": "partir",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "pars"
+       ]
+      },
+      {
+       "libelle": "faire",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "fais"
+       ]
+      },
+      {
+       "libelle": "mettre",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "mets"
+       ]
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p3q9",
+     "numeroAffiche": "9",
+     "section": "E. Les modes non personnels",
+     "type": "choix_unique",
+     "enonce": "« En courant dans le parc, Léa a aperçu son amie. » À quel mode est « en courant » ?",
+     "competences": [
+      "cj-modes"
+     ],
+     "explication": "« en » + participe présent forme le gérondif : « en courant ». Il indique ici une circonstance (pendant qu'elle courait).",
+     "erreurRevelatrice": "Répondre « participe présent » : la forme en -ant est repérée, sans tenir compte du « en » qui la précède.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Infinitif"
+      },
+      {
+       "lettre": "B",
+       "libelle": "Participe présent"
+      },
+      {
+       "lettre": "C",
+       "libelle": "Gérondif",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "D",
+       "libelle": "Indicatif"
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p3q10",
+     "numeroAffiche": "10",
+     "section": "E. Les modes non personnels",
+     "type": "choix_unique",
+     "enonce": "« Le chien, tremblant de peur, se cachait sous la table. » À quel mode est « tremblant » ?",
+     "competences": [
+      "cj-modes"
+     ],
+     "explication": "« tremblant », sans « en », est un participe présent. Il complète ici le nom « chien ».",
+     "erreurRevelatrice": "Répondre « gérondif » : toute forme en -ant est appelée gérondif.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Infinitif"
+      },
+      {
+       "lettre": "B",
+       "libelle": "Participe présent",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "C",
+       "libelle": "Gérondif"
+      },
+      {
+       "lettre": "D",
+       "libelle": "Indicatif"
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p3q11",
+     "numeroAffiche": "11",
+     "section": "E. Les modes non personnels",
+     "type": "choix_unique",
+     "enonce": "« Il voulait éviter d'être grondé. » À quel mode est le verbe « éviter » ?",
+     "competences": [
+      "cj-modes"
+     ],
+     "explication": "« éviter » n'est pas conjugué : c'est la forme de l'infinitif, celle qu'on trouve dans le dictionnaire. Le verbe conjugué de la phrase est « voulait ».",
+     "erreurRevelatrice": "Répondre « indicatif » : le verbe est rangé avec le verbe conjugué de la phrase.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Infinitif",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "B",
+       "libelle": "Participe présent"
+      },
+      {
+       "lettre": "C",
+       "libelle": "Gérondif"
+      },
+      {
+       "lettre": "D",
+       "libelle": "Indicatif"
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p3defi1",
+     "numeroAffiche": "Défi",
+     "section": "F. Pour aller plus loin",
+     "type": "saisie_courte",
+     "estDefi": true,
+     "enonce": "Conjugue au présent du subjonctif, à la personne indiquée.",
+     "explication": "Au subjonctif présent : que tu choisisses, que nous soyons, qu'ils prennent. « être » est irrégulier ; « prendre » double le n devant une terminaison muette.",
+     "champs": [
+      {
+       "libelle": "choisir, 2e personne du singulier",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "choisisses",
+        "que tu choisisses",
+        "tu choisisses"
+       ]
+      },
+      {
+       "libelle": "être, 1re personne du pluriel",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "soyons",
+        "que nous soyons",
+        "nous soyons"
+       ]
+      },
+      {
+       "libelle": "prendre, 3e personne du pluriel",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "prennent",
+        "qu'ils prennent",
+        "ils prennent",
+        "qu'elles prennent",
+        "elles prennent"
+       ]
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p3defi2",
+     "numeroAffiche": "Défi",
+     "section": "F. Pour aller plus loin",
+     "type": "choix_unique",
+     "estDefi": true,
+     "enonce": "« Lorsqu'elle eut fermé la fenêtre, elle s'assit. » À quel temps est le verbe « eut fermé » ?",
+     "explication": "Auxiliaire « avoir » au passé simple (« eut ») + participe passé (« fermé ») : c'est le passé antérieur. Il marque une action achevée juste avant une autre au passé simple (« elle s'assit »).",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Passé composé"
+      },
+      {
+       "lettre": "B",
+       "libelle": "Plus-que-parfait"
+      },
+      {
+       "lettre": "C",
+       "libelle": "Futur antérieur"
+      },
+      {
+       "lettre": "D",
+       "libelle": "Passé antérieur",
+       "estCorrecte": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "titre": "Orthographe et vocabulaire",
+   "dureeMin": 8,
+   "questions": [
+    {
+     "numeroExterne": "p4q1",
+     "numeroAffiche": "1",
+     "section": "A. Les accords dans le groupe nominal",
+     "type": "choix_multiple",
+     "enonce": "« Au milieu d'une immense forêt, une petite cabane se dressait près d'un ruisseau. Les branches épaisses des arbres formaient un toit naturel au-dessus du sentier. Quelques feuilles dorées recouvraient le sol. Un écureuil curieux sautait entre les troncs. » Parmi ces groupes nominaux du texte, sélectionne uniquement ceux qui sont au féminin pluriel. Plusieurs réponses sont attendues.",
+     "competences": [
+      "or-accords-gn"
+     ],
+     "explication": "Seuls « Les branches épaisses » et « Quelques feuilles dorées » sont au féminin pluriel : les noms « branches » et « feuilles » sont féminins et pluriels, et les adjectifs s'accordent (-es). « une immense forêt » et « une petite cabane » sont féminins mais singuliers ; « les troncs » est pluriel mais masculin.",
+     "erreurRevelatrice": "Cocher « les troncs » : le pluriel est repéré, mais le genre n'est pas vérifié.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "une immense forêt"
+      },
+      {
+       "lettre": "B",
+       "libelle": "une petite cabane"
+      },
+      {
+       "lettre": "C",
+       "libelle": "Les branches épaisses",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "D",
+       "libelle": "un toit naturel"
+      },
+      {
+       "lettre": "E",
+       "libelle": "Quelques feuilles dorées",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "F",
+       "libelle": "Un écureuil curieux"
+      },
+      {
+       "lettre": "G",
+       "libelle": "les troncs"
+      }
+     ],
+     "points": 2
+    },
+    {
+     "numeroExterne": "p4q2",
+     "numeroAffiche": "2",
+     "section": "A. Les accords dans le groupe nominal",
+     "type": "choix_unique",
+     "enonce": "« Les branches épaisses des arbres formaient un toit naturel. » Pourquoi « épaisses » s'écrit-il -es ?",
+     "competences": [
+      "or-accords-gn"
+     ],
+     "explication": "L'adjectif s'accorde avec le nom qu'il qualifie : ce sont les branches qui sont épaisses. « branches » est féminin pluriel, d'où -es.",
+     "erreurRevelatrice": "Choisir « arbres » : l'adjectif est accordé avec le nom le plus proche, sans chercher le nom qu'il qualifie.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Il s'accorde avec « branches », féminin pluriel.",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "B",
+       "libelle": "Il s'accorde avec « arbres », masculin pluriel."
+      },
+      {
+       "lettre": "C",
+       "libelle": "Il s'accorde avec le verbe « formaient »."
+      },
+      {
+       "lettre": "D",
+       "libelle": "Cet adjectif s'écrit toujours ainsi."
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p4q3",
+     "numeroAffiche": "3",
+     "section": "B. L'accord du participe passé avec être",
+     "type": "saisie_courte",
+     "enonce": "Écris le participe passé du verbe entre parenthèses, correctement accordé.",
+     "competences": [
+      "or-participe-passe"
+     ],
+     "explication": "Avec l'auxiliaire être, le participe passé s'accorde avec le sujet : « Les maisons » (féminin pluriel) → construites ; « Mes parents » (masculin pluriel) → descendus.",
+     "erreurRevelatrice": "Écrire « construit » ou « descendu » : le participe passé est écrit sans accord, comme s'il était employé avec avoir.",
+     "champs": [
+      {
+       "libelle": "Les maisons ont été (construire) ... près de la rivière.",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "construites"
+       ]
+      },
+      {
+       "libelle": "Mes parents sont (descendre) ... à la cave.",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "descendus"
+       ]
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p4q4",
+     "numeroAffiche": "4",
+     "section": "B. L'accord du participe passé avec être",
+     "type": "saisie_courte",
+     "enonce": "Écris le participe passé du verbe entre parenthèses, correctement accordé.",
+     "competences": [
+      "or-participe-passe"
+     ],
+     "explication": "Avec être, le participe s'accorde avec le sujet : « Mes cousines » (féminin pluriel) → arrivées ; « La porte » (féminin singulier) → ouverte.",
+     "erreurRevelatrice": "Écrire « arrivé » : on n'accorde pas parce que le sujet est loin du participe ou parce que l'on n'a pas cherché son genre.",
+     "champs": [
+      {
+       "libelle": "Mes cousines sont (arriver) ... en retard.",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "arrivées"
+       ]
+      },
+      {
+       "libelle": "La porte a été (ouvrir) ... par le vent.",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "ouverte"
+       ]
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p4q5",
+     "numeroAffiche": "5",
+     "section": "C. Les homophones",
+     "type": "choix_unique",
+     "enonce": "Choisis le mot qui convient : « Ils ... partis avant la fin du spectacle. »",
+     "competences": [
+      "or-homophones"
+     ],
+     "explication": "On peut remplacer par « étaient » : « Ils étaient partis ». C'est donc le verbe être : « sont ». « son » est un déterminant possessif, qu'on remplacerait par « mon ».",
+     "erreurRevelatrice": "Choisir « son » : les deux mots se prononcent de la même façon, et le test du remplacement (« étaient » / « mon ») n'est pas fait.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "son"
+      },
+      {
+       "lettre": "B",
+       "libelle": "sont",
+       "estCorrecte": true
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p4q6",
+     "numeroAffiche": "6",
+     "section": "C. Les homophones",
+     "type": "choix_unique",
+     "enonce": "Choisis la phrase correctement écrite.",
+     "competences": [
+      "or-homophones"
+     ],
+     "explication": "« est » se remplace par « était » (verbe être) ; « à » ne se remplace pas par « avait » : c'est une préposition, avec accent. « Il était allé à la piscine » : est / à.",
+     "erreurRevelatrice": "Choisir « Il est allé a la piscine » : « est » est trouvé, mais la préposition « à » est confondue avec le verbe « a ».",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Il et allé a la piscine."
+      },
+      {
+       "lettre": "B",
+       "libelle": "Il est allé à la piscine.",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "C",
+       "libelle": "Il est allé a la piscine."
+      },
+      {
+       "lettre": "D",
+       "libelle": "Il et allé à la piscine."
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p4q7",
+     "numeroAffiche": "7",
+     "section": "D. La formation des mots",
+     "type": "choix_unique",
+     "enonce": "Lequel de ces mots est un mot composé formé avec « loup » ?",
+     "competences": [
+      "vo-formation"
+     ],
+     "explication": "Un mot composé assemble deux mots : « loup » + « garou » → loup-garou. « louveteau » et « louve » sont des mots dérivés : on a ajouté un suffixe ou une terminaison au radical.",
+     "erreurRevelatrice": "Choisir « louveteau » : la dérivation (radical + suffixe) est confondue avec la composition (deux mots assemblés).",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "louveteau"
+      },
+      {
+       "lettre": "B",
+       "libelle": "loup-garou",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "C",
+       "libelle": "louve"
+      },
+      {
+       "lettre": "D",
+       "libelle": "louvoyer"
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p4q8",
+     "numeroAffiche": "8",
+     "section": "D. La formation des mots",
+     "type": "choix_unique",
+     "enonce": "Lequel de ces mots est un mot composé formé avec « port » ?",
+     "competences": [
+      "vo-formation"
+     ],
+     "explication": "« passeport » assemble deux mots, « passe » et « port » : c'est un mot composé, dont les éléments sont soudés. « portuaire » est dérivé de « port » par un suffixe ; « portail » et « porter » appartiennent à une autre famille.",
+     "erreurRevelatrice": "Choisir « portuaire » : tout mot qui contient « port » est considéré comme composé, alors que « portuaire » est un mot dérivé.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "portuaire"
+      },
+      {
+       "lettre": "B",
+       "libelle": "passeport",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "C",
+       "libelle": "portail"
+      },
+      {
+       "lettre": "D",
+       "libelle": "porter"
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p4q9",
+     "numeroAffiche": "9",
+     "section": "E. Synonymes et antonymes",
+     "type": "choix_unique",
+     "enonce": "Quel mot est un synonyme de l'adjectif « gentil » ?",
+     "competences": [
+      "vo-synonymes-antonymes"
+     ],
+     "explication": "Un synonyme a le même sens et la même classe grammaticale : « aimable » est un adjectif, comme « gentil ». « gentillesse » est un nom, « gentiment » un adverbe, et « méchant » est un antonyme.",
+     "erreurRevelatrice": "Choisir « gentillesse » : un mot de la même famille est pris pour un synonyme, sans respecter la classe grammaticale.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "gentillesse"
+      },
+      {
+       "lettre": "B",
+       "libelle": "aimable",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "C",
+       "libelle": "méchant"
+      },
+      {
+       "lettre": "D",
+       "libelle": "gentiment"
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p4q10",
+     "numeroAffiche": "10",
+     "section": "E. Synonymes et antonymes",
+     "type": "choix_unique",
+     "enonce": "Quel mot est un antonyme de l'adjectif « silencieux » ?",
+     "competences": [
+      "vo-synonymes-antonymes"
+     ],
+     "explication": "Un antonyme a le sens contraire et la même classe grammaticale : « bruyant » est un adjectif de sens opposé. « calme » et « muet » sont plutôt des synonymes, et « silence » est un nom.",
+     "erreurRevelatrice": "Choisir « calme » : synonyme et antonyme sont confondus.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "calme"
+      },
+      {
+       "lettre": "B",
+       "libelle": "bruyant",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "C",
+       "libelle": "silence"
+      },
+      {
+       "lettre": "D",
+       "libelle": "muet"
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p4defi1",
+     "numeroAffiche": "Défi",
+     "section": "F. Pour aller plus loin",
+     "type": "saisie_courte",
+     "estDefi": true,
+     "enonce": "Écris le participe passé du verbe entre parenthèses, correctement accordé.",
+     "explication": "Avec avoir, le participe passé s'accorde avec le COD s'il est placé avant le verbe. « que » reprend « Les chaussures » (féminin pluriel) → choisies ; « qu' » reprend « Les clés » → perdues.",
+     "champs": [
+      {
+       "libelle": "Les chaussures que tu as (choisir) ... sont très élégantes.",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "choisies"
+       ]
+      },
+      {
+       "libelle": "Les clés qu'il a (perdre) ... étaient sous le canapé.",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "perdues"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

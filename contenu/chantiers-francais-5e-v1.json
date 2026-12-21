@@ -1,0 +1,133 @@
+{
+  "matiere": "francais",
+  "niveau": "5e",
+  "version": 1,
+  "livret": "à préciser (livret Parkours de 5ème)",
+  "source": "chantiers proposés le 21/12/2026 ; pages du livret à fournir",
+  "chantiers": [
+    {
+      "code": "fr5-lecture",
+      "libelle": "Lecture et compréhension",
+      "ordre": 1,
+      "prioritaire": false
+    },
+    {
+      "code": "fr5-phrase",
+      "libelle": "La phrase : ponctuation, types et construction",
+      "ordre": 2,
+      "prioritaire": true
+    },
+    {
+      "code": "fr5-classes-fonctions",
+      "libelle": "Classes et fonctions grammaticales",
+      "ordre": 3,
+      "prioritaire": true
+    },
+    {
+      "code": "fr5-conj-simples",
+      "libelle": "Conjugaison : les temps simples",
+      "ordre": 4,
+      "prioritaire": true
+    },
+    {
+      "code": "fr5-conj-composes",
+      "libelle": "Conjugaison : temps composés et modes",
+      "ordre": 5,
+      "prioritaire": true
+    },
+    {
+      "code": "fr5-orthographe",
+      "libelle": "Orthographe grammaticale",
+      "ordre": 6,
+      "prioritaire": false
+    },
+    {
+      "code": "fr5-vocabulaire",
+      "libelle": "Vocabulaire",
+      "ordre": 7,
+      "prioritaire": false
+    }
+  ],
+  "competences": {
+    "comp-genre-forme": {
+      "chantier": "fr5-lecture",
+      "livretPages": null
+    },
+    "comp-sens": {
+      "chantier": "fr5-lecture",
+      "livretPages": null
+    },
+    "comp-figures": {
+      "chantier": "fr5-lecture",
+      "livretPages": null
+    },
+    "gr-ponctuation": {
+      "chantier": "fr5-phrase",
+      "livretPages": null
+    },
+    "gr-phrase-verbale": {
+      "chantier": "fr5-phrase",
+      "livretPages": null
+    },
+    "gr-types-phrases": {
+      "chantier": "fr5-phrase",
+      "livretPages": null
+    },
+    "gr-phrase-complexe": {
+      "chantier": "fr5-phrase",
+      "livretPages": null
+    },
+    "gr-classes": {
+      "chantier": "fr5-classes-fonctions",
+      "livretPages": null
+    },
+    "gr-fonctions": {
+      "chantier": "fr5-classes-fonctions",
+      "livretPages": null
+    },
+    "cj-imparfait-ps": {
+      "chantier": "fr5-conj-simples",
+      "livretPages": null
+    },
+    "cj-futur": {
+      "chantier": "fr5-conj-simples",
+      "livretPages": null
+    },
+    "cj-conditionnel": {
+      "chantier": "fr5-conj-simples",
+      "livretPages": null
+    },
+    "cj-imperatif": {
+      "chantier": "fr5-conj-simples",
+      "livretPages": null
+    },
+    "cj-temps-composes": {
+      "chantier": "fr5-conj-composes",
+      "livretPages": null
+    },
+    "cj-modes": {
+      "chantier": "fr5-conj-composes",
+      "livretPages": null
+    },
+    "or-accords-gn": {
+      "chantier": "fr5-orthographe",
+      "livretPages": null
+    },
+    "or-participe-passe": {
+      "chantier": "fr5-orthographe",
+      "livretPages": null
+    },
+    "or-homophones": {
+      "chantier": "fr5-orthographe",
+      "livretPages": null
+    },
+    "vo-formation": {
+      "chantier": "fr5-vocabulaire",
+      "livretPages": null
+    },
+    "vo-synonymes-antonymes": {
+      "chantier": "fr5-vocabulaire",
+      "livretPages": null
+    }
+  }
+}
