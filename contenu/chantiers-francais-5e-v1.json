@@ -13,7 +13,7 @@
     },
     {
       "code": "fr5-phrase",
-      "libelle": "La phrase : ponctuation, types et construction",
+      "libelle": "La phrase : construction, types, voix et discours",
       "ordre": 2,
       "prioritaire": true
     },
@@ -73,6 +73,14 @@
       "chantier": "fr5-phrase",
       "livretPages": null
     },
+    "gr-voix": {
+      "chantier": "fr5-phrase",
+      "livretPages": null
+    },
+    "gr-discours": {
+      "chantier": "fr5-phrase",
+      "livretPages": null
+    },
     "gr-phrase-complexe": {
       "chantier": "fr5-phrase",
       "livretPages": null
@@ -93,11 +101,19 @@
       "chantier": "fr5-conj-simples",
       "livretPages": null
     },
+    "cj-conditionnel": {
+      "chantier": "fr5-conj-simples",
+      "livretPages": null
+    },
     "cj-imperatif": {
       "chantier": "fr5-conj-simples",
       "livretPages": null
     },
     "cj-temps-composes": {
+      "chantier": "fr5-conj-composes",
+      "livretPages": null
+    },
+    "cj-subjonctif": {
       "chantier": "fr5-conj-composes",
       "livretPages": null
     },

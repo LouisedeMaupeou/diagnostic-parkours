@@ -3,8 +3,8 @@
  "niveau": "5e",
  "version": 1,
  "titre": "Diagnostic de français — Entrée en 5ème",
- "dureeIndicativeMin": 40,
- "consigneGenerale": "Réponds seul aux questions, sans utiliser ton cahier ni demander d'aide. Lis attentivement chaque consigne. Pour les questions à choix, une seule réponse est attendue, sauf indication contraire. Les questions « Défi » sont plus difficiles : fais-les si tu as le temps, elles sont comptées à part.",
+ "dureeIndicativeMin": 35,
+ "consigneGenerale": "Réponds seul aux questions, sans utiliser ton cahier ni demander d'aide. Lis attentivement chaque consigne. Pour les questions à choix, une seule réponse est attendue, sauf indication contraire.",
  "competences": [
   {
    "code": "comp-genre-forme",
@@ -49,6 +49,20 @@
    "chapitre": "Les types de phrases"
   },
   {
+   "code": "gr-voix",
+   "domaine": "Grammaire",
+   "libelle": "Passer de la voix active à la voix passive",
+   "objectif": "Revoir la voix passive : le COD devient sujet, l'auxiliaire être prend le temps du verbe de départ",
+   "chapitre": "Voix active et voix passive"
+  },
+  {
+   "code": "gr-discours",
+   "domaine": "Grammaire",
+   "libelle": "Passer du discours direct au discours indirect",
+   "objectif": "Revoir le discours indirect : pronoms, temps des verbes et indicateurs de temps changent",
+   "chapitre": "Discours direct et discours indirect"
+  },
+  {
    "code": "gr-phrase-complexe",
    "domaine": "Grammaire",
    "libelle": "Analyser une phrase complexe",
@@ -84,6 +98,13 @@
    "chapitre": "Le futur simple"
   },
   {
+   "code": "cj-conditionnel",
+   "domaine": "Conjugaison",
+   "libelle": "Conjuguer au conditionnel présent",
+   "objectif": "Revoir la formation du conditionnel : radical du futur et terminaisons de l'imparfait",
+   "chapitre": "Le conditionnel présent"
+  },
+  {
    "code": "cj-imperatif",
    "domaine": "Conjugaison",
    "libelle": "Conjuguer à l'impératif présent",
@@ -96,6 +117,13 @@
    "libelle": "Identifier les temps composés",
    "objectif": "Revoir la formation des temps composés : le temps de l'auxiliaire donne le nom du temps",
    "chapitre": "Les temps composés"
+  },
+  {
+   "code": "cj-subjonctif",
+   "domaine": "Conjugaison",
+   "libelle": "Conjuguer au subjonctif présent",
+   "objectif": "Revoir le subjonctif présent, après « il faut que », et les verbes irréguliers être et avoir",
+   "chapitre": "Le subjonctif présent"
   },
   {
    "code": "cj-modes",
@@ -143,7 +171,7 @@
  "parties": [
   {
    "titre": "Compréhension et analyse de texte",
-   "dureeMin": 7,
+   "dureeMin": 5,
    "consigne": "Lis attentivement le poème, puis réponds aux questions. Tu peux revenir au texte autant de fois que tu veux.",
    "titreSupport": "Le départ",
    "texteSupport": "Je regarde au loin la route qui s'étire,\nDerrière moi, les murs de la maison.\nUn vent léger vient doucement me dire\nQu'il est temps de partir à l'horizon.\n\nJe n'ai pas peur des chemins inconnus,\nNi des nuits froides, ni des jours sans lumière.\nJe garderai les souvenirs que j'ai eus,\nMais je veux découvrir d'autres terres.",
@@ -242,55 +270,6 @@
      "numeroExterne": "p1q4",
      "numeroAffiche": "4",
      "type": "choix_unique",
-     "enonce": "Quelle est l'attitude du locuteur face au départ ?",
-     "competences": [
-      "comp-sens"
-     ],
-     "explication": "Il affirme : « Je n'ai pas peur des chemins inconnus » et « je veux découvrir d'autres terres » : il part avec confiance. Mais il « garder[a] les souvenirs » : il n'oublie pas ce qu'il quitte.",
-     "erreurRevelatrice": "Choisir « il a peur » : le mot « peur » est repéré, mais la négation « je n'ai pas peur » n'est pas prise en compte.",
-     "options": [
-      {
-       "lettre": "A",
-       "libelle": "Il a peur et voudrait rester."
-      },
-      {
-       "lettre": "B",
-       "libelle": "Il part avec confiance, sans oublier son passé.",
-       "estCorrecte": true
-      },
-      {
-       "lettre": "C",
-       "libelle": "Il regrette déjà sa décision."
-      },
-      {
-       "lettre": "D",
-       "libelle": "Le départ lui est indifférent."
-      }
-     ]
-    },
-    {
-     "numeroExterne": "p1q5",
-     "numeroAffiche": "5",
-     "type": "saisie_courte",
-     "enonce": "Dans la dernière strophe, quel mot marque l'opposition entre ce que le locuteur garde et ce qu'il cherche ? Écris ce seul mot.",
-     "competences": [
-      "comp-sens"
-     ],
-     "explication": "« Je garderai les souvenirs que j'ai eus, / Mais je veux découvrir d'autres terres. » La conjonction de coordination « mais » oppose le passé que l'on garde et l'avenir que l'on cherche.",
-     "erreurRevelatrice": "Écrire « ni » : la conjonction de la strophe est repérée, mais « ni » ajoute des éléments à une liste, il n'oppose rien.",
-     "champs": [
-      {
-       "typeSaisie": "texte",
-       "reponsesAcceptees": [
-        "mais"
-       ]
-      }
-     ]
-    },
-    {
-     "numeroExterne": "p1q6",
-     "numeroAffiche": "6",
-     "type": "choix_unique",
      "enonce": "« Un vent léger vient doucement me dire / Qu'il est temps de partir à l'horizon. » Quelle figure de style l'auteur utilise-t-il ?",
      "competences": [
       "comp-figures"
@@ -316,29 +295,12 @@
        "libelle": "Une répétition"
       }
      ]
-    },
-    {
-     "numeroExterne": "p1q7",
-     "numeroAffiche": "7",
-     "type": "texte_libre",
-     "enonce": "Explique en une ou deux phrases ce que cette personnification apporte au poème.",
-     "competences": [
-      "comp-figures"
-     ],
-     "explication": "Exemple de réponse : en faisant parler le vent, le poète transforme un simple souffle en messager. Le départ semble encouragé par la nature elle-même : ce n'est plus seulement une décision, c'est un appel. Cette question n'est pas notée : ton professeur la lira.",
-     "champs": [
-      {
-       "libelle": "Ta réponse",
-       "typeSaisie": "libre",
-       "points": 0
-      }
-     ]
     }
    ]
   },
   {
    "titre": "Grammaire",
-   "dureeMin": 13,
+   "dureeMin": 12,
    "questions": [
     {
      "numeroExterne": "p2q1",
@@ -599,128 +561,77 @@
      "numeroAffiche": "9",
      "section": "D. Phrases verbales et non verbales",
      "type": "choix_unique",
-     "enonce": "Laquelle de ces phrases est une phrase verbale ?",
+     "enonce": "Lis ces six phrases.\n\n1. Incendie spectaculaire dans la forêt.\n\n2. Les pompiers ont maîtrisé le feu.\n\n3. Une nouvelle bibliothèque au centre-ville.\n\n4. Partez vite !\n\n5. Disparition inquiétante d'un randonneur.\n\n6. Quelle belle découverte !\n\nQuelles phrases sont verbales ?",
      "competences": [
       "gr-phrase-verbale"
      ],
-     "explication": "Une phrase verbale est construite autour d'un verbe conjugué. Seule « L'équipe locale a subi une défaite surprenante » en contient un : « a subi ». Les autres, comme les titres de journaux, n'en ont pas.",
-     "erreurRevelatrice": "Choisir une phrase non verbale parce qu'elle décrit une action (« incendie », « disparition ») : un nom d'action est confondu avec un verbe.",
+     "explication": "Une phrase verbale est construite autour d'un verbe conjugué. Phrase 2 : « ont maîtrisé ». Phrase 4 : « Partez », un verbe à l'impératif, même sans sujet exprimé. Les phrases 1, 3, 5 et 6 n'ont pas de verbe conjugué : ce sont des phrases non verbales, construites autour d'un nom.",
+     "erreurRevelatrice": "Choisir « la phrase 2 seulement » : la phrase à l'impératif, courte et sans sujet, n'est pas reconnue comme verbale. Ou ajouter la phrase 5 : le nom « disparition » évoque une action et est pris pour un verbe.",
      "options": [
       {
        "lettre": "A",
-       "libelle": "Incendie spectaculaire dans la forêt."
-      },
-      {
-       "lettre": "B",
-       "libelle": "Une nouvelle bibliothèque au centre-ville."
-      },
-      {
-       "lettre": "C",
-       "libelle": "L'équipe locale a subi une défaite surprenante.",
+       "libelle": "Les phrases 2 et 4",
        "estCorrecte": true
       },
       {
+       "lettre": "B",
+       "libelle": "La phrase 2 seulement"
+      },
+      {
+       "lettre": "C",
+       "libelle": "Les phrases 2, 4 et 5"
+      },
+      {
        "lettre": "D",
-       "libelle": "Disparition inquiétante d'un randonneur."
+       "libelle": "Les phrases 2, 4 et 6"
+      },
+      {
+       "lettre": "E",
+       "libelle": "Les phrases 1, 3 et 5"
       }
      ]
     },
     {
      "numeroExterne": "p2q10",
      "numeroAffiche": "10",
-     "section": "D. Phrases verbales et non verbales",
-     "type": "choix_unique",
-     "enonce": "Quelle phrase verbale reprend le sens de « Disparition inquiétante d'un randonneur » ?",
+     "section": "E. Les types de phrases",
+     "type": "saisie_courte",
+     "enonce": "Lis ces six phrases.\n\n1. Vous fermez la porte.\n\n2. Fermez la porte.\n\n3. Est-ce que tu connais cette chanson ?\n\n4. Les enfants, terminez votre repas.\n\n5. Les enfants ont-ils terminé leur repas ?\n\n6. Tu connais cette chanson.\n\nÉcris dans chaque case le numéro d'une phrase du type demandé.",
      "competences": [
-      "gr-phrase-verbale"
+      "gr-types-phrases"
      ],
-     "explication": "Il faut un verbe conjugué : « a disparu », « inquiète ». Ajouter un déterminant ne suffit pas : « La disparition inquiétante d'un randonneur » reste une phrase non verbale.",
-     "erreurRevelatrice": "Choisir « La disparition inquiétante d'un randonneur » : on pense qu'il suffit d'ajouter un déterminant pour faire une phrase verbale.",
-     "options": [
+     "explication": "Déclaratives : 1 et 6, elles donnent une information. Injonctives : 2 et 4, elles donnent un ordre, avec un verbe à l'impératif. Interrogatives : 3 et 5, elles posent une question (« est-ce que » ou sujet inversé) et se terminent par un point d'interrogation.",
+     "erreurRevelatrice": "Ranger la phrase 1 parmi les injonctives : « Vous fermez la porte » parle de la même action que l'ordre « Fermez la porte », mais c'est une simple information, au présent de l'indicatif.",
+     "champs": [
       {
-       "lettre": "A",
-       "libelle": "La disparition inquiétante d'un randonneur."
+       "libelle": "Une phrase injonctive",
+       "typeSaisie": "nombre",
+       "reponsesAcceptees": [
+        "2",
+        "4"
+       ]
       },
       {
-       "lettre": "B",
-       "libelle": "Un randonneur a disparu, et sa disparition inquiète.",
-       "estCorrecte": true
+       "libelle": "Une phrase interrogative",
+       "typeSaisie": "nombre",
+       "reponsesAcceptees": [
+        "3",
+        "5"
+       ]
       },
       {
-       "lettre": "C",
-       "libelle": "Un randonneur inquiétant disparu."
-      },
-      {
-       "lettre": "D",
-       "libelle": "Disparu, un randonneur inquiétant."
+       "libelle": "Une phrase déclarative",
+       "typeSaisie": "nombre",
+       "reponsesAcceptees": [
+        "1",
+        "6"
+       ]
       }
      ]
     },
     {
      "numeroExterne": "p2q11",
      "numeroAffiche": "11",
-     "section": "E. Les types de phrases",
-     "type": "choix_unique",
-     "enonce": "« Vous fermez la porte. » Quelle est la version interrogative de cette phrase ?",
-     "competences": [
-      "gr-types-phrases"
-     ],
-     "explication": "La phrase interrogative pose une question : sujet inversé et trait d'union (« Fermez-vous »), point d'interrogation. « Fermez la porte. » est injonctive ; « Vous ne fermez pas la porte. » est une phrase négative, toujours déclarative.",
-     "erreurRevelatrice": "Choisir la phrase négative : le type de phrase (déclaratif, interrogatif, injonctif) est confondu avec la forme (affirmative, négative).",
-     "options": [
-      {
-       "lettre": "A",
-       "libelle": "Fermez la porte."
-      },
-      {
-       "lettre": "B",
-       "libelle": "Fermez-vous la porte ?",
-       "estCorrecte": true
-      },
-      {
-       "lettre": "C",
-       "libelle": "Vous fermez la porte !"
-      },
-      {
-       "lettre": "D",
-       "libelle": "Vous ne fermez pas la porte."
-      }
-     ]
-    },
-    {
-     "numeroExterne": "p2q12",
-     "numeroAffiche": "12",
-     "section": "E. Les types de phrases",
-     "type": "choix_unique",
-     "enonce": "« Les enfants ont terminé leur repas. » Quelle est la version injonctive de cette phrase ?",
-     "competences": [
-      "gr-types-phrases"
-     ],
-     "explication": "La phrase injonctive donne un ordre ou un conseil : le verbe est à l'impératif (« terminez »), et on s'adresse aux enfants.",
-     "erreurRevelatrice": "Choisir la phrase interrogative : la transformation est faite, mais vers le mauvais type.",
-     "options": [
-      {
-       "lettre": "A",
-       "libelle": "Les enfants, terminez votre repas.",
-       "estCorrecte": true
-      },
-      {
-       "lettre": "B",
-       "libelle": "Les enfants ont-ils terminé leur repas ?"
-      },
-      {
-       "lettre": "C",
-       "libelle": "Les enfants n'ont pas terminé leur repas."
-      },
-      {
-       "lettre": "D",
-       "libelle": "Les enfants terminent leur repas."
-      }
-     ]
-    },
-    {
-     "numeroExterne": "p2q13",
-     "numeroAffiche": "13",
      "type": "saisie_courte",
      "enonce": "« Le train entre en gare et les voyageurs se lèvent. » Combien cette phrase contient-elle de propositions ?",
      "competences": [
@@ -739,8 +650,8 @@
      "section": "F. Phrases simples et phrases complexes"
     },
     {
-     "numeroExterne": "p2q14",
-     "numeroAffiche": "14",
+     "numeroExterne": "p2q12",
+     "numeroAffiche": "12",
      "section": "F. Phrases simples et phrases complexes",
      "type": "choix_unique",
      "enonce": "« Les élèves rangèrent leurs affaires, la cloche sonna. » Comment les deux propositions sont-elles reliées ?",
@@ -770,8 +681,8 @@
      ]
     },
     {
-     "numeroExterne": "p2q15",
-     "numeroAffiche": "15",
+     "numeroExterne": "p2q13",
+     "numeroAffiche": "13",
      "section": "F. Phrases simples et phrases complexes",
      "type": "choix_unique",
      "enonce": "« Les élèves rangèrent leurs affaires quand la cloche sonna. » Comment les deux propositions sont-elles reliées ?",
@@ -801,31 +712,16 @@
      ]
     },
     {
-     "numeroExterne": "p2q16",
-     "numeroAffiche": "16",
-     "section": "F. Phrases simples et phrases complexes",
-     "type": "texte_libre",
-     "enonce": "Transforme la phrase simple « Le train entre en gare. » en phrase complexe, en lui ajoutant une proposition. Puis précise si ta nouvelle proposition est juxtaposée, coordonnée ou subordonnée.",
-     "competences": [
-      "gr-phrase-complexe"
-     ],
-     "explication": "Exemples : « Le train entre en gare, les voyageurs se lèvent. » (juxtaposée) ; « Le train entre en gare et les voyageurs se lèvent. » (coordonnée) ; « Le train entre en gare alors que la nuit tombe. » (subordonnée). Plusieurs réponses sont possibles : cette question n'est pas notée, ton professeur la lira.",
-     "champs": [
-      {
-       "libelle": "Ta phrase et ta précision",
-       "typeSaisie": "libre",
-       "points": 0
-      }
-     ]
-    },
-    {
-     "numeroExterne": "p2defi1",
-     "numeroAffiche": "Défi",
-     "section": "G. Pour aller plus loin",
+     "numeroExterne": "p2q14",
+     "numeroAffiche": "14",
+     "section": "G. Voix active et voix passive",
      "type": "choix_unique",
-     "estDefi": true,
      "enonce": "« Les élèves organisent une collecte de vêtements. » Quelle phrase est la même phrase à la voix passive, au même temps ?",
-     "explication": "À la voix passive, le COD devient sujet, et le verbe se construit avec l'auxiliaire être conjugué au temps de départ : « organisent » (présent) donne « est organisée ». « a été organisée » serait du passé composé.",
+     "competences": [
+      "gr-voix"
+     ],
+     "explication": "À la voix passive, le COD devient sujet, l'ancien sujet devient complément d'agent (« par les élèves »), et l'auxiliaire être se conjugue au temps du verbe de départ : « organisent » est au présent, donc « est organisée ». « a été organisée » serait du passé composé.",
+     "erreurRevelatrice": "Choisir « a été organisée » : la transformation est juste, mais le temps change, parce que l'auxiliaire être suivi d'un participe passé fait penser à du passé.",
      "options": [
       {
        "lettre": "A",
@@ -847,13 +743,47 @@
      ]
     },
     {
-     "numeroExterne": "p2defi2",
-     "numeroAffiche": "Défi",
-     "section": "G. Pour aller plus loin",
+     "numeroExterne": "p2q15",
+     "numeroAffiche": "15",
+     "section": "G. Voix active et voix passive",
      "type": "choix_unique",
-     "estDefi": true,
+     "enonce": "« Le repas sera préparé par les cuisiniers. » Quelle phrase est la même phrase à la voix active, au même temps ?",
+     "competences": [
+      "gr-voix"
+     ],
+     "explication": "Le complément d'agent « par les cuisiniers » redevient sujet, et le sujet « Le repas » redevient COD. « sera préparé » : l'auxiliaire être est au futur, donc le verbe actif est au futur : « prépareront ».",
+     "erreurRevelatrice": "Choisir « préparent » : le temps est lu sur le participe passé et non sur l'auxiliaire « sera », qui est au futur.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Les cuisiniers préparent le repas."
+      },
+      {
+       "lettre": "B",
+       "libelle": "Les cuisiniers prépareront le repas.",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "C",
+       "libelle": "Les cuisiniers ont préparé le repas."
+      },
+      {
+       "lettre": "D",
+       "libelle": "Le repas préparera les cuisiniers."
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p2q16",
+     "numeroAffiche": "16",
+     "section": "H. Discours direct et discours indirect",
+     "type": "choix_unique",
      "enonce": "Paul m'a demandé : « Pourquoi n'es-tu pas venu hier ? » Quelle est la bonne transposition au discours indirect ?",
-     "explication": "Au discours indirect, la question devient une proposition sans point d'interrogation ni inversion ; « tu » devient « je » ; le passé composé devient plus-que-parfait (« n'étais pas venu ») parce que le verbe introducteur est au passé ; « hier » devient « la veille ».",
+     "competences": [
+      "gr-discours"
+     ],
+     "explication": "Au discours indirect, la question devient une proposition sans point d'interrogation ni inversion du sujet ; « tu » devient « je » ; le passé composé devient plus-que-parfait (« n'étais pas venu ») parce que le verbe introducteur est au passé ; « hier » devient « la veille ».",
+     "erreurRevelatrice": "Choisir « pourquoi n'es-tu pas venu hier » : les paroles sont recopiées telles quelles après le verbe introducteur, sans changer ni le pronom, ni le temps, ni l'ordre des mots.",
      "options": [
       {
        "lettre": "A",
@@ -873,12 +803,43 @@
        "libelle": "Paul m'a demandé : pourquoi je n'étais pas venu la veille."
       }
      ]
+    },
+    {
+     "numeroExterne": "p2q17",
+     "numeroAffiche": "17",
+     "section": "H. Discours direct et discours indirect",
+     "type": "choix_unique",
+     "enonce": "Le directeur a annoncé : « Les travaux commenceront lundi. » Quelle est la bonne transposition au discours indirect ?",
+     "competences": [
+      "gr-discours"
+     ],
+     "explication": "Le discours indirect est introduit par « que », sans deux-points ni guillemets. Le verbe introducteur étant au passé (« a annoncé »), le futur devient conditionnel présent : c'est la concordance des temps. « commenceront » devient « commenceraient ».",
+     "erreurRevelatrice": "Choisir « commencent » : on sent qu'il faut changer le temps, mais on ne sait pas lequel ; le futur dans le passé s'exprime par le conditionnel.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Le directeur a annoncé que les travaux commenceraient lundi.",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "B",
+       "libelle": "Le directeur a annoncé : les travaux commenceraient lundi."
+      },
+      {
+       "lettre": "C",
+       "libelle": "Le directeur a annoncé que les travaux commencent lundi."
+      },
+      {
+       "lettre": "D",
+       "libelle": "Le directeur a annoncé qu'« ils commenceront lundi »."
+      }
+     ]
     }
    ]
   },
   {
    "titre": "Conjugaison",
-   "dureeMin": 10,
+   "dureeMin": 11,
    "questions": [
     {
      "numeroExterne": "p3q1",
@@ -1057,7 +1018,99 @@
     {
      "numeroExterne": "p3q6",
      "numeroAffiche": "6",
-     "section": "D. L'impératif",
+     "section": "C. Les temps composés",
+     "type": "choix_unique",
+     "enonce": "« Dès que vous aurez fini, vous pourrez sortir. » À quel temps est le verbe « aurez fini » ?",
+     "competences": [
+      "cj-temps-composes"
+     ],
+     "explication": "Auxiliaire « avoir » au futur (« aurez ») + participe passé (« fini ») : c'est le futur antérieur. Il présente une action qui sera terminée avant une autre action future (« vous pourrez sortir »).",
+     "erreurRevelatrice": "Répondre « passé composé » : la présence d'un participe passé fait penser à une action passée, alors que l'auxiliaire est au futur.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Passé composé"
+      },
+      {
+       "lettre": "B",
+       "libelle": "Plus-que-parfait"
+      },
+      {
+       "lettre": "C",
+       "libelle": "Futur antérieur",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "D",
+       "libelle": "Passé antérieur"
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p3q7",
+     "numeroAffiche": "7",
+     "section": "C. Les temps composés",
+     "type": "choix_unique",
+     "enonce": "« Lorsqu'elle eut fermé la fenêtre, elle s'assit. » À quel temps est le verbe « eut fermé » ?",
+     "competences": [
+      "cj-temps-composes"
+     ],
+     "explication": "Auxiliaire « avoir » au passé simple (« eut ») + participe passé (« fermé ») : c'est le passé antérieur. Il marque une action achevée juste avant une autre au passé simple (« elle s'assit »).",
+     "erreurRevelatrice": "Répondre « plus-que-parfait » : l'action est bien antérieure, mais le temps de l'auxiliaire (passé simple « eut », et non imparfait « avait ») n'est pas regardé.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Passé composé"
+      },
+      {
+       "lettre": "B",
+       "libelle": "Plus-que-parfait"
+      },
+      {
+       "lettre": "C",
+       "libelle": "Futur antérieur"
+      },
+      {
+       "lettre": "D",
+       "libelle": "Passé antérieur",
+       "estCorrecte": true
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p3q8",
+     "numeroAffiche": "8",
+     "section": "D. Le conditionnel et l'impératif",
+     "type": "saisie_courte",
+     "enonce": "Conjugue au présent du conditionnel, à la personne indiquée.",
+     "competences": [
+      "cj-conditionnel"
+     ],
+     "explication": "Le conditionnel présent se forme sur le radical du futur + les terminaisons de l'imparfait : je recevr-ais, nous découvrir-ions.",
+     "erreurRevelatrice": "Écrire « je recevrai » : le conditionnel est confondu avec le futur, qui se prononce presque de la même façon.",
+     "champs": [
+      {
+       "libelle": "recevoir, 1re personne du singulier (je)",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "recevrais",
+        "je recevrais"
+       ]
+      },
+      {
+       "libelle": "découvrir, 1re personne du pluriel (nous)",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "découvririons",
+        "nous découvririons"
+       ]
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p3q9",
+     "numeroAffiche": "9",
+     "section": "D. Le conditionnel et l'impératif",
      "type": "saisie_courte",
      "enonce": "Conjugue ces verbes du 3e groupe à l'impératif présent, 2e personne du singulier.",
      "competences": [
@@ -1090,40 +1143,52 @@
      ]
     },
     {
-     "numeroExterne": "p3q7",
-     "numeroAffiche": "7",
-     "section": "E. Les modes non personnels",
-     "type": "choix_unique",
-     "enonce": "« En courant dans le parc, Léa a aperçu son amie. » À quel mode est « en courant » ?",
+     "numeroExterne": "p3q10",
+     "numeroAffiche": "10",
+     "section": "E. Le subjonctif présent",
+     "type": "saisie_courte",
+     "enonce": "Conjugue au présent du subjonctif, à la personne indiquée.",
      "competences": [
-      "cj-modes"
+      "cj-subjonctif"
      ],
-     "explication": "« en » + participe présent forme le gérondif : « en courant ». Il indique ici une circonstance (pendant qu'elle courait).",
-     "erreurRevelatrice": "Répondre « participe présent » : la forme en -ant est repérée, sans tenir compte du « en » qui la précède.",
-     "options": [
+     "explication": "Au subjonctif présent : que tu choisisses, que nous soyons, qu'ils prennent. « être » est irrégulier ; « prendre » double le n devant une terminaison muette.",
+     "erreurRevelatrice": "Écrire « que nous sommes » : le présent de l'indicatif est employé après « il faut que », qui demande le subjonctif.",
+     "champs": [
       {
-       "lettre": "A",
-       "libelle": "Infinitif"
+       "libelle": "Il faut que (choisir, 2e personne du singulier)",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "choisisses",
+        "que tu choisisses",
+        "tu choisisses"
+       ]
       },
       {
-       "lettre": "B",
-       "libelle": "Participe présent"
+       "libelle": "Il faut que (être, 1re personne du pluriel)",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "soyons",
+        "que nous soyons",
+        "nous soyons"
+       ]
       },
       {
-       "lettre": "C",
-       "libelle": "Gérondif",
-       "estCorrecte": true
-      },
-      {
-       "lettre": "D",
-       "libelle": "Indicatif"
+       "libelle": "Il faut que (prendre, 3e personne du pluriel)",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "prennent",
+        "qu'ils prennent",
+        "ils prennent",
+        "qu'elles prennent",
+        "elles prennent"
+       ]
       }
      ]
     },
     {
-     "numeroExterne": "p3q8",
-     "numeroAffiche": "8",
-     "section": "E. Les modes non personnels",
+     "numeroExterne": "p3q11",
+     "numeroAffiche": "11",
+     "section": "F. Les modes non personnels",
      "type": "choix_unique",
      "enonce": "« Le chien, tremblant de peur, se cachait sous la table. » À quel mode est « tremblant » ?",
      "competences": [
@@ -1152,9 +1217,9 @@
      ]
     },
     {
-     "numeroExterne": "p3q9",
-     "numeroAffiche": "9",
-     "section": "E. Les modes non personnels",
+     "numeroExterne": "p3q12",
+     "numeroAffiche": "12",
+     "section": "F. Les modes non personnels",
      "type": "choix_unique",
      "enonce": "« Il voulait éviter d'être grondé. » À quel mode est le verbe « éviter » ?",
      "competences": [
@@ -1181,137 +1246,12 @@
        "libelle": "Indicatif"
       }
      ]
-    },
-    {
-     "numeroExterne": "p3defi1",
-     "numeroAffiche": "Défi",
-     "section": "F. Pour aller plus loin",
-     "type": "choix_unique",
-     "estDefi": true,
-     "enonce": "« Dès que vous aurez fini, vous pourrez sortir. » À quel temps est le verbe « aurez fini » ?",
-     "explication": "Auxiliaire « avoir » au futur (« aurez ») + participe passé (« fini ») : c'est le futur antérieur. Il présente une action qui sera terminée avant une autre action future (« vous pourrez sortir »).",
-     "erreurRevelatrice": "Répondre « passé composé » : la présence d'un participe passé fait penser à une action passée, alors que l'auxiliaire est au futur.",
-     "options": [
-      {
-       "lettre": "A",
-       "libelle": "Passé composé"
-      },
-      {
-       "lettre": "B",
-       "libelle": "Plus-que-parfait"
-      },
-      {
-       "lettre": "C",
-       "libelle": "Futur antérieur",
-       "estCorrecte": true
-      },
-      {
-       "lettre": "D",
-       "libelle": "Passé antérieur"
-      }
-     ]
-    },
-    {
-     "numeroExterne": "p3defi2",
-     "numeroAffiche": "Défi",
-     "section": "F. Pour aller plus loin",
-     "type": "saisie_courte",
-     "estDefi": true,
-     "enonce": "Conjugue au présent du conditionnel, à la personne indiquée.",
-     "explication": "Le conditionnel présent se forme sur le radical du futur + les terminaisons de l'imparfait : je recevr-ais, nous découvrir-ions.",
-     "erreurRevelatrice": "Écrire « je recevrai » : le conditionnel est confondu avec le futur, qui se prononce presque de la même façon.",
-     "champs": [
-      {
-       "libelle": "recevoir, 1re personne du singulier (je)",
-       "typeSaisie": "texte",
-       "reponsesAcceptees": [
-        "recevrais",
-        "je recevrais"
-       ]
-      },
-      {
-       "libelle": "découvrir, 1re personne du pluriel (nous)",
-       "typeSaisie": "texte",
-       "reponsesAcceptees": [
-        "découvririons",
-        "nous découvririons"
-       ]
-      }
-     ]
-    },
-    {
-     "numeroExterne": "p3defi3",
-     "numeroAffiche": "Défi",
-     "section": "F. Pour aller plus loin",
-     "type": "saisie_courte",
-     "estDefi": true,
-     "enonce": "Conjugue au présent du subjonctif, à la personne indiquée.",
-     "explication": "Au subjonctif présent : que tu choisisses, que nous soyons, qu'ils prennent. « être » est irrégulier ; « prendre » double le n devant une terminaison muette.",
-     "champs": [
-      {
-       "libelle": "choisir, 2e personne du singulier",
-       "typeSaisie": "texte",
-       "reponsesAcceptees": [
-        "choisisses",
-        "que tu choisisses",
-        "tu choisisses"
-       ]
-      },
-      {
-       "libelle": "être, 1re personne du pluriel",
-       "typeSaisie": "texte",
-       "reponsesAcceptees": [
-        "soyons",
-        "que nous soyons",
-        "nous soyons"
-       ]
-      },
-      {
-       "libelle": "prendre, 3e personne du pluriel",
-       "typeSaisie": "texte",
-       "reponsesAcceptees": [
-        "prennent",
-        "qu'ils prennent",
-        "ils prennent",
-        "qu'elles prennent",
-        "elles prennent"
-       ]
-      }
-     ]
-    },
-    {
-     "numeroExterne": "p3defi4",
-     "numeroAffiche": "Défi",
-     "section": "F. Pour aller plus loin",
-     "type": "choix_unique",
-     "estDefi": true,
-     "enonce": "« Lorsqu'elle eut fermé la fenêtre, elle s'assit. » À quel temps est le verbe « eut fermé » ?",
-     "explication": "Auxiliaire « avoir » au passé simple (« eut ») + participe passé (« fermé ») : c'est le passé antérieur. Il marque une action achevée juste avant une autre au passé simple (« elle s'assit »).",
-     "options": [
-      {
-       "lettre": "A",
-       "libelle": "Passé composé"
-      },
-      {
-       "lettre": "B",
-       "libelle": "Plus-que-parfait"
-      },
-      {
-       "lettre": "C",
-       "libelle": "Futur antérieur"
-      },
-      {
-       "lettre": "D",
-       "libelle": "Passé antérieur",
-       "estCorrecte": true
-      }
-     ]
     }
    ]
   },
   {
    "titre": "Orthographe et vocabulaire",
-   "dureeMin": 8,
+   "dureeMin": 7,
    "questions": [
     {
      "numeroExterne": "p4q1",
@@ -1620,31 +1560,6 @@
       {
        "lettre": "D",
        "libelle": "muet"
-      }
-     ]
-    },
-    {
-     "numeroExterne": "p4defi1",
-     "numeroAffiche": "Défi",
-     "section": "F. Pour aller plus loin",
-     "type": "saisie_courte",
-     "estDefi": true,
-     "enonce": "Écris le participe passé du verbe entre parenthèses, correctement accordé.",
-     "explication": "Avec avoir, le participe passé s'accorde avec le COD s'il est placé avant le verbe. « que » reprend « Les chaussures » (féminin pluriel) → choisies ; « qu' » reprend « Les clés » → perdues.",
-     "champs": [
-      {
-       "libelle": "Les chaussures que tu as (choisir) ... sont très élégantes.",
-       "typeSaisie": "texte",
-       "reponsesAcceptees": [
-        "choisies"
-       ]
-      },
-      {
-       "libelle": "Les clés qu'il a (perdre) ... étaient sous le canapé.",
-       "typeSaisie": "texte",
-       "reponsesAcceptees": [
-        "perdues"
-       ]
       }
      ]
     }
