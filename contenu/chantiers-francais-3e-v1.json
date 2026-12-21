@@ -1,0 +1,165 @@
+{
+  "matiere": "francais",
+  "niveau": "3e",
+  "version": 1,
+  "livret": "Livret Parkours de 3ème (pages à fournir)",
+  "source": "chantiers proposés le 21/12/2026 ; pages du livret à fournir",
+  "chantiers": [
+    {
+      "code": "fr3-lecture",
+      "libelle": "Lecture et analyse littéraire",
+      "ordre": 1,
+      "prioritaire": false
+    },
+    {
+      "code": "fr3-mots-fonctions",
+      "libelle": "Les mots et leurs fonctions",
+      "ordre": 2,
+      "prioritaire": true
+    },
+    {
+      "code": "fr3-phrase-complexe",
+      "libelle": "La phrase complexe et le discours rapporté",
+      "ordre": 3,
+      "prioritaire": true
+    },
+    {
+      "code": "fr3-conj-indicatif",
+      "libelle": "Conjugaison : temps et valeurs de l'indicatif",
+      "ordre": 4,
+      "prioritaire": true
+    },
+    {
+      "code": "fr3-conj-modes",
+      "libelle": "Conjugaison : conditionnel, subjonctif et voix passive",
+      "ordre": 5,
+      "prioritaire": true
+    },
+    {
+      "code": "fr3-orthographe",
+      "libelle": "Orthographe grammaticale et réécriture",
+      "ordre": 6,
+      "prioritaire": false
+    },
+    {
+      "code": "fr3-vocabulaire",
+      "libelle": "Vocabulaire",
+      "ordre": 7,
+      "prioritaire": false
+    }
+  ],
+  "competences": {
+    "comp-type": {
+      "chantier": "fr3-lecture",
+      "livretPages": null
+    },
+    "comp-narration": {
+      "chantier": "fr3-lecture",
+      "livretPages": null
+    },
+    "comp-images": {
+      "chantier": "fr3-lecture",
+      "livretPages": null
+    },
+    "comp-registre": {
+      "chantier": "fr3-lecture",
+      "livretPages": null
+    },
+    "comp-sens": {
+      "chantier": "fr3-lecture",
+      "livretPages": null
+    },
+    "gr-classes": {
+      "chantier": "fr3-mots-fonctions",
+      "livretPages": null
+    },
+    "gr-expansions": {
+      "chantier": "fr3-mots-fonctions",
+      "livretPages": null
+    },
+    "gr-fonctions": {
+      "chantier": "fr3-mots-fonctions",
+      "livretPages": null
+    },
+    "gr-relatives": {
+      "chantier": "fr3-phrase-complexe",
+      "livretPages": null
+    },
+    "gr-phrase-complexe": {
+      "chantier": "fr3-phrase-complexe",
+      "livretPages": null
+    },
+    "gr-circonstancielles": {
+      "chantier": "fr3-phrase-complexe",
+      "livretPages": null
+    },
+    "gr-discours": {
+      "chantier": "fr3-phrase-complexe",
+      "livretPages": null
+    },
+    "cj-identifier": {
+      "chantier": "fr3-conj-indicatif",
+      "livretPages": null
+    },
+    "cj-valeurs": {
+      "chantier": "fr3-conj-indicatif",
+      "livretPages": null
+    },
+    "cj-temps": {
+      "chantier": "fr3-conj-indicatif",
+      "livretPages": null
+    },
+    "cj-concordance": {
+      "chantier": "fr3-conj-indicatif",
+      "livretPages": null
+    },
+    "cj-conditionnel": {
+      "chantier": "fr3-conj-modes",
+      "livretPages": null
+    },
+    "cj-subjonctif": {
+      "chantier": "fr3-conj-modes",
+      "livretPages": null
+    },
+    "gr-voix": {
+      "chantier": "fr3-conj-modes",
+      "livretPages": null
+    },
+    "or-participe-passe": {
+      "chantier": "fr3-orthographe",
+      "livretPages": null
+    },
+    "or-sujet-verbe": {
+      "chantier": "fr3-orthographe",
+      "livretPages": null
+    },
+    "or-homophones": {
+      "chantier": "fr3-orthographe",
+      "livretPages": null
+    },
+    "or-reecriture": {
+      "chantier": "fr3-orthographe",
+      "livretPages": null
+    },
+    "vo-synonymes-antonymes": {
+      "chantier": "fr3-vocabulaire",
+      "livretPages": null
+    },
+    "vo-formation": {
+      "chantier": "fr3-vocabulaire",
+      "livretPages": null
+    },
+    "vo-sens": {
+      "chantier": "fr3-vocabulaire",
+      "livretPages": null
+    },
+    "vo-champ-lexical": {
+      "chantier": "fr3-vocabulaire",
+      "livretPages": null
+    },
+    "vo-niveaux": {
+      "chantier": "fr3-vocabulaire",
+      "livretPages": null
+    }
+  }
+}
