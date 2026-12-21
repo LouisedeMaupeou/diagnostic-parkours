@@ -65,10 +65,6 @@
       "chantier": "fr3-lecture",
       "livretPages": null
     },
-    "comp-sens": {
-      "chantier": "fr3-lecture",
-      "livretPages": null
-    },
     "gr-classes": {
       "chantier": "fr3-mots-fonctions",
       "livretPages": null
@@ -154,10 +150,6 @@
       "livretPages": null
     },
     "vo-champ-lexical": {
-      "chantier": "fr3-vocabulaire",
-      "livretPages": null
-    },
-    "vo-niveaux": {
       "chantier": "fr3-vocabulaire",
       "livretPages": null
     }

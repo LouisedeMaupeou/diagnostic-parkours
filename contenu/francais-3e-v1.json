@@ -3,7 +3,7 @@
  "niveau": "3e",
  "version": 1,
  "titre": "Diagnostic de français — Entrée en 3ème",
- "dureeIndicativeMin": 40,
+ "dureeIndicativeMin": 30,
  "consigneGenerale": "Réponds seul aux questions, sans utiliser ton cahier ni demander d'aide. Lis attentivement chaque consigne. Pour les questions à choix, une seule réponse est attendue, sauf indication contraire.",
  "competences": [
   {
@@ -16,8 +16,8 @@
   {
    "code": "comp-narration",
    "domaine": "Compréhension",
-   "libelle": "Identifier le narrateur et le point de vue",
-   "objectif": "Revoir le narrateur personnage et les points de vue interne, externe et omniscient",
+   "libelle": "Identifier le point de vue",
+   "objectif": "Revoir les points de vue interne, externe et omniscient",
    "chapitre": "Lecture et analyse"
   },
   {
@@ -32,13 +32,6 @@
    "domaine": "Compréhension",
    "libelle": "Identifier un registre littéraire",
    "objectif": "Revoir les registres (lyrique, fantastique, tragique, comique) et les indices qui les révèlent",
-   "chapitre": "Lecture et analyse"
-  },
-  {
-   "code": "comp-sens",
-   "domaine": "Compréhension",
-   "libelle": "Comprendre le sens global d'un texte",
-   "objectif": "S'entraîner à relever les éléments d'une description et le sentiment qu'elle exprime",
    "chapitre": "Lecture et analyse"
   },
   {
@@ -185,7 +178,7 @@
    "code": "vo-sens",
    "domaine": "Vocabulaire",
    "libelle": "Comprendre le sens d'un mot en contexte",
-   "objectif": "S'entraîner à trouver le sens d'un mot et sa connotation grâce au contexte",
+   "objectif": "S'entraîner à trouver le sens d'un mot grâce au contexte",
    "chapitre": "Le sens des mots"
   },
   {
@@ -194,19 +187,12 @@
    "libelle": "Reconnaître un champ lexical",
    "objectif": "S'entraîner à regrouper les mots qui se rapportent à un même thème",
    "chapitre": "Le champ lexical"
-  },
-  {
-   "code": "vo-niveaux",
-   "domaine": "Vocabulaire",
-   "libelle": "Reconnaître les niveaux de langage",
-   "objectif": "Revoir les niveaux de langage familier, courant et soutenu",
-   "chapitre": "Les niveaux de langage"
   }
  ],
  "parties": [
   {
    "titre": "Lecture et analyse",
-   "dureeMin": 10,
+   "dureeMin": 6,
    "consigne": "Lis attentivement le texte, puis réponds aux questions. Tu peux revenir au texte autant de fois que tu veux.",
    "titreSupport": "D'après Guy de Maupassant, Le Horla (1887)",
    "texteSupport": "J'aimais ma maison où j'ai grandi. De mes fenêtres je voyais la Seine qui coule, le long de mon jardin, derrière la route, presque chez moi, la grande et large Seine, qui va de Rouen au Havre, couverte de bateaux qui passent.\n\nÀ gauche, là-bas, Rouen, la vaste ville aux toits bleus sous le peuple pointu des clochers gothiques. Ils sont innombrables, frêles ou larges, dominant la ville pleine de cloches qui sonnent dans l'air bleu des belles matinées.\n\nComme c'est bon de vivre ainsi, au milieu de cette nature lumineuse !",
@@ -245,36 +231,6 @@
      "numeroExterne": "p1q2",
      "numeroAffiche": "2",
      "type": "choix_unique",
-     "enonce": "Qui est le narrateur de ce texte ?",
-     "competences": [
-      "comp-narration"
-     ],
-     "explication": "Le narrateur dit « je » (« J'aimais ma maison », « De mes fenêtres je voyais ») : il est à la fois celui qui raconte et un personnage de l'histoire.",
-     "erreurRevelatrice": "Choisir « un narrateur extérieur » : le narrateur est confondu avec l'auteur, Maupassant, alors que c'est un personnage qui dit « je ».",
-     "options": [
-      {
-       "lettre": "A",
-       "libelle": "Un narrateur extérieur, qui ne fait pas partie de l'histoire"
-      },
-      {
-       "lettre": "B",
-       "libelle": "Un personnage qui parle de lui-même à la première personne",
-       "estCorrecte": true
-      },
-      {
-       "lettre": "C",
-       "libelle": "Plusieurs personnages qui prennent la parole tour à tour"
-      },
-      {
-       "lettre": "D",
-       "libelle": "Le fleuve, qui se décrit lui-même"
-      }
-     ]
-    },
-    {
-     "numeroExterne": "p1q3",
-     "numeroAffiche": "3",
-     "type": "choix_unique",
      "enonce": "Quel est le point de vue adopté dans ce passage ?",
      "competences": [
       "comp-narration"
@@ -302,8 +258,8 @@
      ]
     },
     {
-     "numeroExterne": "p1q4",
-     "numeroAffiche": "4",
+     "numeroExterne": "p1q3",
+     "numeroAffiche": "3",
      "type": "choix_unique",
      "enonce": "Quelle expression du texte est une image (une métaphore) ?",
      "competences": [
@@ -332,8 +288,8 @@
      ]
     },
     {
-     "numeroExterne": "p1q5",
-     "numeroAffiche": "5",
+     "numeroExterne": "p1q4",
+     "numeroAffiche": "4",
      "type": "choix_unique",
      "enonce": "Quel effet produit l'expression « le peuple pointu des clochers » ?",
      "competences": [
@@ -362,8 +318,8 @@
      ]
     },
     {
-     "numeroExterne": "p1q6",
-     "numeroAffiche": "6",
+     "numeroExterne": "p1q5",
+     "numeroAffiche": "5",
      "type": "choix_unique",
      "enonce": "Quel registre domine dans ce passage ?",
      "competences": [
@@ -390,112 +346,12 @@
        "libelle": "Le registre comique"
       }
      ]
-    },
-    {
-     "numeroExterne": "p1q7",
-     "numeroAffiche": "7",
-     "type": "choix_unique",
-     "enonce": "Quel indice permet surtout de reconnaître ce registre ?",
-     "competences": [
-      "comp-registre"
-     ],
-     "explication": "Le registre lyrique se reconnaît à l'expression des sentiments personnels : l'exclamation finale dit directement le bonheur du narrateur.",
-     "erreurRevelatrice": "Choisir « l'imparfait » : un indice de temps est pris pour un indice de registre ; l'imparfait se trouve dans tous les registres.",
-     "options": [
-      {
-       "lettre": "A",
-       "libelle": "Les noms de villes réelles, Rouen et Le Havre"
-      },
-      {
-       "lettre": "B",
-       "libelle": "L'exclamation « Comme c'est bon de vivre ainsi ! », qui exprime le bonheur du narrateur",
-       "estCorrecte": true
-      },
-      {
-       "lettre": "C",
-       "libelle": "L'emploi de l'imparfait"
-      },
-      {
-       "lettre": "D",
-       "libelle": "La présence de bateaux sur la Seine"
-      }
-     ]
-    },
-    {
-     "numeroExterne": "p1q8",
-     "numeroAffiche": "8",
-     "type": "choix_unique",
-     "enonce": "Quel sentiment le narrateur exprime-t-il envers le lieu qu'il décrit ?",
-     "competences": [
-      "comp-sens"
-     ],
-     "explication": "Tout le texte le dit : « J'aimais ma maison », « presque chez moi », et l'exclamation finale « Comme c'est bon de vivre ainsi ». Le narrateur est attaché à ce lieu et heureux d'y vivre.",
-     "erreurRevelatrice": "Choisir « de la peur » : la connaissance du Horla, récit d'angoisse, l'emporte sur la lecture de l'extrait, qui est serein.",
-     "options": [
-      {
-       "lettre": "A",
-       "libelle": "De l'indifférence"
-      },
-      {
-       "lettre": "B",
-       "libelle": "Un profond attachement, mêlé de bonheur",
-       "estCorrecte": true
-      },
-      {
-       "lettre": "C",
-       "libelle": "De la peur"
-      },
-      {
-       "lettre": "D",
-       "libelle": "De l'ennui"
-      }
-     ]
-    },
-    {
-     "numeroExterne": "p1q9",
-     "numeroAffiche": "9",
-     "type": "choix_multiple",
-     "enonce": "Quels éléments du paysage le narrateur décrit-il ? Plusieurs réponses sont attendues.",
-     "competences": [
-      "comp-sens"
-     ],
-     "explication": "Le narrateur décrit la Seine, les bateaux qui la couvrent et les clochers de Rouen. Il nomme Le Havre, mais ne voit pas la mer ; il n'y a ni forêt ni montagne.",
-     "erreurRevelatrice": "Cocher « la mer » : Le Havre, port sur la mer, est nommé, mais seulement comme destination du fleuve ; la mer n'est pas décrite.",
-     "options": [
-      {
-       "lettre": "A",
-       "libelle": "La Seine",
-       "estCorrecte": true
-      },
-      {
-       "lettre": "B",
-       "libelle": "Les clochers de Rouen",
-       "estCorrecte": true
-      },
-      {
-       "lettre": "C",
-       "libelle": "Une forêt"
-      },
-      {
-       "lettre": "D",
-       "libelle": "Les bateaux",
-       "estCorrecte": true
-      },
-      {
-       "lettre": "E",
-       "libelle": "Des montagnes"
-      },
-      {
-       "lettre": "F",
-       "libelle": "La mer"
-      }
-     ]
     }
    ]
   },
   {
    "titre": "Grammaire",
-   "dureeMin": 11,
+   "dureeMin": 10,
    "questions": [
     {
      "numeroExterne": "p2q1",
@@ -860,7 +716,7 @@
   },
   {
    "titre": "Conjugaison",
-   "dureeMin": 9,
+   "dureeMin": 8,
    "questions": [
     {
      "numeroExterne": "p3q1",
@@ -1110,7 +966,7 @@
   },
   {
    "titre": "Orthographe et vocabulaire",
-   "dureeMin": 10,
+   "dureeMin": 6,
    "questions": [
     {
      "numeroExterne": "p4q1",
@@ -1386,37 +1242,6 @@
     {
      "numeroExterne": "p4q10",
      "numeroAffiche": "10",
-     "type": "choix_unique",
-     "enonce": "« au milieu de cette nature lumineuse » : quelle connotation l'adjectif « lumineuse » a-t-il ici ?",
-     "competences": [
-      "vo-sens"
-     ],
-     "explication": "« lumineuse » donne une image positive, valorisante, de la nature, en accord avec le bonheur du narrateur : la connotation est méliorative.",
-     "erreurRevelatrice": "Choisir « aucune connotation » : on ne retient que le sens propre (qui donne de la lumière), sans voir l'impression positive qu'il crée.",
-     "options": [
-      {
-       "lettre": "A",
-       "libelle": "Une connotation méliorative",
-       "estCorrecte": true
-      },
-      {
-       "lettre": "B",
-       "libelle": "Une connotation péjorative"
-      },
-      {
-       "lettre": "C",
-       "libelle": "Aucune connotation"
-      },
-      {
-       "lettre": "D",
-       "libelle": "Une connotation ironique"
-      }
-     ],
-     "section": "B. Le vocabulaire"
-    },
-    {
-     "numeroExterne": "p4q11",
-     "numeroAffiche": "11",
      "type": "choix_multiple",
      "enonce": "Quels mots du texte appartiennent au champ lexical de la ville ? Plusieurs réponses sont attendues.",
      "competences": [
@@ -1446,37 +1271,6 @@
       {
        "lettre": "E",
        "libelle": "bateaux"
-      }
-     ],
-     "section": "B. Le vocabulaire"
-    },
-    {
-     "numeroExterne": "p4q12",
-     "numeroAffiche": "12",
-     "type": "choix_unique",
-     "enonce": "Quelle phrase exprime la même idée que « Comme c'est bon de vivre ainsi ! » dans un niveau de langage soutenu ?",
-     "competences": [
-      "vo-niveaux"
-     ],
-     "explication": "« Qu'il est doux de vivre ainsi ! » emploie une tournure et un vocabulaire recherchés : c'est le niveau soutenu. « C'est bien de vivre comme ça » est courant, « trop bien » et « c'est top » sont familiers.",
-     "erreurRevelatrice": "Choisir « C'est bien de vivre comme ça » : une phrase correcte est prise pour une phrase soutenue ; elle est seulement de niveau courant.",
-     "options": [
-      {
-       "lettre": "A",
-       "libelle": "« C'est trop bien de vivre comme ça ! »"
-      },
-      {
-       "lettre": "B",
-       "libelle": "« Qu'il est doux de vivre ainsi ! »",
-       "estCorrecte": true
-      },
-      {
-       "lettre": "C",
-       "libelle": "« C'est bien de vivre comme ça. »"
-      },
-      {
-       "lettre": "D",
-       "libelle": "« Vivre comme ça, c'est top ! »"
       }
      ],
      "section": "B. Le vocabulaire"
