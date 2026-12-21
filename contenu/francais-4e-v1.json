@@ -80,7 +80,7 @@
    "code": "gr-cc",
    "domaine": "Grammaire",
    "libelle": "Identifier les compléments circonstanciels",
-   "objectif": "Revoir les compléments circonstanciels, notamment de but, de cause et d'opposition",
+   "objectif": "Revoir les compléments circonstanciels de temps, de lieu et de manière, et les distinguer du COD",
    "chapitre": "Chapitre 10 : Les compléments circonstanciels"
   },
   {
@@ -157,7 +157,7 @@
    "code": "cj-modes",
    "domaine": "Conjugaison",
    "libelle": "Identifier les modes non personnels",
-   "objectif": "Revoir l'infinitif, le participe et le gérondif",
+   "objectif": "Revoir l'infinitif et le participe, et les distinguer des formes conjuguées",
    "chapitre": "Chapitre 23 : Les modes personnels et non personnels"
   },
   {
@@ -651,29 +651,29 @@
      "numeroExterne": "p2q11",
      "numeroAffiche": "11",
      "type": "choix_unique",
-     "enonce": "« Malgré la pluie, le match a eu lieu. » Quelle est la fonction de « Malgré la pluie » ?",
+     "enonce": "« Le vent a soufflé toute la nuit. » Quelle est la fonction de « toute la nuit » ?",
      "competences": [
       "gr-cc"
      ],
-     "explication": "« Malgré » introduit un obstacle qui n'a pas empêché l'action : le match a eu lieu quand même. C'est un complément circonstanciel d'opposition (ou de concession).",
-     "erreurRevelatrice": "Choisir « de cause » : la pluie est comprise comme la raison de quelque chose, alors qu'elle aurait dû empêcher le match.",
+     "explication": "« toute la nuit » dit quand, ou pendant combien de temps, le vent a soufflé. On peut le déplacer (« Toute la nuit, le vent a soufflé ») ou le supprimer : c'est un complément circonstanciel de temps.",
+     "erreurRevelatrice": "Choisir « complément d'objet direct » : le groupe suit le verbe sans préposition, comme un COD ; mais il ne répond pas à « quoi ? », et « souffler » n'a pas de COD ici.",
      "options": [
       {
        "lettre": "A",
-       "libelle": "Complément circonstanciel de cause"
+       "libelle": "Complément d'objet direct"
       },
       {
        "lettre": "B",
-       "libelle": "Complément circonstanciel de temps"
-      },
-      {
-       "lettre": "C",
-       "libelle": "Complément circonstanciel d'opposition",
+       "libelle": "Complément circonstanciel de temps",
        "estCorrecte": true
       },
       {
+       "lettre": "C",
+       "libelle": "Complément circonstanciel de lieu"
+      },
+      {
        "lettre": "D",
-       "libelle": "Complément d'objet indirect"
+       "libelle": "Sujet"
       }
      ],
      "section": "D. Les fonctions dans la phrase"
@@ -1183,16 +1183,17 @@
      "numeroExterne": "p3q8",
      "numeroAffiche": "8",
      "type": "choix_unique",
-     "enonce": "« Il s'est blessé en tombant de vélo. » À quel mode est « en tombant » ?",
+     "enonce": "« Il est parti sans dire au revoir. » À quel mode est le verbe « dire » ?",
      "competences": [
       "cj-modes"
      ],
-     "explication": "« en » + participe présent forme le gérondif. Il exprime ici la circonstance de la blessure.",
-     "erreurRevelatrice": "Choisir « participe » : la forme en -ant est repérée, sans tenir compte du « en » qui en fait un gérondif.",
+     "explication": "« dire » n'est pas conjugué : il garde la forme qu'on trouve dans le dictionnaire, c'est l'infinitif. Après une préposition comme « sans », « pour » ou « de », le verbe se met à l'infinitif. Le verbe conjugué de la phrase est « est parti ».",
+     "erreurRevelatrice": "Choisir « subjonctif » : la tournure « sans… » fait penser à « sans que », qui demande le subjonctif ; ici, sans « que », le verbe reste à l'infinitif.",
      "options": [
       {
        "lettre": "A",
-       "libelle": "Infinitif"
+       "libelle": "Infinitif",
+       "estCorrecte": true
       },
       {
        "lettre": "B",
@@ -1200,8 +1201,7 @@
       },
       {
        "lettre": "C",
-       "libelle": "Gérondif",
-       "estCorrecte": true
+       "libelle": "Gérondif"
       },
       {
        "lettre": "D",

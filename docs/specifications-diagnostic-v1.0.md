@@ -49,8 +49,12 @@ la plateforme commence à l'entrée en 6ème (migration
 Soit 14 diagnostics possibles. En v1, **deux** sont intégrés : mathématiques
 et français entrée en 6ème (sujets fournis le 02/12/2026). Le **français
 entrée en 5ème** suit le 21/12/2026, adapté du sujet papier de Parkours :
-correction entièrement automatique, sans défi ni rédaction libre. Les onze
-autres s'affichent « bientôt disponible » et ne sont pas sélectionnables.
+correction entièrement automatique, sans défi ni rédaction libre. Le
+**français entrée en 4ème** suit le même jour, construit sur le sommaire du
+livret de 4ème : mêmes formats que le 5ème, mais des phrases toutes
+nouvelles, pour qu'un élève ne retrouve pas d'une année sur l'autre les
+questions qu'il a déjà vues. Les dix autres s'affichent « bientôt
+disponible » et ne sont pas sélectionnables.
 
 Ouvrir un diagnostic demande deux gestes : l'importer dans la base (§4.3),
 puis l'ajouter à `DIAGNOSTICS_PREVUS` dans `src/lib/referentiel.ts`, qui

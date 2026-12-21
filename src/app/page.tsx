@@ -112,8 +112,9 @@ export default function Accueil() {
             Choisissez la matière et le niveau
           </h2>
           <p className="mb-8 max-w-[62ch]">
-            Trois diagnostics sont ouverts aujourd&apos;hui : mathématiques et
-            français à l&apos;entrée en 6ème, français à l&apos;entrée en 5ème.
+            Quatre diagnostics sont ouverts aujourd&apos;hui : mathématiques et
+            français à l&apos;entrée en 6ème, français à l&apos;entrée en 5ème
+            et en 4ème.
             Les autres arrivent&nbsp;; les sujets sont en cours de préparation.
           </p>
 

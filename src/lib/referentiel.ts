@@ -61,6 +61,7 @@ export const DIAGNOSTICS_PREVUS: ReadonlyArray<{
   { matiere: "mathematiques", niveau: "6e", dureeMin: 35 },
   { matiere: "francais", niveau: "6e", dureeMin: 30 },
   { matiere: "francais", niveau: "5e", dureeMin: 35 },
+  { matiere: "francais", niveau: "4e", dureeMin: 40 },
 ];
 
 export function estPrevu(codeMatiere: string, codeNiveau: string) {
