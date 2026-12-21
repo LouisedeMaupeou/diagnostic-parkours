@@ -84,13 +84,6 @@
    "chapitre": "Le futur simple"
   },
   {
-   "code": "cj-conditionnel",
-   "domaine": "Conjugaison",
-   "libelle": "Conjuguer au conditionnel présent",
-   "objectif": "Revoir la formation du conditionnel : radical du futur et terminaisons de l'imparfait",
-   "chapitre": "Le conditionnel présent"
-  },
-  {
    "code": "cj-imperatif",
    "domaine": "Conjugaison",
    "libelle": "Conjuguer à l'impératif présent",
@@ -1064,68 +1057,7 @@
     {
      "numeroExterne": "p3q6",
      "numeroAffiche": "6",
-     "section": "C. Les temps composés",
-     "type": "choix_unique",
-     "enonce": "« Dès que vous aurez fini, vous pourrez sortir. » À quel temps est le verbe « aurez fini » ?",
-     "competences": [
-      "cj-temps-composes"
-     ],
-     "explication": "Auxiliaire « avoir » au futur (« aurez ») + participe passé (« fini ») : c'est le futur antérieur. Il présente une action qui sera terminée avant une autre action future (« vous pourrez sortir »).",
-     "erreurRevelatrice": "Répondre « passé composé » : la présence d'un participe passé fait penser à une action passée, alors que l'auxiliaire est au futur.",
-     "options": [
-      {
-       "lettre": "A",
-       "libelle": "Passé composé"
-      },
-      {
-       "lettre": "B",
-       "libelle": "Plus-que-parfait"
-      },
-      {
-       "lettre": "C",
-       "libelle": "Futur antérieur",
-       "estCorrecte": true
-      },
-      {
-       "lettre": "D",
-       "libelle": "Passé antérieur"
-      }
-     ]
-    },
-    {
-     "numeroExterne": "p3q7",
-     "numeroAffiche": "7",
-     "section": "D. Le conditionnel et l'impératif",
-     "type": "saisie_courte",
-     "enonce": "Conjugue au présent du conditionnel, à la personne indiquée.",
-     "competences": [
-      "cj-conditionnel"
-     ],
-     "explication": "Le conditionnel présent se forme sur le radical du futur + les terminaisons de l'imparfait : je recevr-ais, nous découvrir-ions.",
-     "erreurRevelatrice": "Écrire « je recevrai » : le conditionnel est confondu avec le futur, qui se prononce presque de la même façon.",
-     "champs": [
-      {
-       "libelle": "recevoir, 1re personne du singulier (je)",
-       "typeSaisie": "texte",
-       "reponsesAcceptees": [
-        "recevrais",
-        "je recevrais"
-       ]
-      },
-      {
-       "libelle": "découvrir, 1re personne du pluriel (nous)",
-       "typeSaisie": "texte",
-       "reponsesAcceptees": [
-        "découvririons",
-        "nous découvririons"
-       ]
-      }
-     ]
-    },
-    {
-     "numeroExterne": "p3q8",
-     "numeroAffiche": "8",
-     "section": "D. Le conditionnel et l'impératif",
+     "section": "D. L'impératif",
      "type": "saisie_courte",
      "enonce": "Conjugue ces verbes du 3e groupe à l'impératif présent, 2e personne du singulier.",
      "competences": [
@@ -1158,8 +1090,8 @@
      ]
     },
     {
-     "numeroExterne": "p3q9",
-     "numeroAffiche": "9",
+     "numeroExterne": "p3q7",
+     "numeroAffiche": "7",
      "section": "E. Les modes non personnels",
      "type": "choix_unique",
      "enonce": "« En courant dans le parc, Léa a aperçu son amie. » À quel mode est « en courant » ?",
@@ -1189,8 +1121,8 @@
      ]
     },
     {
-     "numeroExterne": "p3q10",
-     "numeroAffiche": "10",
+     "numeroExterne": "p3q8",
+     "numeroAffiche": "8",
      "section": "E. Les modes non personnels",
      "type": "choix_unique",
      "enonce": "« Le chien, tremblant de peur, se cachait sous la table. » À quel mode est « tremblant » ?",
@@ -1220,8 +1152,8 @@
      ]
     },
     {
-     "numeroExterne": "p3q11",
-     "numeroAffiche": "11",
+     "numeroExterne": "p3q9",
+     "numeroAffiche": "9",
      "section": "E. Les modes non personnels",
      "type": "choix_unique",
      "enonce": "« Il voulait éviter d'être grondé. » À quel mode est le verbe « éviter » ?",
@@ -1252,6 +1184,63 @@
     },
     {
      "numeroExterne": "p3defi1",
+     "numeroAffiche": "Défi",
+     "section": "F. Pour aller plus loin",
+     "type": "choix_unique",
+     "estDefi": true,
+     "enonce": "« Dès que vous aurez fini, vous pourrez sortir. » À quel temps est le verbe « aurez fini » ?",
+     "explication": "Auxiliaire « avoir » au futur (« aurez ») + participe passé (« fini ») : c'est le futur antérieur. Il présente une action qui sera terminée avant une autre action future (« vous pourrez sortir »).",
+     "erreurRevelatrice": "Répondre « passé composé » : la présence d'un participe passé fait penser à une action passée, alors que l'auxiliaire est au futur.",
+     "options": [
+      {
+       "lettre": "A",
+       "libelle": "Passé composé"
+      },
+      {
+       "lettre": "B",
+       "libelle": "Plus-que-parfait"
+      },
+      {
+       "lettre": "C",
+       "libelle": "Futur antérieur",
+       "estCorrecte": true
+      },
+      {
+       "lettre": "D",
+       "libelle": "Passé antérieur"
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p3defi2",
+     "numeroAffiche": "Défi",
+     "section": "F. Pour aller plus loin",
+     "type": "saisie_courte",
+     "estDefi": true,
+     "enonce": "Conjugue au présent du conditionnel, à la personne indiquée.",
+     "explication": "Le conditionnel présent se forme sur le radical du futur + les terminaisons de l'imparfait : je recevr-ais, nous découvrir-ions.",
+     "erreurRevelatrice": "Écrire « je recevrai » : le conditionnel est confondu avec le futur, qui se prononce presque de la même façon.",
+     "champs": [
+      {
+       "libelle": "recevoir, 1re personne du singulier (je)",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "recevrais",
+        "je recevrais"
+       ]
+      },
+      {
+       "libelle": "découvrir, 1re personne du pluriel (nous)",
+       "typeSaisie": "texte",
+       "reponsesAcceptees": [
+        "découvririons",
+        "nous découvririons"
+       ]
+      }
+     ]
+    },
+    {
+     "numeroExterne": "p3defi3",
      "numeroAffiche": "Défi",
      "section": "F. Pour aller plus loin",
      "type": "saisie_courte",
@@ -1291,7 +1280,7 @@
      ]
     },
     {
-     "numeroExterne": "p3defi2",
+     "numeroExterne": "p3defi4",
      "numeroAffiche": "Défi",
      "section": "F. Pour aller plus loin",
      "type": "choix_unique",
