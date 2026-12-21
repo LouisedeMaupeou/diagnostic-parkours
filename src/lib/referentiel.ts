@@ -45,7 +45,7 @@ export function niveau(code: string) {
 }
 
 /**
- * Les diagnostics intégrés en v1 (§3). Les douze autres combinaisons
+ * Les diagnostics intégrés en v1 (§3). Les autres combinaisons
  * s'affichent « bientôt disponible ».
  *
  * Cette liste n'est pas la vérité — la vérité est la table `diagnostics` et
@@ -60,6 +60,7 @@ export const DIAGNOSTICS_PREVUS: ReadonlyArray<{
 }> = [
   { matiere: "mathematiques", niveau: "6e", dureeMin: 35 },
   { matiere: "francais", niveau: "6e", dureeMin: 30 },
+  { matiere: "francais", niveau: "5e", dureeMin: 35 },
 ];
 
 export function estPrevu(codeMatiere: string, codeNiveau: string) {

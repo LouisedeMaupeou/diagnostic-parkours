@@ -47,9 +47,16 @@ la plateforme commence à l'entrée en 6ème (migration
 `retrait_niveau_cm2`).
 
 Soit 14 diagnostics possibles. En v1, **deux** sont intégrés : mathématiques
-et français entrée en 6ème (sujets fournis le 02/12/2026). Les douze autres
-s'affichent « bientôt disponible » et ne sont pas sélectionnables ; ils
-s'ajouteront par import (§4.3) sans redéploiement de code.
+et français entrée en 6ème (sujets fournis le 02/12/2026). Le **français
+entrée en 5ème** suit le 21/12/2026, adapté du sujet papier de Parkours :
+correction entièrement automatique, sans défi ni rédaction libre. Les onze
+autres s'affichent « bientôt disponible » et ne sont pas sélectionnables.
+
+Ouvrir un diagnostic demande deux gestes : l'importer dans la base (§4.3),
+puis l'ajouter à `DIAGNOSTICS_PREVUS` dans `src/lib/referentiel.ts`, qui
+dessine l'accueil sans requête et garde la page du diagnostic. Dans cet
+ordre : une case ouverte sur un diagnostic absent de la base mènerait à une
+page qui ne peut rien servir.
 
 Un niveau se dit « entrée en 6ème » côté élève : le diagnostic positionne à
 l'entrée dans la classe.

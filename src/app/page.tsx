@@ -112,9 +112,9 @@ export default function Accueil() {
             Choisissez la matière et le niveau
           </h2>
           <p className="mb-8 max-w-[62ch]">
-            Deux diagnostics sont ouverts aujourd&apos;hui, ceux de l&apos;entrée
-            en 6ème. Les autres niveaux arrivent&nbsp;; les sujets sont en cours
-            de préparation.
+            Trois diagnostics sont ouverts aujourd&apos;hui : mathématiques et
+            français à l&apos;entrée en 6ème, français à l&apos;entrée en 5ème.
+            Les autres arrivent&nbsp;; les sujets sont en cours de préparation.
           </p>
 
           <div className="grid gap-8 sm:grid-cols-2">
