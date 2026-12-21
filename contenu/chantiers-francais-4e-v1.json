@@ -1,0 +1,173 @@
+{
+  "matiere": "francais",
+  "niveau": "4e",
+  "version": 1,
+  "livret": "Livret Parkours de 4ème (pages à fournir)",
+  "source": "chantiers proposés le 21/12/2026 ; pages du livret à fournir",
+  "chantiers": [
+    {
+      "code": "fr4-lecture",
+      "libelle": "Lecture et compréhension",
+      "ordre": 1,
+      "prioritaire": false
+    },
+    {
+      "code": "fr4-mots",
+      "libelle": "Classes, pronoms et expansions du nom",
+      "ordre": 2,
+      "prioritaire": true
+    },
+    {
+      "code": "fr4-fonctions",
+      "libelle": "Les fonctions dans la phrase",
+      "ordre": 3,
+      "prioritaire": true
+    },
+    {
+      "code": "fr4-phrase-complexe",
+      "libelle": "Ponctuation et phrase complexe",
+      "ordre": 4,
+      "prioritaire": true
+    },
+    {
+      "code": "fr4-discours-voix",
+      "libelle": "Discours rapporté et voix passive",
+      "ordre": 5,
+      "prioritaire": true
+    },
+    {
+      "code": "fr4-conj-indicatif",
+      "libelle": "Conjugaison : les temps de l'indicatif",
+      "ordre": 6,
+      "prioritaire": true
+    },
+    {
+      "code": "fr4-conj-modes",
+      "libelle": "Conjugaison : conditionnel, impératif, subjonctif et modes",
+      "ordre": 7,
+      "prioritaire": true
+    },
+    {
+      "code": "fr4-orthographe",
+      "libelle": "Orthographe grammaticale",
+      "ordre": 8,
+      "prioritaire": false
+    },
+    {
+      "code": "fr4-vocabulaire",
+      "libelle": "Vocabulaire",
+      "ordre": 9,
+      "prioritaire": false
+    }
+  ],
+  "competences": {
+    "comp-narration": {
+      "chantier": "fr4-lecture",
+      "livretPages": null
+    },
+    "comp-implicite": {
+      "chantier": "fr4-lecture",
+      "livretPages": null
+    },
+    "comp-vocabulaire": {
+      "chantier": "fr4-lecture",
+      "livretPages": null
+    },
+    "gr-classes": {
+      "chantier": "fr4-mots",
+      "livretPages": null
+    },
+    "gr-pronoms": {
+      "chantier": "fr4-mots",
+      "livretPages": null
+    },
+    "gr-expansions": {
+      "chantier": "fr4-mots",
+      "livretPages": null
+    },
+    "gr-cod-coi": {
+      "chantier": "fr4-fonctions",
+      "livretPages": null
+    },
+    "gr-attribut-cod": {
+      "chantier": "fr4-fonctions",
+      "livretPages": null
+    },
+    "gr-apposition": {
+      "chantier": "fr4-fonctions",
+      "livretPages": null
+    },
+    "gr-cc": {
+      "chantier": "fr4-fonctions",
+      "livretPages": null
+    },
+    "gr-ponctuation": {
+      "chantier": "fr4-phrase-complexe",
+      "livretPages": null
+    },
+    "gr-juxta-coord-sub": {
+      "chantier": "fr4-phrase-complexe",
+      "livretPages": null
+    },
+    "gr-circonstancielles": {
+      "chantier": "fr4-phrase-complexe",
+      "livretPages": null
+    },
+    "gr-discours": {
+      "chantier": "fr4-discours-voix",
+      "livretPages": null
+    },
+    "gr-voix": {
+      "chantier": "fr4-discours-voix",
+      "livretPages": null
+    },
+    "cj-temps-simples": {
+      "chantier": "fr4-conj-indicatif",
+      "livretPages": null
+    },
+    "cj-valeurs": {
+      "chantier": "fr4-conj-indicatif",
+      "livretPages": null
+    },
+    "cj-temps-composes": {
+      "chantier": "fr4-conj-indicatif",
+      "livretPages": null
+    },
+    "cj-conditionnel": {
+      "chantier": "fr4-conj-modes",
+      "livretPages": null
+    },
+    "cj-imperatif": {
+      "chantier": "fr4-conj-modes",
+      "livretPages": null
+    },
+    "cj-subjonctif": {
+      "chantier": "fr4-conj-modes",
+      "livretPages": null
+    },
+    "cj-modes": {
+      "chantier": "fr4-conj-modes",
+      "livretPages": null
+    },
+    "or-accords-gn": {
+      "chantier": "fr4-orthographe",
+      "livretPages": null
+    },
+    "or-sujet-verbe": {
+      "chantier": "fr4-orthographe",
+      "livretPages": null
+    },
+    "or-participe-passe": {
+      "chantier": "fr4-orthographe",
+      "livretPages": null
+    },
+    "vo-familles": {
+      "chantier": "fr4-vocabulaire",
+      "livretPages": null
+    },
+    "vo-champ-lexical": {
+      "chantier": "fr4-vocabulaire",
+      "livretPages": null
+    }
+  }
+}
